@@ -54,6 +54,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -81,6 +84,18 @@
       <Project>{38f76938-591e-467a-9e85-da9ee3007c0e}</Project>
       <Name>DVLD_Buisness</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Applications\" />
+    <Folder Include="Drivers\" />
+    <Folder Include="Global Classes\" />
+    <Folder Include="Licenses\" />
+    <Folder Include="Login\" />
+    <Folder Include="People\" />
+    <Folder Include="Resources\" />
+    <Folder Include="Setting\" />
+    <Folder Include="Tests\" />
+    <Folder Include="User\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

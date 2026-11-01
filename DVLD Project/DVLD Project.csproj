@@ -52,6 +52,7 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Image\ClsImageSetting.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
@@ -66,6 +67,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <None Include="Image\CountriesFlag\MClient.text" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -92,10 +94,94 @@
     <Folder Include="Licenses\" />
     <Folder Include="Login\" />
     <Folder Include="People\" />
-    <Folder Include="Resources\" />
     <Folder Include="Setting\" />
     <Folder Include="Tests\" />
     <Folder Include="User\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Image\CountriesFlag\Afghanistan.png" />
+    <Content Include="Image\CountriesFlag\Albania.png" />
+    <Content Include="Image\CountriesFlag\Algeria.png" />
+    <Content Include="Image\CountriesFlag\Argentina.png" />
+    <Content Include="Image\CountriesFlag\Australia.png" />
+    <Content Include="Image\CountriesFlag\Austria.png" />
+    <Content Include="Image\CountriesFlag\Barhain.png" />
+    <Content Include="Image\CountriesFlag\Brazil.png" />
+    <Content Include="Image\CountriesFlag\Canada.jpeg" />
+    <Content Include="Image\CountriesFlag\China.png" />
+    <Content Include="Image\CountriesFlag\comoros.png" />
+    <Content Include="Image\CountriesFlag\Djibouti.jpg" />
+    <Content Include="Image\CountriesFlag\Egypt.png" />
+    <Content Include="Image\CountriesFlag\France.png" />
+    <Content Include="Image\CountriesFlag\Germany.png" />
+    <Content Include="Image\CountriesFlag\India.png" />
+    <Content Include="Image\CountriesFlag\Iraq.png" />
+    <Content Include="Image\CountriesFlag\Japan.png" />
+    <Content Include="Image\CountriesFlag\Jordan.png" />
+    <Content Include="Image\CountriesFlag\Kuwait.png" />
+    <Content Include="Image\CountriesFlag\Lebanon.png" />
+    <Content Include="Image\CountriesFlag\Libya.png" />
+    <Content Include="Image\CountriesFlag\Malaysia.png" />
+    <Content Include="Image\CountriesFlag\Mauritania.png" />
+    <Content Include="Image\CountriesFlag\Mexico.png" />
+    <Content Include="Image\CountriesFlag\Morocco.png" />
+    <Content Include="Image\CountriesFlag\Netherlands.png" />
+    <Content Include="Image\CountriesFlag\New_Zealand.png" />
+    <Content Include="Image\CountriesFlag\Norway.png" />
+    <Content Include="Image\CountriesFlag\Oman.png" />
+    <Content Include="Image\CountriesFlag\Pakistan.jpg" />
+    <Content Include="Image\CountriesFlag\Palestine.png" />
+    <Content Include="Image\CountriesFlag\Philippines.png" />
+    <Content Include="Image\CountriesFlag\Poland.png" />
+    <Content Include="Image\CountriesFlag\Qatar.png" />
+    <Content Include="Image\CountriesFlag\Russia.png" />
+    <Content Include="Image\CountriesFlag\Saudi.png" />
+    <Content Include="Image\CountriesFlag\Singapore.png" />
+    <Content Include="Image\CountriesFlag\Somalia.png" />
+    <Content Include="Image\CountriesFlag\South_Africa.png" />
+    <Content Include="Image\CountriesFlag\south_Korea.png" />
+    <Content Include="Image\CountriesFlag\sudan.jpg" />
+    <Content Include="Image\CountriesFlag\Sweden.png" />
+    <Content Include="Image\CountriesFlag\Switzerland.png" />
+    <Content Include="Image\CountriesFlag\Syria.png" />
+    <Content Include="Image\CountriesFlag\Thailand.png" />
+    <Content Include="Image\CountriesFlag\Tunisia.png" />
+    <Content Include="Image\CountriesFlag\Turkey.png" />
+    <Content Include="Image\CountriesFlag\Ukraine.png" />
+    <Content Include="Image\CountriesFlag\UnitatedArabEmarat.png" />
+    <Content Include="Image\CountriesFlag\United_Kingdom.png" />
+    <Content Include="Image\CountriesFlag\United_States.png" />
+    <Content Include="Image\CountriesFlag\Vietnam.png" />
+    <Content Include="Image\CountriesFlag\Yemen.png" />
+    <Content Include="Image\CountriesFlag\Zimbabwe.png" />
+    <Content Include="Image\CustomersImage\Abdelilah.png" />
+    <Content Include="Image\CustomersImage\Alaa.png" />
+    <Content Include="Image\CustomersImage\Amr.png" />
+    <Content Include="Image\CustomersImage\Ayman.png" />
+    <Content Include="Image\CustomersImage\Hafez.png" />
+    <Content Include="Image\CustomersImage\MohammedAlh.png" />
+    <Content Include="Image\CustomersImage\MohammedNo.png" />
+    <Content Include="Image\CustomersImage\MohammedRa.png" />
+    <Content Include="Image\CustomersImage\Osama.png" />
+    <Content Include="Image\CustomersImage\Ragi.png" />
+    <Content Include="Image\CustomersImage\Waleed.png" />
+    <Content Include="Image\CustomersImage\Yahya.png" />
+    <Content Include="Image\UsersImage\Oday.jpg" />
+    <Content Include="Image\UsersImage\Salah.jpg" />
+    <Content Include="Resources\ActiveImage.png" />
+    <Content Include="Resources\Camera.png" />
+    <Content Include="Resources\ddd.png" />
+    <Content Include="Resources\DeactiveImage.png" />
+    <Content Include="Resources\DefaultFemaleAvatar.png" />
+    <Content Include="Resources\DefaultImage.png" />
+    <Content Include="Resources\DefaultImage1.png" />
+    <Content Include="Resources\DefaultMaleAvatar.png" />
+    <Content Include="Resources\DeleteImage.png" />
+    <Content Include="Resources\EditImage.png" />
+    <Content Include="Resources\Folder.png" />
+    <Content Include="Resources\FrmLogin.jpg" />
+    <Content Include="Resources\FrmLogin1.jpg" />
+    <Content Include="Resources\FrmLogin2.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

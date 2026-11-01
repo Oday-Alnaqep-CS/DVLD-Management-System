@@ -19,7 +19,7 @@ namespace DVLD_Project
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            int s = 20;
+            
         }
     }
 }

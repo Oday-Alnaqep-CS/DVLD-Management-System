@@ -260,7 +260,7 @@ namespace DVLD_DataAccess
             return IsDeleted;
         }
 
-        public static DataTable GetAllPeople()
+        public static DataTable GetAllPersons()
         {
 
             DataTable PeopleTable = new DataTable();
@@ -288,7 +288,7 @@ namespace DVLD_DataAccess
             return PeopleTable;
         }
 
-        public static bool IsPersonExists(string NationalNo)
+        public static bool IsPersonExist(string NationalNo)
         {
 
             bool IsExists = false;
@@ -325,7 +325,7 @@ namespace DVLD_DataAccess
             return IsExists;
         }
 
-        public static bool IsPersonExists(int PersonID)
+        public static bool IsPersonExist(int PersonID)
         {
 
             bool IsExists = false;

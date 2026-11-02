@@ -266,7 +266,13 @@ namespace DVLD_DataAccess
             DataTable PeopleTable = new DataTable();
 
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string Query = "SELECT * FROM People";
+            string Query = "SELECT People.PersonID, People.NationalID,People.FirstName, People.SecondName, People.ThirdName, People.LastName," +
+                " People.DateOfBirth, People.Gender, " +
+                "CASE " +
+                "WHEN People.Gender = 0 THEN 'Male' ELSE 'Female' END AS Gender, " +
+                "People.Phone, People.Email, People.Address, People.NationalityCountryID," +
+                "Countries.CountryName, People.ImagePath FROM People INNER JOIN Countries ON People.NationalityCountryID = Countries.CountryID" +
+                "Order BY People.FirstName";
             SqlCommand Command = new SqlCommand(Query, Connection);
 
             try

@@ -92,11 +92,6 @@ namespace DVLD_Buisness
                 this.Phone, this.Email, this.Address, this.NationalityCountryID, this.ImagePath);
         }
 
-        public bool DeletePerson()
-        {
-            return clsPersonData.DeletePerson(this.PersonID);
-        }
-
         public static clsPerson Find(int PersonID)
         {
 
@@ -140,6 +135,11 @@ namespace DVLD_Buisness
         public static DataTable GetAllPersons()
         {
             return clsPersonData.GetAllPersons();
+        }
+
+        public bool DeletePerson()
+        {
+            return clsPersonData.DeletePerson(this.PersonID);
         }
 
         public bool Save()

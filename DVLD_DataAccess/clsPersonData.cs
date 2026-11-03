@@ -7,8 +7,8 @@ namespace DVLD_DataAccess
 {
     public class clsPersonData
     {
-        public static bool GetPersonByID(int PersonID, ref string NationalNo, ref string FirstName, ref string SecondName,
-            ref string ThirdName, ref string LastName, ref DateTime DateOfBirth, ref byte Gender,
+        public static bool GetPersonByID(int PersonID, ref string FirstName, ref string SecondName,
+            ref string ThirdName, ref string LastName, ref string NationalNo, ref DateTime DateOfBirth, ref byte Gender,
             ref string Phone, ref string Email, ref string Address, ref int NationalityCountryID, ref string ImagePath)
 
         {
@@ -16,7 +16,7 @@ namespace DVLD_DataAccess
 
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
  
-
+            
             string Query = "SELECT * FROM People WHERE PersonID = @PersonID";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@PersonID", PersonID);
@@ -176,8 +176,8 @@ namespace DVLD_DataAccess
             return NewPersonID;
         }
 
-        public static bool UpdatePerson(int PersonID, string NationalNo, string FirstName, string SecondName,
-            string ThirdName, string LastName, DateTime DateOfBirth, byte Gender,
+        public static bool UpdatePerson(int PersonID, string FirstName, string SecondName,
+            string ThirdName, string LastName, string NationalNo, DateTime DateOfBirth, byte Gender,
             string Phone, string Email, string Address, int NationalityCountryID, string ImagePath)
 
         {

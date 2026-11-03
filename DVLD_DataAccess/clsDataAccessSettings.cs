@@ -11,7 +11,7 @@ namespace DVLD_DataAccess
     public class clsDataAccessSettings
     {
 
-        public static string ConnectionString = "Server=localhost; Database=DVLD_DBM; Integrated Security=true;";
+        public static string ConnectionString = @"Server=.\MYSQLSERVER1; Database=DVLD_DBM; User Id=app_admin; Password=Optimistic; TrustServerCertificate=True;";
     }
 
 }

@@ -22,7 +22,7 @@ namespace DVLD_DataAccess
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine("Error in GetAllCountries: " + ex.Message);
-                throw ex;
+               
             }
             finally
             {

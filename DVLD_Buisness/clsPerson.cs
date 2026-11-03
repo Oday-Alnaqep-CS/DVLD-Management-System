@@ -7,7 +7,7 @@ namespace DVLD_Buisness
 {
     public class clsPerson
     {
-        public enum enGender { Male = 1, Female = 2 , Unknown = 3};
+        public enum enGender { Male = 0, Female = 1 , Unknown = 2};
         public enum enMode { AddNew = 1, Update = 2, Delete = 3, View = 4 };
         public enMode Mode = enMode.AddNew;
 
@@ -31,7 +31,7 @@ namespace DVLD_Buisness
         public string Address { get; set; }
         public int NationalityCountryID { get; set; }
         public string ImagePath { get; set; }
-        clsCountry CountryInfo;
+        public clsCountry CountryInfo;
 
 
 
@@ -106,6 +106,7 @@ namespace DVLD_Buisness
             bool IsFound = clsPersonData.GetPersonByID(PersonID,ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref NationalID, ref DateOfBirrth,
                 ref Gender, ref Phone, ref Email, ref Address, ref NationalityCountryID, ref ImagePath);
 
+           
             if (IsFound)
               return new clsPerson(PersonID, FirstName, SecondName, ThirdName, LastName, NationalID, DateOfBirrth,
                     (enGender)Gender, Phone, Email, Address, NationalityCountryID, ImagePath);

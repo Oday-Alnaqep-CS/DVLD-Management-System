@@ -31,6 +31,7 @@ namespace DVLD_Buisness
         public string Address { get; set; }
         public int NationalityCountryID { get; set; }
         public string ImagePath { get; set; }
+        clsCountry CountryInfo;
 
 
 
@@ -48,6 +49,7 @@ namespace DVLD_Buisness
             Email = "";
             Address = "";
             NationalityCountryID = -1;
+            CountryInfo = null;
             ImagePath = "";
 
             Mode = enMode.AddNew;
@@ -70,6 +72,7 @@ namespace DVLD_Buisness
             this.Email = Email;
             this.Address = Address;
             this.NationalityCountryID = NationalityCountryID;
+            this.CountryInfo = clsCountry.Find(NationalityCountryID);
             this.ImagePath = ImagePath;
 
             Mode = enMode.Update;

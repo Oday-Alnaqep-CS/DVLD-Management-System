@@ -1,15 +1,8 @@
-﻿using AForge.Video;
-using AForge.Video.DirectShow;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
-namespace Bank_Managment_System
+namespace DVLD_Project
 {
     public static class ClsImageSetting
     {

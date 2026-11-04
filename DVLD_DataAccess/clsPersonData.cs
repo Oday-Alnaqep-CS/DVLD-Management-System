@@ -266,23 +266,23 @@ namespace DVLD_DataAccess
             DataTable PeopleTable = new DataTable();
 
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string Query = "SELECT People.PersonID AS Person ID, People.NationalID AS National No,People.FirstName AS First Name, People.SecondName AS Second Name, " +
-                "People.ThirdName AS Third Name, People.LastName AS Last Name," +
-                " People.DateOfBirth AS Date of Birth, People.Gender AS Gender, " +
-                "CASE " +
-                "WHEN People.Gender = 0 THEN 'Male' ELSE 'Female' END AS Gender, " +
-                "People.Phone AS Phone, People.Email AS Email, People.Address AS Address, S.NationalityCountryID AS Nationality," +
-                "Countries.CountryName AS Country Name, People.ImagePath AS Image Path FROM People INNER JOIN Countries ON People.NationalityCountryID = Countries.CountryID" +
-                "Order BY People.FirstName";
+            string Query = "SELECT People.PersonID AS [Person ID], People.NationalID AS [National No], People.FirstName AS [First Name], People.SecondName AS [Second Name], " +
+            "ISNULL(People.ThirdName, 'N/A') AS [Third Name], People.LastName AS [Last Name], " +
+            "People.DateOfBirth AS [Date of Birth], " +
+            "CASE " +
+            "WHEN People.Gender = 0 THEN 'Male' ELSE 'Female' END AS Gender, " +
+            "People.Phone AS Phone, People.Email AS Email, People.Address AS Address, People.NationalityCountryID AS Nationality, " +
+            "Countries.CountryName AS [Country Name], People.ImagePath AS [Image Path] " +
+            "FROM People INNER JOIN Countries ON People.NationalityCountryID = Countries.CountryID " +
+            "ORDER BY People.FirstName";
+
             SqlCommand Command = new SqlCommand(Query, Connection);
 
             try
             {
-
                 Connection.Open();
                 SqlDataAdapter Adapter = new SqlDataAdapter(Command);
                 Adapter.Fill(PeopleTable);
-
             }
             catch (Exception ex)
             {
@@ -293,7 +293,7 @@ namespace DVLD_DataAccess
                 Connection.Close();
             }
             return PeopleTable;
-        }
+            }
 
         public static bool IsPersonExist(string NationalNo)
         {

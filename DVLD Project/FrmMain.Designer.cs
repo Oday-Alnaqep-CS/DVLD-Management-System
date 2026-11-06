@@ -372,13 +372,13 @@
             this.toolStripMenuItem27.Size = new System.Drawing.Size(329, 38);
             this.toolStripMenuItem27.Text = "Sign Out";
             // 
-            // Main
+            // FrmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1308, 613);
             this.Controls.Add(this.menuStrip2);
             this.Controls.Add(this.pictureBox1);
-            this.Name = "Main";
+            this.Name = "FrmMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Main";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;

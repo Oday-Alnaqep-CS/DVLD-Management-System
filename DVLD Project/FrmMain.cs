@@ -17,16 +17,6 @@ namespace DVLD_Project
             InitializeComponent();
         }
 
-        private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void applicationsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void toolStripMenuItem21_Click(object sender, EventArgs e)
         {
             FrmListPeople frm = new FrmListPeople();

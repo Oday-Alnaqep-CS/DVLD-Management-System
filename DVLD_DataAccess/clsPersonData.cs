@@ -274,7 +274,7 @@ namespace DVLD_DataAccess
             "People.Phone AS Phone, People.Email AS Email, People.Address AS Address, People.NationalityCountryID AS Nationality, " +
             "Countries.CountryName AS [Country Name], People.ImagePath AS [Image Path] " +
             "FROM People INNER JOIN Countries ON People.NationalityCountryID = Countries.CountryID " +
-            "ORDER BY People.FirstName";
+            "ORDER BY People.PersonID";
 
             SqlCommand Command = new SqlCommand(Query, Connection);
 

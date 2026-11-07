@@ -51,18 +51,6 @@ namespace DVLD_Project
 
         }
 
-        protected override CreateParams CreateParams
-
-
-        {
-            get
-            {
-                CreateParams cp = base.CreateParams;
-                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
-                return cp;
-            }
-        }
-
         private void txtUserName_Validating_1(object sender, CancelEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtUserName.Text))
@@ -265,5 +253,19 @@ namespace DVLD_Project
         {
             this.Close();
         }
+
+
+        protected override CreateParams CreateParams
+
+
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
+                return cp;
+            }
+        }
+
     }
 }

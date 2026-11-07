@@ -74,8 +74,8 @@ namespace DVLD_Project
             if (selectedMethod == "Email")
             {
                 
-               // bool isSent = await clsEmailSender.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "HHHHH");
-                bool isSent = await clsEmailSender.SendPasswordToEmailAsync("mohammedabdullahnomanqaid@gmail.com", "KOKO");
+                bool isSent = await clsEmailSender.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "HHHHH");
+              //  bool isSent = await clsEmailSender.SendPasswordToEmailAsync("mohammedabdullahnomanqaid@gmail.com", "KOKO");
               //  bool isSent = await clsEmailSender.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "DVLD123");
 
 
@@ -116,5 +116,24 @@ namespace DVLD_Project
                 MessageBox.Show("SMS service is not implemented yet.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
+        private void btnBacktoLogin_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+
+        protected override CreateParams CreateParams
+
+
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
+                return cp;
+            }
+        }
+
     }
 }

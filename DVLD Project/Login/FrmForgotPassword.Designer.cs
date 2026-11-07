@@ -33,7 +33,7 @@
             this.btnSendWhatsApp = new Guna.UI2.WinForms.Guna2Button();
             this.btnSendSMS = new Guna.UI2.WinForms.Guna2Button();
             this.btnContinue = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            this.btnBacktoLogin = new Guna.UI2.WinForms.Guna2Button();
             this.SuspendLayout();
             // 
             // btnSendEmail
@@ -120,25 +120,26 @@
             this.btnContinue.TabIndex = 10;
             this.btnContinue.Click += new System.EventHandler(this.btnContinue_Click);
             // 
-            // guna2Button1
+            // btnBacktoLogin
             // 
-            this.guna2Button1.BackColor = System.Drawing.Color.Transparent;
-            this.guna2Button1.BorderColor = System.Drawing.Color.Transparent;
-            this.guna2Button1.BorderRadius = 7;
-            this.guna2Button1.BorderThickness = 2;
-            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button1.FillColor = System.Drawing.Color.Transparent;
-            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button1.ForeColor = System.Drawing.Color.White;
-            this.guna2Button1.HoverState.BorderColor = System.Drawing.Color.Red;
-            this.guna2Button1.HoverState.FillColor = System.Drawing.Color.Transparent;
-            this.guna2Button1.Location = new System.Drawing.Point(562, 460);
-            this.guna2Button1.Name = "guna2Button1";
-            this.guna2Button1.Size = new System.Drawing.Size(190, 33);
-            this.guna2Button1.TabIndex = 11;
+            this.btnBacktoLogin.BackColor = System.Drawing.Color.Transparent;
+            this.btnBacktoLogin.BorderColor = System.Drawing.Color.Transparent;
+            this.btnBacktoLogin.BorderRadius = 7;
+            this.btnBacktoLogin.BorderThickness = 2;
+            this.btnBacktoLogin.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnBacktoLogin.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnBacktoLogin.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnBacktoLogin.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnBacktoLogin.FillColor = System.Drawing.Color.Transparent;
+            this.btnBacktoLogin.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBacktoLogin.ForeColor = System.Drawing.Color.White;
+            this.btnBacktoLogin.HoverState.BorderColor = System.Drawing.Color.Red;
+            this.btnBacktoLogin.HoverState.FillColor = System.Drawing.Color.Transparent;
+            this.btnBacktoLogin.Location = new System.Drawing.Point(562, 460);
+            this.btnBacktoLogin.Name = "btnBacktoLogin";
+            this.btnBacktoLogin.Size = new System.Drawing.Size(190, 33);
+            this.btnBacktoLogin.TabIndex = 11;
+            this.btnBacktoLogin.Click += new System.EventHandler(this.btnBacktoLogin_Click);
             // 
             // FrmForgotPassword
             // 
@@ -147,7 +148,7 @@
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(877, 602);
-            this.Controls.Add(this.guna2Button1);
+            this.Controls.Add(this.btnBacktoLogin);
             this.Controls.Add(this.btnContinue);
             this.Controls.Add(this.btnSendSMS);
             this.Controls.Add(this.btnSendWhatsApp);
@@ -167,6 +168,6 @@
         private Guna.UI2.WinForms.Guna2Button btnSendWhatsApp;
         private Guna.UI2.WinForms.Guna2Button btnSendSMS;
         private Guna.UI2.WinForms.Guna2Button btnContinue;
-        private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private Guna.UI2.WinForms.Guna2Button btnBacktoLogin;
     }
 }

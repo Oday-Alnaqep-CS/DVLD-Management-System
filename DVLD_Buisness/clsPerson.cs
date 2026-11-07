@@ -141,9 +141,9 @@ namespace DVLD_Buisness
             return clsPersonData.GetAllPersons();
         }
 
-        public bool DeletePerson()
+        public static bool DeletePerson(int PersonID)
         {
-            return clsPersonData.DeletePerson(this.PersonID);
+            return clsPersonData.DeletePerson(PersonID);
         }
 
         public bool Save()

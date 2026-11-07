@@ -49,11 +49,13 @@
             this.guna2Panel4K = new Guna.UI2.WinForms.Guna2Panel();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
+            this.txtFilterValue = new System.Windows.Forms.TextBox();
+            this.btnClose1 = new Guna.UI2.WinForms.Guna2Button();
             this.label3 = new System.Windows.Forms.Label();
             this.btnCancel = new Guna.UI2.WinForms.Guna2Button();
             this.DataGridViewAllPerson = new System.Windows.Forms.DataGridView();
             this.btnAddNewPerson = new Guna.UI2.WinForms.Guna2Button();
-            this.cmbFilterMain = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.cmbFilterBy = new Guna.UI2.WinForms.Guna2ComboBox();
             this.lblRecords = new System.Windows.Forms.Label();
             this.txtSearch = new Guna.UI2.WinForms.Guna2TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -147,49 +149,61 @@
             // 
             // phoneCallToolStripMenuItem
             // 
+            this.phoneCallToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("phoneCallToolStripMenuItem.Image")));
             this.phoneCallToolStripMenuItem.Name = "phoneCallToolStripMenuItem";
-            this.phoneCallToolStripMenuItem.Size = new System.Drawing.Size(187, 24);
+            this.phoneCallToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.phoneCallToolStripMenuItem.Text = "Phone Call";
+            this.phoneCallToolStripMenuItem.Click += new System.EventHandler(this.phoneCallToolStripMenuItem_Click);
             // 
             // sendEmailToolStripMenuItem
             // 
+            this.sendEmailToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("sendEmailToolStripMenuItem.Image")));
             this.sendEmailToolStripMenuItem.Name = "sendEmailToolStripMenuItem";
-            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(187, 24);
+            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.sendEmailToolStripMenuItem.Text = "Send Email";
+            this.sendEmailToolStripMenuItem.Click += new System.EventHandler(this.sendEmailToolStripMenuItem_Click);
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(184, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(188, 6);
             // 
             // deleteToolStripMenuItem
             // 
+            this.deleteToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("deleteToolStripMenuItem.Image")));
             this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(187, 24);
+            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.deleteToolStripMenuItem.Text = "Delete";
+            this.deleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
             // 
             // editToolStripMenuItem
             // 
+            this.editToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("editToolStripMenuItem.Image")));
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(187, 24);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.editToolStripMenuItem.Text = "Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
             // 
             // addNewPersonToolStripMenuItem
             // 
+            this.addNewPersonToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("addNewPersonToolStripMenuItem.Image")));
             this.addNewPersonToolStripMenuItem.Name = "addNewPersonToolStripMenuItem";
-            this.addNewPersonToolStripMenuItem.Size = new System.Drawing.Size(187, 24);
+            this.addNewPersonToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.addNewPersonToolStripMenuItem.Text = "Add New Person";
+            this.addNewPersonToolStripMenuItem.Click += new System.EventHandler(this.addNewPersonToolStripMenuItem_Click);
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(184, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(188, 6);
             // 
             // showDetailsToolStripMenuItem
             // 
+            this.showDetailsToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("showDetailsToolStripMenuItem.Image")));
             this.showDetailsToolStripMenuItem.Name = "showDetailsToolStripMenuItem";
-            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(187, 24);
+            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.showDetailsToolStripMenuItem.Text = "Show Details";
+            this.showDetailsToolStripMenuItem.Click += new System.EventHandler(this.showDetailsToolStripMenuItem_Click);
             // 
             // contextMenuStrip1
             // 
@@ -204,7 +218,7 @@
             this.sendEmailToolStripMenuItem,
             this.phoneCallToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(188, 160);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(192, 172);
             // 
             // guna2Panel4K
             // 
@@ -222,14 +236,14 @@
             this.guna2Panel4K.Location = new System.Drawing.Point(0, 0);
             this.guna2Panel4K.Name = "guna2Panel4K";
             this.guna2Panel4K.ShadowDecoration.Color = System.Drawing.Color.White;
-            this.guna2Panel4K.Size = new System.Drawing.Size(1585, 858);
+            this.guna2Panel4K.Size = new System.Drawing.Size(1598, 814);
             this.guna2Panel4K.TabIndex = 17;
             // 
             // pictureBox3
             // 
             this.pictureBox3.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-            this.pictureBox3.Location = new System.Drawing.Point(666, 0);
+            this.pictureBox3.Location = new System.Drawing.Point(673, 12);
             this.pictureBox3.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(182, 129);
@@ -241,18 +255,59 @@
             // 
             this.guna2Panel2.BackColor = System.Drawing.Color.Transparent;
             this.guna2Panel2.BorderRadius = 20;
+            this.guna2Panel2.Controls.Add(this.txtFilterValue);
+            this.guna2Panel2.Controls.Add(this.btnClose1);
             this.guna2Panel2.Controls.Add(this.label3);
             this.guna2Panel2.Controls.Add(this.btnCancel);
             this.guna2Panel2.Controls.Add(this.DataGridViewAllPerson);
             this.guna2Panel2.Controls.Add(this.btnAddNewPerson);
-            this.guna2Panel2.Controls.Add(this.cmbFilterMain);
+            this.guna2Panel2.Controls.Add(this.cmbFilterBy);
             this.guna2Panel2.Controls.Add(this.lblRecords);
             this.guna2Panel2.Controls.Add(this.txtSearch);
             this.guna2Panel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(75)))));
-            this.guna2Panel2.Location = new System.Drawing.Point(2, 207);
+            this.guna2Panel2.Location = new System.Drawing.Point(2, 235);
             this.guna2Panel2.Name = "guna2Panel2";
-            this.guna2Panel2.Size = new System.Drawing.Size(1596, 651);
+            this.guna2Panel2.Size = new System.Drawing.Size(1596, 622);
             this.guna2Panel2.TabIndex = 8;
+            // 
+            // txtFilterValue
+            // 
+            this.txtFilterValue.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.txtFilterValue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtFilterValue.Font = new System.Drawing.Font("Tahoma", 14F);
+            this.txtFilterValue.Location = new System.Drawing.Point(375, 6);
+            this.txtFilterValue.Margin = new System.Windows.Forms.Padding(4);
+            this.txtFilterValue.Name = "txtFilterValue";
+            this.txtFilterValue.Size = new System.Drawing.Size(240, 36);
+            this.txtFilterValue.TabIndex = 128;
+            this.txtFilterValue.Visible = false;
+            this.txtFilterValue.TextChanged += new System.EventHandler(this.txtFilterValue_TextChanged);
+            this.txtFilterValue.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFilterValue_KeyPress);
+            // 
+            // btnClose1
+            // 
+            this.btnClose1.BackColor = System.Drawing.Color.Transparent;
+            this.btnClose1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnClose1.BorderRadius = 10;
+            this.btnClose1.BorderThickness = 2;
+            this.btnClose1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnClose1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnClose1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnClose1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnClose1.FillColor = System.Drawing.Color.Transparent;
+            this.btnClose1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnClose1.Image = ((System.Drawing.Image)(resources.GetObject("btnClose1.Image")));
+            this.btnClose1.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnClose1.ImageSize = new System.Drawing.Size(30, 30);
+            this.btnClose1.Location = new System.Drawing.Point(1410, 576);
+            this.btnClose1.Name = "btnClose1";
+            this.btnClose1.PressedColor = System.Drawing.Color.Transparent;
+            this.btnClose1.Size = new System.Drawing.Size(174, 44);
+            this.btnClose1.TabIndex = 127;
+            this.btnClose1.Text = "Cancel";
+            this.btnClose1.Click += new System.EventHandler(this.btnClose1_Click);
             // 
             // label3
             // 
@@ -285,21 +340,22 @@
             this.btnCancel.Location = new System.Drawing.Point(1403, 600);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.PressedColor = System.Drawing.Color.Transparent;
-            this.btnCancel.Size = new System.Drawing.Size(174, 44);
+            this.btnCancel.Size = new System.Drawing.Size(0, 0);
             this.btnCancel.TabIndex = 124;
             this.btnCancel.Text = "Cancel";
-            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // DataGridViewAllPerson
             // 
             this.DataGridViewAllPerson.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DataGridViewAllPerson.ContextMenuStrip = this.contextMenuStrip1;
             this.DataGridViewAllPerson.Cursor = System.Windows.Forms.Cursors.Hand;
             this.DataGridViewAllPerson.Location = new System.Drawing.Point(0, 54);
             this.DataGridViewAllPerson.Name = "DataGridViewAllPerson";
             this.DataGridViewAllPerson.RowHeadersWidth = 51;
             this.DataGridViewAllPerson.RowTemplate.Height = 26;
-            this.DataGridViewAllPerson.Size = new System.Drawing.Size(1593, 539);
+            this.DataGridViewAllPerson.Size = new System.Drawing.Size(1593, 516);
             this.DataGridViewAllPerson.TabIndex = 13;
+            this.DataGridViewAllPerson.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.DataGridViewAllPerson_CellMouseDown);
             // 
             // btnAddNewPerson
             // 
@@ -314,6 +370,7 @@
             this.btnAddNewPerson.FillColor = System.Drawing.Color.Transparent;
             this.btnAddNewPerson.Font = new System.Drawing.Font("Century Schoolbook", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddNewPerson.ForeColor = System.Drawing.Color.White;
+            this.btnAddNewPerson.Image = ((System.Drawing.Image)(resources.GetObject("btnAddNewPerson.Image")));
             this.btnAddNewPerson.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnAddNewPerson.ImageSize = new System.Drawing.Size(30, 30);
             this.btnAddNewPerson.Location = new System.Drawing.Point(1373, 4);
@@ -322,41 +379,48 @@
             this.btnAddNewPerson.TabIndex = 12;
             this.btnAddNewPerson.Text = "Add Person";
             this.btnAddNewPerson.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.btnAddNewPerson.Click += new System.EventHandler(this.btnAddNewPerson_Click_1);
             // 
-            // cmbFilterMain
+            // cmbFilterBy
             // 
-            this.cmbFilterMain.BackColor = System.Drawing.Color.Transparent;
-            this.cmbFilterMain.BorderColor = System.Drawing.Color.Transparent;
-            this.cmbFilterMain.BorderRadius = 10;
-            this.cmbFilterMain.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cmbFilterMain.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.cmbFilterMain.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbFilterMain.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(20)))), ((int)(((byte)(30)))));
-            this.cmbFilterMain.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cmbFilterMain.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.cmbFilterMain.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.cmbFilterMain.ForeColor = System.Drawing.Color.White;
-            this.cmbFilterMain.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cmbFilterMain.ItemHeight = 35;
-            this.cmbFilterMain.Items.AddRange(new object[] {
-            "All Filters",
-            "Client ID",
-            "Full Name",
-            "Active",
-            "Inactive",
-            "Country"});
-            this.cmbFilterMain.Location = new System.Drawing.Point(148, 4);
-            this.cmbFilterMain.Name = "cmbFilterMain";
-            this.cmbFilterMain.Size = new System.Drawing.Size(220, 41);
-            this.cmbFilterMain.StartIndex = 0;
-            this.cmbFilterMain.TabIndex = 7;
+            this.cmbFilterBy.BackColor = System.Drawing.Color.Transparent;
+            this.cmbFilterBy.BorderColor = System.Drawing.Color.Transparent;
+            this.cmbFilterBy.BorderRadius = 10;
+            this.cmbFilterBy.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cmbFilterBy.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cmbFilterBy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbFilterBy.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(20)))), ((int)(((byte)(30)))));
+            this.cmbFilterBy.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbFilterBy.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cmbFilterBy.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.cmbFilterBy.ForeColor = System.Drawing.Color.White;
+            this.cmbFilterBy.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.cmbFilterBy.ItemHeight = 35;
+            this.cmbFilterBy.Items.AddRange(new object[] {
+            "None",
+            "Person ID",
+            "National No",
+            "First Name",
+            "Second Name ",
+            "Third Name",
+            "Last Name ",
+            "Country Name",
+            "Gendor",
+            "Phone",
+            "Email"});
+            this.cmbFilterBy.Location = new System.Drawing.Point(148, 3);
+            this.cmbFilterBy.Name = "cmbFilterBy";
+            this.cmbFilterBy.Size = new System.Drawing.Size(220, 41);
+            this.cmbFilterBy.StartIndex = 0;
+            this.cmbFilterBy.TabIndex = 7;
+            this.cmbFilterBy.SelectedIndexChanged += new System.EventHandler(this.cmbFilterBy_SelectedIndexChanged);
             // 
             // lblRecords
             // 
             this.lblRecords.AutoSize = true;
             this.lblRecords.Font = new System.Drawing.Font("Tahoma", 17F, System.Drawing.FontStyle.Bold);
             this.lblRecords.ForeColor = System.Drawing.Color.LightGray;
-            this.lblRecords.Location = new System.Drawing.Point(4, 612);
+            this.lblRecords.Location = new System.Drawing.Point(3, 573);
             this.lblRecords.Name = "lblRecords";
             this.lblRecords.Size = new System.Drawing.Size(201, 35);
             this.lblRecords.TabIndex = 0;
@@ -379,7 +443,7 @@
             this.txtSearch.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtSearch.IconLeftSize = new System.Drawing.Size(25, 30);
             this.txtSearch.IconRightSize = new System.Drawing.Size(30, 30);
-            this.txtSearch.Location = new System.Drawing.Point(390, 4);
+            this.txtSearch.Location = new System.Drawing.Point(448, 72);
             this.txtSearch.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -396,7 +460,7 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Century Schoolbook", 19F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(637, 146);
+            this.label2.Location = new System.Drawing.Point(637, 159);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(269, 37);
             this.label2.TabIndex = 6;
@@ -407,7 +471,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1585, 858);
+            this.ClientSize = new System.Drawing.Size(1598, 814);
             this.Controls.Add(this.guna2Panel4K);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.pictureBox2);
@@ -455,7 +519,7 @@
         private Guna.UI2.WinForms.Guna2Panel guna2Panel4K;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel2;
         private Guna.UI2.WinForms.Guna2Button btnAddNewPerson;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbFilterMain;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbFilterBy;
         private Guna.UI2.WinForms.Guna2TextBox txtSearch;
         private System.Windows.Forms.Label lblRecords;
         private System.Windows.Forms.Label label2;
@@ -463,5 +527,7 @@
         private Guna.UI2.WinForms.Guna2Button btnCancel;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.PictureBox pictureBox3;
+        private Guna.UI2.WinForms.Guna2Button btnClose1;
+        private System.Windows.Forms.TextBox txtFilterValue;
     }
 }

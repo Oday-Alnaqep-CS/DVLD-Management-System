@@ -20,6 +20,7 @@ namespace DVLD_Project
 
         public delegate void DataBackEventHandler(object sender, int personId);
         public event DataBackEventHandler DataBack;
+       // public event Action Refresh;
         public enum enMode
         {
             AddNew = 1,
@@ -355,11 +356,14 @@ namespace DVLD_Project
                 MessageBox.Show("Person Data Saved Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 DataBack?.Invoke(this, _Person.PersonID);
+               // Refresh?.Invoke();
             }
             else
             {
                 MessageBox.Show("Error: Data Is Not Saved Successfully", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
+            
 
         }
 
@@ -429,6 +433,8 @@ namespace DVLD_Project
                 //MessageBox.Show("Handling Image Successfully");
             }
             SaveToDB();
+
+          
 
         }
 

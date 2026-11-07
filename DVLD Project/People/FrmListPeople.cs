@@ -1,4 +1,5 @@
-﻿using DVLD_Buisness;
+﻿using Course19;
+using DVLD_Buisness;
 using FontAwesome.Sharp;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,8 @@ namespace DVLD_Project
     {
 
         private int _Records;
+
+        DataTable _dtPerson = clsPerson.GetAllPersons();
         public FrmListPeople()
         {
             InitializeComponent();
@@ -24,7 +27,7 @@ namespace DVLD_Project
 
         private void frmPeople_Load(object sender, EventArgs e)
         {
-            _ApplyCleanGridViewStyle();
+            clsUI.ApplyCleanGridViewStyle(DataGridViewAllPerson);
             _LoadPersonsInfo();
 
           //  btnAddNewPerson.Image = IconChar.UserPlus.ToBitmap(Color.Blue);
@@ -32,16 +35,16 @@ namespace DVLD_Project
 
         private void _LoadPersonsInfo()
         {
-            DataTable dtPerson = clsPerson.GetAllPersons();
 
-            
-            if (dtPerson != null && dtPerson.Rows.Count > 0)
+
+            DataTable _dtPerson = clsPerson.GetAllPersons();
+            if (_dtPerson != null && _dtPerson.Rows.Count > 0)
             {
-                _Records = dtPerson.Rows.Count;
+                _Records = _dtPerson.Rows.Count;
                 lblRecords.Text = "# Records : " + _Records;
 
                 DataGridViewAllPerson.RowTemplate.Height = 35;
-                DataGridViewAllPerson.DataSource = dtPerson;
+                DataGridViewAllPerson.DataSource = _dtPerson;
             }
             else
             {
@@ -53,55 +56,11 @@ namespace DVLD_Project
             }
         }
 
-        private void btnCancel_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        private void _ApplyCleanGridViewStyle()
-
-
+        private  void _RefreshPeopleList()
         {
 
-            DataGridViewAllPerson.EnableHeadersVisualStyles = false;
-            DataGridViewAllPerson.BackgroundColor = Color.FromArgb(15, 23, 42);
-            DataGridViewAllPerson.BorderStyle = BorderStyle.None;
-            DataGridViewAllPerson.CellBorderStyle = DataGridViewCellBorderStyle.Single;
-            DataGridViewAllPerson.GridColor = Color.FromArgb(30, 40, 60);
+            _LoadPersonsInfo();
 
-
-            DataGridViewAllPerson.ColumnHeadersHeight = 40;
-            DataGridViewAllPerson.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            DataGridViewAllPerson.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 30, 50);
-            DataGridViewAllPerson.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            DataGridViewAllPerson.ColumnHeadersDefaultCellStyle.Font = new Font("Georgia", 11F, FontStyle.Bold);
-            DataGridViewAllPerson.ColumnHeadersDefaultCellStyle.Padding = new Padding(12, 0, 12, 0);
-
-
-            DataGridViewAllPerson.RowTemplate.Height = 70;
-            DataGridViewAllPerson.DefaultCellStyle.BackColor = Color.FromArgb(15, 23, 42);
-            DataGridViewAllPerson.DefaultCellStyle.ForeColor = Color.White;
-            DataGridViewAllPerson.DefaultCellStyle.SelectionBackColor = Color.FromArgb(30, 58, 138);
-            DataGridViewAllPerson.DefaultCellStyle.SelectionForeColor = Color.Cyan;
-            DataGridViewAllPerson.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            DataGridViewAllPerson.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
-
-            // Change size of Image 
-            DataGridViewAllPerson.RowsDefaultCellStyle.Padding = new Padding(3, 3, 3, 3);
-
-
-            DataGridViewAllPerson.RowHeadersVisible = false;
-            DataGridViewAllPerson.AllowUserToResizeRows = false;
-            DataGridViewAllPerson.AllowUserToResizeColumns = true;
-            DataGridViewAllPerson.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            DataGridViewAllPerson.ScrollBars = ScrollBars.Both;
-
-
-            if (DataGridViewAllPerson.Columns["Profile"] is DataGridViewImageColumn imgCol)
-            {
-                imgCol.ImageLayout = DataGridViewImageCellLayout.Zoom;
-                imgCol.Width = 90;
-            }
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
@@ -109,6 +68,159 @@ namespace DVLD_Project
 
         }
 
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmShowPersonInfo frm = new FrmShowPersonInfo((int)DataGridViewAllPerson.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+        }
+
+        private void addNewPersonToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmAddUpdatePerson frm = new FrmAddUpdatePerson();
+            frm.ShowDialog();
+            _RefreshPeopleList();
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmAddUpdatePerson frm = new FrmAddUpdatePerson((int)DataGridViewAllPerson.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            _RefreshPeopleList();
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to delete person [" + DataGridViewAllPerson.CurrentRow.Cells[0].Value.ToString() + "]", " ", MessageBoxButtons.OK, MessageBoxIcon.Question) == DialogResult.OK)
+            { 
+               
+                if(clsPerson.DeletePerson((int)DataGridViewAllPerson.CurrentRow.Cells[0].Value))
+                {
+                    MessageBox.Show("Person deleted successfully!","Successfully!", MessageBoxButtons.OK,MessageBoxIcon.Information);
+                    _RefreshPeopleList();
+                }
+
+            }
+            MessageBox.Show("Person was not Deleted because it has data link to it", "Faild", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private void sendEmailToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("No Impelementation yet !!", "Faild", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void phoneCallToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("No Impelementation yet !!", "Faild", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+            string FilterColumn = "";
+
+            switch (cmbFilterBy.Text)
+            {
+                case "Person ID":
+                    FilterColumn = "Person ID";
+                    break;
+
+                case "First Name":
+                    FilterColumn = "First Name";
+                    break;
+
+                case "Second Name":
+                    FilterColumn = "Second Name";
+                    break;
+
+                case "Third Name":
+                    FilterColumn = "Third Name";
+                    break;
+
+                case "Last Name":
+                    FilterColumn = "Last Name";
+                    break;
+
+                case "Country Name":
+                    FilterColumn = "Country Name";
+                    break;
+
+                case "Gendor":
+                    FilterColumn = "Gender";
+                    break;
+
+                case "Phone":
+                    FilterColumn = "Phone";
+                    break;
+
+                case "Email":
+                    FilterColumn = "Email";
+                    break;
+
+                case "National No":
+                    FilterColumn = "National No";
+                    break;
+
+                default:
+                    FilterColumn = "None";
+                    break;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtFilterValue.Text) || FilterColumn == "None")
+            {
+                _dtPerson.DefaultView.RowFilter = "";
+                lblRecords.Text = DataGridViewAllPerson.Rows.Count.ToString();
+                return;
+            }
+
+             
+            if (FilterColumn == "Person ID")
+                _dtPerson.DefaultView.RowFilter = string.Format("[{0}] = {1}", FilterColumn, txtFilterValue.Text);
+            else
+                _dtPerson.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", FilterColumn, txtFilterValue.Text);
+
+            lblRecords.Text = DataGridViewAllPerson.Rows.Count.ToString();
+        }
+
+        private void DataGridViewAllPerson_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                DataGridViewAllPerson.ClearSelection();
+
+                DataGridViewAllPerson.Rows[e.RowIndex].Selected = true;
+
+                DataGridViewAllPerson.CurrentCell = DataGridViewAllPerson.Rows[e.RowIndex].Cells[0];
+            }
+
+        }
+
+        private void btnAddNewPerson_Click_1(object sender, EventArgs e)
+        {
+            FrmAddUpdatePerson frm = new FrmAddUpdatePerson();
+            frm.ShowDialog();
+        }
+
+        private void btnClose1_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (cmbFilterBy.Text == "Person ID")
+                e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+        }
+
+        private void cmbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+            txtFilterValue.Visible = (cmbFilterBy.Text != "None");
+            if (txtFilterValue.Visible)
+            {
+                txtFilterValue.Text = "";
+                txtFilterValue.Focus();
+            }
+
+        }
 
         protected override CreateParams CreateParams
 
@@ -122,5 +234,6 @@ namespace DVLD_Project
             }
         }
 
+     
     }
 }

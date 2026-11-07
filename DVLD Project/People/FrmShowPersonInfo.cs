@@ -24,17 +24,7 @@ namespace DVLD_Project
             InitializeComponent();
             ctrlPersonCard1.LoadPersonInfo(NationalNo);
         }
-
-        private void btnCancel_MouseEnter(object sender, EventArgs e)
-        {
-            clsUI.MauseEnterLeave(btnCancel, 88, 31);
-        }
-
-        private void btnCancel_MouseLeave(object sender, EventArgs e)
-        {
-            clsUI.MauseEnterLeave(btnCancel, 86, 29);
-        }
-
+         
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();

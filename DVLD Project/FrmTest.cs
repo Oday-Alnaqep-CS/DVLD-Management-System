@@ -10,16 +10,11 @@ using System.Windows.Forms;
 
 namespace DVLD_Project
 {
-    public partial class Form1 : Form
+    public partial class FrmTest : Form
     {
-        public Form1()
+        public FrmTest()
         {
             InitializeComponent();
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            
         }
     }
 }

@@ -8,10 +8,11 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>DVLD_Project</RootNamespace>
     <AssemblyName>DVLD Project</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -46,26 +47,113 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.cs">
+    <Compile Include="People\FrmFindPerson.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <Compile Include="People\FrmFindPerson.Designer.cs">
+      <DependentUpon>FrmFindPerson.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmTest.Designer.cs">
+      <DependentUpon>FrmTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Global Classes\ClsUI.cs" />
+    <Compile Include="People\Controls\ctrlPersonCardWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\Controls\ctrlPersonCardWithFilter.Designer.cs">
+      <DependentUpon>ctrlPersonCardWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Global Classes\ClsGlobal.cs" />
+    <Compile Include="Global Classes\clsUtil.cs" />
+    <Compile Include="Global Classes\clsValidatoin.cs" />
+    <Compile Include="People\Controls\ctrlShowPersonCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\Controls\ctrlShowPersonCard.Designer.cs">
+      <DependentUpon>ctrlShowPersonCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\FrmAddUpdatePerson.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\FrmAddUpdatePerson.Designer.cs">
+      <DependentUpon>FrmAddUpdatePerson.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login\FrmForgotPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login\FrmForgotPassword.Designer.cs">
+      <DependentUpon>FrmForgotPassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login\FrmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login\FrmLogin.Designer.cs">
+      <DependentUpon>FrmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\FrmListPeople.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\FrmListPeople.Designer.cs">
+      <DependentUpon>FrmListPeople.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalSuppressions.cs" />
     <Compile Include="Image\ClsImageSetting.cs" />
+    <Compile Include="FrmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmMain.Designer.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\FrmShowPersonInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\FrmShowPersonInfo.Designer.cs">
+      <DependentUpon>FrmShowPersonInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <EmbeddedResource Include="People\FrmFindPerson.resx">
+      <DependentUpon>FrmFindPerson.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmTest.resx">
+      <DependentUpon>FrmTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\Controls\ctrlPersonCardWithFilter.resx">
+      <DependentUpon>ctrlPersonCardWithFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\Controls\ctrlShowPersonCard.resx">
+      <DependentUpon>ctrlShowPersonCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\FrmAddUpdatePerson.resx">
+      <DependentUpon>FrmAddUpdatePerson.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login\FrmForgotPassword.resx">
+      <DependentUpon>FrmForgotPassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login\FrmLogin.resx">
+      <DependentUpon>FrmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\FrmListPeople.resx">
+      <DependentUpon>FrmListPeople.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMain.resx">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\FrmShowPersonInfo.resx">
+      <DependentUpon>FrmShowPersonInfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
+      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Image\CountriesFlag\MClient.text" />
     <None Include="Properties\Settings.settings">
@@ -90,10 +178,7 @@
   <ItemGroup>
     <Folder Include="Applications\" />
     <Folder Include="Drivers\" />
-    <Folder Include="Global Classes\" />
     <Folder Include="Licenses\" />
-    <Folder Include="Login\" />
-    <Folder Include="People\" />
     <Folder Include="Setting\" />
     <Folder Include="Tests\" />
     <Folder Include="User\" />
@@ -168,20 +253,160 @@
     <Content Include="Image\CustomersImage\Yahya.png" />
     <Content Include="Image\UsersImage\Oday.jpg" />
     <Content Include="Image\UsersImage\Salah.jpg" />
+    <Content Include="Resources\account_settings 64.png" />
     <Content Include="Resources\ActiveImage.png" />
+    <Content Include="Resources\Add New User 32.png" />
+    <Content Include="Resources\Add New User 72.png" />
+    <Content Include="People\Add Person 40.png" />
+    <Content Include="Resources\Add Person 72.png" />
+    <Content Include="Resources\AddAppointment 32.png" />
+    <Content Include="Resources\AddPerson 32.png" />
+    <Content Include="Resources\Address 32.png" />
+    <Content Include="Resources\Application Types 512.png" />
+    <Content Include="Resources\Application Types 64.png" />
+    <Content Include="Resources\Applications 64.png" />
+    <Content Include="Resources\Applications.png" />
+    <Content Include="Resources\ApplicationTitle.png" />
+    <Content Include="Resources\ApplicationType.png" />
+    <Content Include="Resources\BirdOfYemen.jpg" />
+    <Content Include="Resources\bIrdOfYemen_Png.png" />
+    <Content Include="Resources\Calendar 32.png" />
+    <Content Include="Resources\call 32.png" />
     <Content Include="Resources\Camera.png" />
-    <Content Include="Resources\ddd.png" />
+    <Content Include="Resources\Cars 48.png" />
+    <Content Include="Resources\Close 32.png" />
+    <Content Include="Resources\Close 64.png" />
+    <Content Include="Resources\CloseBlack.png" />
+    <Content Include="Resources\closeBlack32.png" />
+    <Content Include="Resources\Coat-of-arms-of-Yemen.png" />
+    <Content Include="Resources\Count 32.png" />
+    <Content Include="Resources\Country 32.png" />
+    <Content Include="Resources\cross 32.png" />
+    <Content Include="Resources\cross 64.png" />
+    <Content Include="Resources\Damaged Driving License 32.png" />
     <Content Include="Resources\DeactiveImage.png" />
     <Content Include="Resources\DefaultFemaleAvatar.png" />
     <Content Include="Resources\DefaultImage.png" />
     <Content Include="Resources\DefaultImage1.png" />
     <Content Include="Resources\DefaultMaleAvatar.png" />
+    <Content Include="Resources\Delete 32 2.png" />
+    <Content Include="Resources\Delete 32.png" />
+    <Content Include="Resources\Delete User 32.png" />
     <Content Include="Resources\DeleteImage.png" />
+    <Content Include="Resources\Detain 32.png" />
+    <Content Include="Resources\Detain 512.png" />
+    <Content Include="Resources\Detain 64.png" />
+    <Content Include="Resources\Detained Driving License 32.png" />
+    <Content Include="Resources\Driver License 48.png" />
+    <Content Include="Resources\Driver Main.png" />
+    <Content Include="Resources\Drivers 64.png" />
+    <Content Include="Resources\driving-test 512.png" />
+    <Content Include="Resources\DVLD Logo.png" />
+    <Content Include="Resources\edit 32.png" />
+    <Content Include="Resources\Edit User 32.png" />
     <Content Include="Resources\EditImage.png" />
-    <Content Include="Resources\Folder.png" />
-    <Content Include="Resources\FrmLogin.jpg" />
-    <Content Include="Resources\FrmLogin1.jpg" />
-    <Content Include="Resources\FrmLogin2.jpg" />
+    <Content Include="Resources\Email 32.png" />
+    <Content Include="Resources\Exit 64.png" />
+    <Content Include="Resources\Faild.png" />
+    <Content Include="Resources\Female 512.png" />
+    <Content Include="Resources\IconLogo.png" />
+    <Content Include="Resources\International 32.png" />
+    <Content Include="Resources\InternationalLicense_Image.png" />
+    <Content Include="Resources\international_Image_White.png" />
+    <Content Include="Resources\IssueDrivingLicense 32.png" />
+    <Content Include="Resources\License Type 32.png" />
+    <Content Include="Resources\License View 32.png" />
+    <Content Include="Resources\LicenseView 400.png" />
+    <Content Include="Resources\List 32.png" />
+    <Content Include="Resources\Local 32.png" />
+    <Content Include="Resources\Local Driving License 512.png" />
+    <Content Include="Resources\LocalDriving License.png" />
+    <Content Include="Resources\loginScreen.jpg" />
+    <Content Include="Resources\Logo Final.jpg" />
+    <Content Include="Resources\Lost Driving License 32.png" />
+    <Content Include="Resources\Male 512.png" />
+    <Content Include="Resources\Man 32 - Copy (2).png" />
+    <Content Include="Resources\Man 32.png" />
+    <Content Include="Resources\Manage Applications 32.png" />
+    <Content Include="Resources\Manage Applications 64.png" />
+    <Content Include="Resources\Manage People.png" />
+    <Content Include="Resources\money 32 - 2.png" />
+    <Content Include="Resources\money 32.png" />
+    <Content Include="Resources\New Application 64.png" />
+    <Content Include="Resources\New Driving License 32.png" />
+    <Content Include="Resources\Next 32.png" />
+    <Content Include="Resources\Next 64.png" />
+    <Content Include="Resources\Notes 32.png" />
+    <Content Include="Resources\Number 32.png" />
+    <Content Include="Resources\Passed.png" />
+    <Content Include="Resources\PassedTests 32.png" />
+    <Content Include="Resources\Password 32.png" />
+    <Content Include="Resources\People 400.png" />
+    <Content Include="Resources\People 512.png" />
+    <Content Include="Resources\People 64.png" />
+    <Content Include="Resources\peopleN_64 (1).jpg" />
+    <Content Include="Resources\Person 32.png" />
+    <Content Include="Resources\PersonDetails 32.png" />
+    <Content Include="Resources\PersonLicenseHistory 32.png" />
+    <Content Include="Resources\PersonLicenseHistory 512.png" />
+    <Content Include="Resources\Phone 32.png" />
+    <Content Include="Resources\Prev 32.png" />
+    <Content Include="Resources\Prev 64.png" />
+    <Content Include="Resources\Question 32.png" />
+    <Content Include="Resources\Release Detained License 32.png" />
+    <Content Include="Resources\Release Detained License 512.png" />
+    <Content Include="Resources\Release Detained License 64.png" />
+    <Content Include="Resources\Renew Driving License 32.png" />
+    <Content Include="Resources\Retake Test 32.png" />
+    <Content Include="Resources\Save 32.png" />
+    <Content Include="Resources\Schedule Test 32.png" />
+    <Content Include="Resources\Schedule Test 512.png" />
+    <Content Include="Resources\SearchPerson.png" />
+    <Content Include="Resources\send email 32.png" />
+    <Content Include="Resources\Sign Out 32.png" />
+    <Content Include="Resources\SignOut 64.png" />
+    <Content Include="Resources\sign_in 32.png" />
+    <Content Include="Resources\sign_out 32 -2.png" />
+    <Content Include="Resources\Street Test 32.png" />
+    <Content Include="Resources\Tags.txt" />
+    <Content Include="Resources\Test 32.png" />
+    <Content Include="Resources\Test Type 64.png" />
+    <Content Include="Resources\TestType 32.png" />
+    <Content Include="Resources\TestType 512.png" />
+    <Content Include="Resources\User 32 -2.png" />
+    <Content Include="Resources\Users 2 400.png" />
+    <Content Include="Resources\Users 2 64.png" />
+    <Content Include="Resources\users 64.png" />
+    <Content Include="Resources\verfideUserIcon.png" />
+    <Content Include="Resources\Vision 512.png" />
+    <Content Include="Resources\Vision Test 32.png" />
+    <Content Include="Resources\Vision Test Schdule.png" />
+    <Content Include="Resources\wallpaper.jpg" />
+    <Content Include="Resources\WallPaper2.jpg" />
+    <Content Include="Resources\Woman 32.png" />
+    <Content Include="Resources\Written Test 32 Sechdule.png" />
+    <Content Include="Resources\Written Test 32.png" />
+    <Content Include="Resources\Written Test 512.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FontAwesome">
+      <Version>4.7.0</Version>
+    </PackageReference>
+    <PackageReference Include="FontAwesome.Sharp">
+      <Version>6.6.0</Version>
+    </PackageReference>
+    <PackageReference Include="Guna.UI2.WinForms">
+      <Version>2.0.4.8</Version>
+    </PackageReference>
+    <PackageReference Include="SeriesIDParser">
+      <Version>12.1.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData">
+      <Version>10.0.14</Version>
+    </PackageReference>
+    <PackageReference Include="ThemeController.ForGunaUI2">
+      <Version>1.0.0</Version>
+    </PackageReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

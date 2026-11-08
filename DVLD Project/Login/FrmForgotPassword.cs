@@ -74,9 +74,9 @@ namespace DVLD_Project
             if (selectedMethod == "Email")
             {
                 
-                bool isSent = await clsEmailSender.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "HHHHH");
-              //  bool isSent = await clsEmailSender.SendPasswordToEmailAsync("mohammedabdullahnomanqaid@gmail.com", "KOKO");
-              //  bool isSent = await clsEmailSender.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "DVLD123");
+                bool isSent = await clsEmailSender.SendEmailAsync("alnaqepoday105@gmail.com", "HHHHH");
+              //  bool isSent = await clsEmailSend.SendPasswordToEmailAsync("mohammedabdullahnomanqaid@gmail.com", "KOKO");
+              //  bool isSent = await clsEmailSend.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "DVLD123");
 
 
                 if (isSent)

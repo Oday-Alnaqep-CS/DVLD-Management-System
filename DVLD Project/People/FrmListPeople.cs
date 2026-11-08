@@ -90,7 +90,7 @@ namespace DVLD_Project
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to delete person [" + DataGridViewAllPerson.CurrentRow.Cells[0].Value.ToString() + "]", " ", MessageBoxButtons.OK, MessageBoxIcon.Question) == DialogResult.OK)
+            if (MessageBox.Show("Are you sure you want to delete person [" + DataGridViewAllPerson.CurrentRow.Cells[0].Value.ToString() + "]", " ", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.OK)
             { 
                
                 if(clsPerson.DeletePerson((int)DataGridViewAllPerson.CurrentRow.Cells[0].Value))
@@ -103,9 +103,18 @@ namespace DVLD_Project
             MessageBox.Show("Person was not Deleted because it has data link to it", "Faild", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-        private void sendEmailToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void sendEmailToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("No Impelementation yet !!", "Faild", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+            FrmSendToEmail frm = new FrmSendToEmail((int)DataGridViewAllPerson.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+
+            //bool isSent = await clsEmailSender.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "HHHHH");
+            //  bool isSent = await clsEmailSend.SendPasswordToEmailAsync("mohammedabdullahnomanqaid@gmail.com", "KOKO");
+            //  bool isSent = await clsEmailSend.SendPasswordToEmailAsync("alnaqepoday105@gmail.com", "DVLD123");
+
+
+          
         }
 
         private void phoneCallToolStripMenuItem_Click(object sender, EventArgs e)

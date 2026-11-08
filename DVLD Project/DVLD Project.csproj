@@ -47,6 +47,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsEmailSend.cs" />
+    <Compile Include="FrmSendToEmail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSendToEmail.Designer.cs">
+      <DependentUpon>FrmSendToEmail.cs</DependentUpon>
+    </Compile>
     <Compile Include="People\FrmFindPerson.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -115,6 +122,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FrmSendToEmail.resx">
+      <DependentUpon>FrmSendToEmail.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="People\FrmFindPerson.resx">
       <DependentUpon>FrmFindPerson.cs</DependentUpon>
     </EmbeddedResource>

@@ -117,27 +117,27 @@ namespace DVLD_Buisness
 
         public static DataTable GetAllUsers()
         {
-            return clsUser.GetAllUsers();
+            return clsUsersData.GetAllUsers();
         }
 
         public static bool DeleteUser(int UserID)
         {
-            return clsUser.DeleteUser(UserID);
+            return clsUsersData.DeleteUser(UserID);
         }
 
         public static bool IsUserExist(int UserID)
         {
-            return clsUser.IsUserExist(UserID);
+            return clsUsersData.IsUserExist(UserID);
         }
 
         public static bool IsUserExist(string UserName)
         {
-            return clsUser.IsUserExist(UserName);
+            return clsUsersData.IsUserExist(UserName);
         }
 
         public static bool IsUserExistForPersonID(int PersonID)
         {
-            return clsUser.IsUserExistForPersonID(PersonID);
+            return clsUsersData.IsUserExistForPersonID(PersonID);
         }
     }
 }

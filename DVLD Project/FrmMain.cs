@@ -29,5 +29,11 @@ namespace DVLD_Project
             FrmLogin frm = new FrmLogin();
             frm.ShowDialog();
         }
+
+        private void toolStripMenuItem23_Click(object sender, EventArgs e)
+        {
+            FrmAddUpdateUser frm = new FrmAddUpdateUser();
+            frm.ShowDialog();
+        }
     }
 }

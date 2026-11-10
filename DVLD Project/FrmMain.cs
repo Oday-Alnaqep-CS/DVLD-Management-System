@@ -22,5 +22,12 @@ namespace DVLD_Project
             FrmListPeople frm = new FrmListPeople();
             frm.ShowDialog();
         }
+
+        private void toolStripMenuItem27_Click(object sender, EventArgs e)
+        {
+            this.Close();
+            FrmLogin frm = new FrmLogin();
+            frm.ShowDialog();
+        }
     }
 }

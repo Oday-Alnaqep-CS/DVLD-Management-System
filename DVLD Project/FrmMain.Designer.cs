@@ -371,6 +371,7 @@
             this.toolStripMenuItem27.Name = "toolStripMenuItem27";
             this.toolStripMenuItem27.Size = new System.Drawing.Size(329, 38);
             this.toolStripMenuItem27.Text = "Sign Out";
+            this.toolStripMenuItem27.Click += new System.EventHandler(this.toolStripMenuItem27_Click);
             // 
             // FrmMain
             // 

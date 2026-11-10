@@ -16,5 +16,10 @@ namespace DVLD_Project
         {
             InitializeComponent();
         }
+
+        private void FrmTest_Load(object sender, EventArgs e)
+        {
+            ctrlUserCard1.LoadUserInfo(3);
+        }
     }
 }

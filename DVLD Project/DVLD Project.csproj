@@ -48,10 +48,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="clsEmailSend.cs" />
-    <Compile Include="FrmSendToEmail.cs">
+    <Compile Include="ctrlUserCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ctrlUserCard.Designer.cs">
+      <DependentUpon>ctrlUserCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Global Classes\FrmSendToEmail.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmSendToEmail.Designer.cs">
+    <Compile Include="Global Classes\FrmSendToEmail.Designer.cs">
       <DependentUpon>FrmSendToEmail.cs</DependentUpon>
     </Compile>
     <Compile Include="People\FrmFindPerson.cs">
@@ -122,7 +128,10 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="FrmSendToEmail.resx">
+    <EmbeddedResource Include="ctrlUserCard.resx">
+      <DependentUpon>ctrlUserCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Global Classes\FrmSendToEmail.resx">
       <DependentUpon>FrmSendToEmail.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\FrmFindPerson.resx">

@@ -28,33 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.ctrlPersonCardWithFilter1 = new DVLD_Project.ctrlPersonCardWithFilter();
+            this.ctrlUserCard1 = new DVLD_Project.ctrlUserCard();
             this.SuspendLayout();
             // 
-            // ctrlPersonCardWithFilter1
+            // ctrlUserCard1
             // 
-            this.ctrlPersonCardWithFilter1.BackColor = System.Drawing.Color.White;
-            this.ctrlPersonCardWithFilter1.FilterEnabled = true;
-            this.ctrlPersonCardWithFilter1.Location = new System.Drawing.Point(89, 71);
-            this.ctrlPersonCardWithFilter1.Name = "ctrlPersonCardWithFilter1";
-            this.ctrlPersonCardWithFilter1.ShowAddPerson = true;
-            this.ctrlPersonCardWithFilter1.Size = new System.Drawing.Size(1008, 439);
-            this.ctrlPersonCardWithFilter1.TabIndex = 0;
+            this.ctrlUserCard1.BackColor = System.Drawing.Color.White;
+            this.ctrlUserCard1.Location = new System.Drawing.Point(111, 83);
+            this.ctrlUserCard1.Name = "ctrlUserCard1";
+            this.ctrlUserCard1.Size = new System.Drawing.Size(1026, 459);
+            this.ctrlUserCard1.TabIndex = 0;
             // 
             // FrmTest
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1291, 727);
-            this.Controls.Add(this.ctrlPersonCardWithFilter1);
+            this.Controls.Add(this.ctrlUserCard1);
             this.Name = "FrmTest";
             this.Text = "FrmTest";
+            this.Load += new System.EventHandler(this.FrmTest_Load);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private ctrlPersonCardWithFilter ctrlPersonCardWithFilter1;
+        private ctrlUserCard ctrlUserCard1;
     }
 }

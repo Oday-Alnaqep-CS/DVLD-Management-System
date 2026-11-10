@@ -168,22 +168,22 @@ namespace DVLD_Project
               
 
             }
-          
-
-            //string username = txtUserName.Text;
-            //string password = txtPassword.Text;
 
 
-            //if (CheRememberMe.Checked)
-            //{
+            string username = txtUserName.Text;
+            string password = txtPassword.Text;
 
-            //    ClsGlobal.RememberUsernameAndPassword(username, password);
-            //}
-            //else
-            //{
 
-            //    ClsGlobal.RememberUsernameAndPassword("", "");
-            //}
+            if (CheRememberMe.Checked)
+            {
+
+                ClsGlobal.RememberUsernameAndPassword(username, password);
+            }
+            else
+            {
+
+                ClsGlobal.RememberUsernameAndPassword("", "");
+            }
 
             FrmMain MainForm = new FrmMain();
             MainForm.Show();

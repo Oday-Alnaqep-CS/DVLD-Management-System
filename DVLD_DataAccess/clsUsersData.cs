@@ -44,7 +44,7 @@ namespace DVLD_DataAccess
             return IsFound;
         }
 
-        public static bool GetUserInfoByPersonID(  int PersonID, ref int UserID, string UserName, ref string Password, ref bool IsActive)
+        public static bool GetUserInfoByPersonID(  int PersonID, ref int UserID, ref string UserName, ref string Password, ref bool IsActive)
         {
             bool IsFound = false;
 

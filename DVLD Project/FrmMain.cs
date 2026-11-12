@@ -72,7 +72,8 @@ namespace DVLD_Project
 
         private void ManageTestTypeMenuItem_Click(object sender, EventArgs e)
         {
-
+            FrmManageTestType frm = new FrmManageTestType();
+            frm.ShowDialog();
         }
     }
 }

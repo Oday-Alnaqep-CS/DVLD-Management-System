@@ -13,38 +13,37 @@ namespace DVLD_DataAccess
 
         public static bool GetApplicationTypeInfoByID(int ApplicationTypeID, ref string ApplicationTypeTitle, ref float ApplicationFees)
         {
-
             bool IsFound = false;
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string Query = "Select * from ApplicationTypes Where ApplicationTypeID =@ApplicationTypeID";
-            SqlCommand Command = new SqlCommand(Query, Connection);
-            Command.Parameters.AddWithValue("@ApplicationTypeID", ApplicationTypeID);
+            string ConnectionString = clsDataAccessSettings.ConnectionString;
+            string Query = "SELECT ApplicationTypeTitle, ApplicationFees FROM ApplicationTypes WHERE ApplicationTypeID = @ApplicationTypeID";
 
-            try
+            using (SqlConnection Connection = new SqlConnection(ConnectionString))
             {
-                Connection.Open();
-                SqlDataReader reader = Command.ExecuteReader();
-
-                if (reader.Read())
+                using (SqlCommand Command = new SqlCommand(Query, Connection))
                 {
-                    IsFound = true;
-                    ApplicationTypeTitle = (string)reader["ApplicationTypeTitle"];
-                    ApplicationFees = (float)reader["ApplicationFees"];
-                    reader.Close();
+                    Command.Parameters.AddWithValue("@ApplicationTypeID", ApplicationTypeID);
 
+                    try
+                    {
+                        Connection.Open();
+                        using (SqlDataReader reader = Command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                IsFound = true;
+                                ApplicationTypeTitle = reader["ApplicationTypeTitle"].ToString();
+
+                                
+                                ApplicationFees = Convert.ToSingle(reader["ApplicationFees"]);
+                            }
+                        }  
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine("Error in GetApplicationTypeInfoByID: " + ex.Message);
+                        IsFound = false;
+                    }
                 }
-                IsFound = false;
-                reader.Close();
-
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine("Error in GetApplicationTypeInfoByID: " + ex.Message);
-                throw ex;
-            }
-            finally
-            {
-                Connection.Close();
             }
             return IsFound;
         }
@@ -79,13 +78,14 @@ namespace DVLD_DataAccess
         {
             int NewApplicationType = -1;
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string Query = "INSERT into ApplicationTypes (ApplicationTypeTitle,ApplicationFees)" +
-                                "Values (@Title,@Fees);" +
-                                "SELECT SCOPE_IDENTITY();";
+            string Query = "INSERT INTO ApplicationTypes (ApplicationTypeTitle, ApplicationFees) " +
+                           "VALUES (@Title, @Fees); " +
+                           "SELECT SCOPE_IDENTITY();";
 
             SqlCommand Command = new SqlCommand(Query, Connection);
-            Command.Parameters.AddWithValue("@ApplicationTypeTitle", Title);
-            Command.Parameters.AddWithValue("@ApplicationFees", Fees);
+            
+            Command.Parameters.AddWithValue("@Title", Title);
+            Command.Parameters.AddWithValue("@Fees", Fees);
 
             try
             {
@@ -95,12 +95,10 @@ namespace DVLD_DataAccess
                 {
                     NewApplicationType = id;
                 }
-
-
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error adding new ApplicationType: " + ex.Message);
+                System.Diagnostics.Debug.WriteLine("Error adding new ApplicationType: " + ex.Message);
                 NewApplicationType = -1;
             }
             finally
@@ -108,18 +106,21 @@ namespace DVLD_DataAccess
                 Connection.Close();
             }
             return NewApplicationType;
-
         }
 
         public static bool UpdateApplicationType(int ApplicationTypeID, string Title, float Fees)
         {
             bool IsUpdate = false;
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string Query = "Update ApplicationTypes SET ApplicationTypeTitle = @Title, ApplicationFees =@Fees Where ApplicationTypeID =@ApplicationTypeID";
+            string Query = "UPDATE ApplicationTypes SET ApplicationTypeTitle = @Title, ApplicationFees = @Fees " +
+                           "WHERE ApplicationTypeID = @ApplicationTypeID";
 
             SqlCommand Command = new SqlCommand(Query, Connection);
-            Command.Parameters.AddWithValue("@ApplicationTypeTitle", Title);
-            Command.Parameters.AddWithValue("@ApplicationFees", Fees);
+
+          
+            Command.Parameters.AddWithValue("@Title", Title);
+            Command.Parameters.AddWithValue("@Fees", Fees);
+            Command.Parameters.AddWithValue("@ApplicationTypeID", ApplicationTypeID);  
 
             try
             {
@@ -127,11 +128,10 @@ namespace DVLD_DataAccess
                 int rowsAffected = Command.ExecuteNonQuery();
 
                 IsUpdate = rowsAffected > 0;
-
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error Update ApplicationType: " + ex.Message);
+                System.Diagnostics.Debug.WriteLine("Error Update ApplicationType: " + ex.Message);
                 IsUpdate = false;
             }
             finally
@@ -140,7 +140,6 @@ namespace DVLD_DataAccess
             }
             return IsUpdate;
         }
-
 
 
     }

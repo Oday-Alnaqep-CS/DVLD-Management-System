@@ -17,7 +17,7 @@ namespace DVLD_Project
     public partial class ctrlShowPersonCard : UserControl
     {
         private clsPerson _Person;
-        private int _PersonID = 2;
+        private int _PersonID;
         public int PersonID
         {
             get { return _PersonID; }
@@ -40,6 +40,7 @@ namespace DVLD_Project
 
         public void LoadPersonInfo(int PersonId)
         {
+            _PersonID = PersonId;
             _Person = clsPerson.Find(PersonId);
             if (_Person == null)
             {

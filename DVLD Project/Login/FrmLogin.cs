@@ -1,4 +1,5 @@
-﻿using FontAwesome.Sharp;
+﻿using DVLD_Buisness;
+using FontAwesome.Sharp;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -151,91 +152,47 @@ namespace DVLD_Project
         {
             // txtPassword.IconRight = FontAwesome.Sharp.IconChar.EyeSlash.ToBitmap(Color.Black, 22);
 
-            string Username = "";
-            string Password = "";
 
-            if (ClsGlobal.GetStoredCredential(ref Username, ref Password))
+
+            clsUser User = clsUser.FindUserByUserNameAndPassword(txtUserName.Text, txtPassword.Text);
+            if (User != null)
             {
-              if (  txtUserName.Text == Username && txtPassword.Text == Password)
+
+                string username = txtUserName.Text;
+                string password = txtPassword.Text;
+
+
+                if (CheRememberMe.Checked)
                 {
-                    //MessageBox.Show("Login successful!");
+
+                    ClsGlobal.RememberUsernameAndPassword(username, password);
                 }
                 else
                 {
-                    MessageBox.Show("Invalid username or password.");
+
+                    ClsGlobal.RememberUsernameAndPassword("", "");
+                }
+                
+                if (!User.IsActive)
+                {
+                    txtUserName.Focus();
+                    MessageBox.Show("Your account is not Active, Contact Admin!", "In Active", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-              
-
-            }
 
 
-            string username = txtUserName.Text;
-            string password = txtPassword.Text;
-
-
-            if (CheRememberMe.Checked)
-            {
-
-                ClsGlobal.RememberUsernameAndPassword(username, password);
+                ClsGlobal.CurrentUser = User;
+                this.Hide();
+                FrmMain MainForm = new FrmMain();
+                MainForm.Show();
+               
             }
             else
             {
-
-                ClsGlobal.RememberUsernameAndPassword("", "");
+                txtUserName.Focus();
+                MessageBox.Show("Invalid username or password.", "Wrong Credintials", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-            FrmMain MainForm = new FrmMain();
-            MainForm.Show();
-            this.Hide();
-
-
-            //ClsUser User = ClsUser.FindByUsernameAndPassword(username, password, ref ErrorMessage);
-
-            //if (User != null)
-
-            //{
-
-            //    if (User.Status == 0)
-
-            //    {
-
-            //        MessageBox.Show("This account is inactive. Please contact the system administrator.",
-            //        "Account Inactive",
-            //        MessageBoxButtons.OK,
-            //        MessageBoxIcon.Error);
-
-            //        return;
-            //    }
-
-            //    User.UserName = username;
-
-            //    ClsGlobal.CurrentUser = User;
-
-            //    if (CheRememberMe.Checked)
-            //    {
-
-            //        ClsGlobal.RememberUsernameAndPassword(username, password);
-            //    }
-            //    else
-            //    {
-
-            //        ClsGlobal.RememberUsernameAndPassword("", "");
-            //    }
-
-            //    FrmMain MainForm = new FrmMain();
-            //    MainForm.Show();
-            //    this.Hide();
-
-            //}
-            //else
-            //{
-
-            //    MessageBox.Show("This User is not found. Please enter the correct User.",
-            //      "Invalid username or password!",
-            //      MessageBoxButtons.OK,
-            //      MessageBoxIcon.Error);
-            //}
         }
 
         private void btnClose_Click(object sender, EventArgs e)

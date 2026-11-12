@@ -48,6 +48,12 @@ namespace DVLD_Project
             set { _FilterEnabled = value; cbFilterBy.Enabled = _FilterEnabled; }
         }
 
+        public void SetEnabled()
+        {
+            txtFilterValue.Visible = false;
+            btnAddPerson.Visible = false;
+            btnFind.Visible = false;
+        }
         public int _PersonID = -1;
 
         // Expose PersonID from the underlying person card control
@@ -65,12 +71,14 @@ namespace DVLD_Project
         public ctrlPersonCardWithFilter()
         {
             InitializeComponent();
+
         }
 
         // Load person info programmatically using ID
         public void LoadPersonInfo(int PersonID)
         {
-            cbFilterBy.SelectedIndex = 1;
+            SetEnabled();
+            cbFilterBy.SelectedIndex = 0;
             txtFilterValue.Text = PersonID.ToString();
             FindNow();
         }
@@ -111,7 +119,7 @@ namespace DVLD_Project
 
         private void ctrlPersonCardWithFilter_Load(object sender, EventArgs e)
         {
-            cbFilterBy.SelectedIndex = 1;
+            cbFilterBy.SelectedIndex = 0;
             txtFilterValue.Focus();
         }
 
@@ -151,6 +159,7 @@ namespace DVLD_Project
         // Handle data returned from the Add Person form
         public void DataBackEvent(object sender, int PersonID)
         {
+           
             cbFilterBy.SelectedIndex = 0;
             txtFilterValue.Text = PersonID.ToString();
             ctrlPersonCard1.LoadPersonInfo(PersonID);

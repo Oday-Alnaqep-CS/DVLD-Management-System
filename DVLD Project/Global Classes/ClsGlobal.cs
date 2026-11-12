@@ -6,12 +6,14 @@ using System.Threading.Tasks;
 using System.IO;
 using System.Windows.Forms;
 using System.Security.Cryptography;
+using DVLD_Buisness;
 
 namespace DVLD_Project
 {
     public class ClsGlobal
     {
 
+        public static clsUser CurrentUser ;
         public static string Encrypt(string text) =>
       string.IsNullOrEmpty(text) ? "" : Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(text), null, DataProtectionScope.CurrentUser));
 

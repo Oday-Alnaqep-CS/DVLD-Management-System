@@ -38,6 +38,7 @@ namespace DVLD_Buisness
             this.UserName = Username;
             this.Password = password;
             this.IsActive = Isactive;
+            this.Mode = enMode.Update;
         }
         private bool _AddNewUser()
         {

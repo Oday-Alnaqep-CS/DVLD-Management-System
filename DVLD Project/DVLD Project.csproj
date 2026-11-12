@@ -53,6 +53,18 @@
     <Compile Include="Applications\FrmUpdateApplicationType.Designer.cs">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmManageTestType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmManageTestType.Designer.cs">
+      <DependentUpon>FrmManageTestType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmUpdateTestType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmUpdateTestType.Designer.cs">
+      <DependentUpon>FrmUpdateTestType.cs</DependentUpon>
+    </Compile>
     <Compile Include="Global Classes\clsEmailSend.cs" />
     <Compile Include="User\ctrlUserCard.cs">
       <SubType>UserControl</SubType>
@@ -160,6 +172,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Applications\FrmUpdateApplicationType.resx">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmManageTestType.resx">
+      <DependentUpon>FrmManageTestType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmUpdateTestType.resx">
+      <DependentUpon>FrmUpdateTestType.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="User\ctrlUserCard.resx">
       <DependentUpon>ctrlUserCard.cs</DependentUpon>

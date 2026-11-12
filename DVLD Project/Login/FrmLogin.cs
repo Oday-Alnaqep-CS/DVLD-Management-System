@@ -150,28 +150,18 @@ namespace DVLD_Project
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            // txtPassword.IconRight = FontAwesome.Sharp.IconChar.EyeSlash.ToBitmap(Color.Black, 22);
+            
+            if (!ValidateChildren())
+            {
+                MessageBox.Show("Please fix the errors before logging in.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
 
+            clsUser User = clsUser.FindUserByUserNameAndPassword(txtUserName.Text.Trim(), txtPassword.Text.Trim());
 
-            clsUser User = clsUser.FindUserByUserNameAndPassword(txtUserName.Text, txtPassword.Text);
             if (User != null)
             {
-
-                string username = txtUserName.Text;
-                string password = txtPassword.Text;
-
-
-                if (CheRememberMe.Checked)
-                {
-
-                    ClsGlobal.RememberUsernameAndPassword(username, password);
-                }
-                else
-                {
-
-                    ClsGlobal.RememberUsernameAndPassword("", "");
-                }
                 
                 if (!User.IsActive)
                 {
@@ -180,19 +170,27 @@ namespace DVLD_Project
                     return;
                 }
 
+                
+                if (CheRememberMe.Checked)
+                {
+                    ClsGlobal.RememberUsernameAndPassword(txtUserName.Text.Trim(), txtPassword.Text.Trim());
+                }
+                else
+                {
+                    ClsGlobal.RememberUsernameAndPassword("", "");
+                }
 
+             
                 ClsGlobal.CurrentUser = User;
                 this.Hide();
                 FrmMain MainForm = new FrmMain();
                 MainForm.Show();
-               
             }
             else
             {
                 txtUserName.Focus();
                 MessageBox.Show("Invalid username or password.", "Wrong Credintials", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         private void btnClose_Click(object sender, EventArgs e)

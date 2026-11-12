@@ -185,5 +185,10 @@ namespace DVLD_Project
                 e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
             }
         }
+
+        private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

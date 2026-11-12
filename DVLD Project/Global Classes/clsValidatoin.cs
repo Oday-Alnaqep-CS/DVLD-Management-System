@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -18,7 +19,13 @@ namespace DVLD_Project
 
         }
 
+        public static bool IsNumber(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+                return false;
 
+            return float.TryParse(input, NumberStyles.Any, CultureInfo.InvariantCulture, out _);
+        }
 
     }
 }

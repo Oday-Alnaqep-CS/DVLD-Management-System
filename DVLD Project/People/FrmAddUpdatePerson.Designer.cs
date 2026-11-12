@@ -298,6 +298,7 @@
             this.txtNationalNo.Name = "txtNationalNo";
             this.txtNationalNo.Size = new System.Drawing.Size(190, 30);
             this.txtNationalNo.TabIndex = 4;
+            this.txtNationalNo.TextChanged += new System.EventHandler(this.txtNationalNo_TextChanged);
             this.txtNationalNo.Validating += new System.ComponentModel.CancelEventHandler(this.txtNationalNo_Validating);
             // 
             // pictureBox3
@@ -437,6 +438,7 @@
             this.txtPhoneNumber.Name = "txtPhoneNumber";
             this.txtPhoneNumber.Size = new System.Drawing.Size(190, 30);
             this.txtPhoneNumber.TabIndex = 7;
+            this.txtPhoneNumber.TextChanged += new System.EventHandler(this.txtPhoneNumber_TextChanged);
             // 
             // label10
             // 

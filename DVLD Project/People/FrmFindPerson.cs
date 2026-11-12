@@ -27,5 +27,10 @@ namespace DVLD_Project
             DataBack?.Invoke(this, ctrlPersonCardWithFilter1.PersonID);
             //this.Close();
         }
+
+        private void ctrlPersonCardWithFilter1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

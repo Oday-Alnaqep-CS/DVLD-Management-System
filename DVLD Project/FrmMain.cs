@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLD_Buisness;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -32,7 +33,19 @@ namespace DVLD_Project
 
         private void toolStripMenuItem23_Click(object sender, EventArgs e)
         {
-            FrmAddUpdateUser frm = new FrmAddUpdateUser();
+            FrmListUsers frm = new FrmListUsers();
+            frm.ShowDialog();
+        }
+
+        private void toolStripMenuItem25_Click(object sender, EventArgs e)
+        {
+            FrmShowPersonInfo frm = new FrmShowPersonInfo(ClsGlobal.CurrentUser.UserID);
+            frm.ShowDialog();
+        }
+
+        private void toolStripMenuItem26_Click(object sender, EventArgs e)
+        {
+            FrmChangePassword frm = new FrmChangePassword(ClsGlobal.CurrentUser.UserID);
             frm.ShowDialog();
         }
     }

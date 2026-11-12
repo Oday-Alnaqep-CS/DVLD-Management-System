@@ -123,9 +123,10 @@ namespace DVLD_DataAccess
             bool IsFound = false;
 
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string Query = "SELECT * FROM Users WHERE UserName = @UserName and Password =@Password";
+            string Query = "SELECT * FROM Users WHERE TRIM(UserName) = TRIM(@UserName) AND TRIM(Password) = TRIM(@Password)";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@UserName", UserName);
+            Command.Parameters.AddWithValue("@Password", Password);
 
             try
             {

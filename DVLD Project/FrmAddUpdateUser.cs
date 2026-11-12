@@ -18,7 +18,7 @@ namespace DVLD_Project
 
         public enum enMode { AddNew = 0 , Update = 1};
         public enMode _Mode;
-        private int _UserID = -1;
+        private int _UserID ;
         private clsUser _User;
 
         public FrmAddUpdateUser()
@@ -26,8 +26,10 @@ namespace DVLD_Project
             InitializeComponent();
             _Mode = enMode.AddNew;
         }
+
         public FrmAddUpdateUser(int UserID)
         {
+           
             InitializeComponent();
             _Mode = enMode.Update;
             _UserID = UserID;

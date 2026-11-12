@@ -314,7 +314,7 @@
             this.lblUserID.Location = new System.Drawing.Point(293, 86);
             this.lblUserID.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblUserID.Name = "lblUserID";
-            this.lblUserID.Size = new System.Drawing.Size(84, 28);
+            this.lblUserID.Size = new System.Drawing.Size(80, 27);
             this.lblUserID.TabIndex = 210;
             this.lblUserID.Text = "[????]";
             // 
@@ -464,6 +464,7 @@
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.tcUserInfo);
             this.Name = "FrmAddUpdateUser";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmAddUpdateUser";
             this.Load += new System.EventHandler(this.FrmAddUpdateUser_Load);
             this.tcUserInfo.ResumeLayout(false);

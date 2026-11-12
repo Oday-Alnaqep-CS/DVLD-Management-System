@@ -255,8 +255,10 @@ namespace DVLD_DataAccess
             DataTable UsersTable = new DataTable();
 
             SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string Query = "SELECT Users.UserID AS User ID, Users.PersonID Person ID, People.FirstName + ' ' + People.SecondName + ' ' + People.LastName AS Full Name, Users.UserName, Users.IsActive " +
-                           "FROM Users INNER JOIN People ON Users.PersonID = People.PersonID";
+            string Query = "SELECT Users.UserID AS [User ID], Users.PersonID AS [Person ID], " +
+                 "People.FirstName + ' ' + People.SecondName + ' ' +ISNULL(' ' + People.ThirdName, '') + ' ' + People.LastName AS [Full Name], " +
+                 "Users.UserName, Users.IsActive " +
+                 "FROM Users LEFT JOIN People ON Users.PersonID = People.PersonID";
 
             SqlCommand Command = new SqlCommand(Query, Connection);
 

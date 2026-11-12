@@ -32,7 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmListApplicationTypes));
             this.lblRecords = new System.Windows.Forms.Label();
             this.btnCancel = new Guna.UI2.WinForms.Guna2Button();
-            this.dgvApplicationType = new System.Windows.Forms.DataGridView();
+            this.dgvApplicationypes = new System.Windows.Forms.DataGridView();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -40,7 +40,8 @@
             this.btnAddNewApplicationType = new Guna.UI2.WinForms.Guna2Button();
             this.label2 = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationType)).BeginInit();
+            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationypes)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
@@ -81,19 +82,19 @@
             this.btnCancel.Text = "Close";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
-            // dgvApplicationType
+            // dgvApplicationypes
             // 
-            this.dgvApplicationType.BackgroundColor = System.Drawing.SystemColors.Control;
-            this.dgvApplicationType.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvApplicationType.ContextMenuStrip = this.contextMenuStrip1;
-            this.dgvApplicationType.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.dgvApplicationType.Location = new System.Drawing.Point(16, 202);
-            this.dgvApplicationType.Name = "dgvApplicationType";
-            this.dgvApplicationType.RowHeadersWidth = 51;
-            this.dgvApplicationType.RowTemplate.Height = 26;
-            this.dgvApplicationType.Size = new System.Drawing.Size(774, 281);
-            this.dgvApplicationType.TabIndex = 170;
-            this.dgvApplicationType.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvApplicationType_CellMouseDown);
+            this.dgvApplicationypes.BackgroundColor = System.Drawing.SystemColors.Control;
+            this.dgvApplicationypes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvApplicationypes.ContextMenuStrip = this.contextMenuStrip1;
+            this.dgvApplicationypes.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.dgvApplicationypes.Location = new System.Drawing.Point(5, 202);
+            this.dgvApplicationypes.Name = "dgvApplicationypes";
+            this.dgvApplicationypes.RowHeadersWidth = 51;
+            this.dgvApplicationypes.RowTemplate.Height = 26;
+            this.dgvApplicationypes.Size = new System.Drawing.Size(787, 281);
+            this.dgvApplicationypes.TabIndex = 170;
+            this.dgvApplicationypes.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvApplicationType_CellMouseDown);
             // 
             // contextMenuStrip1
             // 
@@ -172,15 +173,33 @@
             this.pictureBox3.TabIndex = 169;
             this.pictureBox3.TabStop = false;
             // 
+            // guna2Button1
+            // 
+            this.guna2Button1.BorderRadius = 30;
+            this.guna2Button1.BorderThickness = 1;
+            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.guna2Button1.FillColor = System.Drawing.Color.Red;
+            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.guna2Button1.ForeColor = System.Drawing.Color.White;
+            this.guna2Button1.Location = new System.Drawing.Point(208, 181);
+            this.guna2Button1.Name = "guna2Button1";
+            this.guna2Button1.Size = new System.Drawing.Size(385, 3);
+            this.guna2Button1.TabIndex = 195;
+            this.guna2Button1.Text = "guna2Button1";
+            // 
             // FrmListApplicationTypes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 18F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(801, 549);
+            this.Controls.Add(this.guna2Button1);
             this.Controls.Add(this.lblRecords);
             this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.dgvApplicationType);
+            this.Controls.Add(this.dgvApplicationypes);
             this.Controls.Add(this.btnAddNewApplicationType);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.pictureBox3);
@@ -190,7 +209,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Manage Application Types";
             this.Load += new System.EventHandler(this.FrmManageApplicationTypes_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationType)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationypes)).EndInit();
             this.contextMenuStrip1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
@@ -202,7 +221,7 @@
 
         private System.Windows.Forms.Label lblRecords;
         private Guna.UI2.WinForms.Guna2Button btnCancel;
-        private System.Windows.Forms.DataGridView dgvApplicationType;
+        private System.Windows.Forms.DataGridView dgvApplicationypes;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
@@ -210,5 +229,6 @@
         private Guna.UI2.WinForms.Guna2Button btnAddNewApplicationType;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.PictureBox pictureBox3;
+        private Guna.UI2.WinForms.Guna2Button guna2Button1;
     }
 }

@@ -47,29 +47,29 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="clsEmailSend.cs" />
-    <Compile Include="ctrlUserCard.cs">
+    <Compile Include="Global Classes\clsEmailSend.cs" />
+    <Compile Include="User\ctrlUserCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlUserCard.Designer.cs">
+    <Compile Include="User\ctrlUserCard.Designer.cs">
       <DependentUpon>ctrlUserCard.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmAddUpdateUser.cs">
+    <Compile Include="User\FrmAddUpdateUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmAddUpdateUser.Designer.cs">
+    <Compile Include="User\FrmAddUpdateUser.Designer.cs">
       <DependentUpon>FrmAddUpdateUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmChangePassword.cs">
+    <Compile Include="User\FrmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmChangePassword.Designer.cs">
+    <Compile Include="User\FrmChangePassword.Designer.cs">
       <DependentUpon>FrmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmListUsers.cs">
+    <Compile Include="User\FrmListUsers.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmListUsers.Designer.cs">
+    <Compile Include="User\FrmListUsers.Designer.cs">
       <DependentUpon>FrmListUsers.cs</DependentUpon>
     </Compile>
     <Compile Include="Global Classes\FrmSendToEmail.cs">
@@ -130,7 +130,7 @@
     <Compile Include="People\FrmListPeople.Designer.cs">
       <DependentUpon>FrmListPeople.cs</DependentUpon>
     </Compile>
-    <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="Global Classes\GlobalSuppressions.cs" />
     <Compile Include="Image\ClsImageSetting.cs" />
     <Compile Include="FrmMain.cs">
       <SubType>Form</SubType>
@@ -146,16 +146,16 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="ctrlUserCard.resx">
+    <EmbeddedResource Include="User\ctrlUserCard.resx">
       <DependentUpon>ctrlUserCard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmAddUpdateUser.resx">
+    <EmbeddedResource Include="User\FrmAddUpdateUser.resx">
       <DependentUpon>FrmAddUpdateUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmChangePassword.resx">
+    <EmbeddedResource Include="User\FrmChangePassword.resx">
       <DependentUpon>FrmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmListUsers.resx">
+    <EmbeddedResource Include="User\FrmListUsers.resx">
       <DependentUpon>FrmListUsers.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Global Classes\FrmSendToEmail.resx">
@@ -227,7 +227,6 @@
     <Folder Include="Licenses\" />
     <Folder Include="Setting\" />
     <Folder Include="Tests\" />
-    <Folder Include="User\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Image\CountriesFlag\Afghanistan.png" />

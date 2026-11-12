@@ -18,35 +18,61 @@ namespace DVLD_Project
             InitializeComponent();
         }
 
-        private void toolStripMenuItem21_Click(object sender, EventArgs e)
+        private void PeopleInfoMenuItem_Click(object sender, EventArgs e)
         {
             FrmListPeople frm = new FrmListPeople();
             frm.ShowDialog();
         }
 
-        private void toolStripMenuItem27_Click(object sender, EventArgs e)
+        private void UsersInfoMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmListUsers frm = new FrmListUsers();
+            frm.ShowDialog();
+        }
+
+        private void SignOutMenuItem_Click(object sender, EventArgs e)
         {
             this.Close();
             FrmLogin frm = new FrmLogin();
             frm.ShowDialog();
         }
 
-        private void toolStripMenuItem23_Click(object sender, EventArgs e)
-        {
-            FrmListUsers frm = new FrmListUsers();
-            frm.ShowDialog();
-        }
-
-        private void toolStripMenuItem25_Click(object sender, EventArgs e)
+        private void CurrentUserInfoMenuItem_Click(object sender, EventArgs e)
         {
             FrmShowPersonInfo frm = new FrmShowPersonInfo(ClsGlobal.CurrentUser.UserID);
             frm.ShowDialog();
         }
 
-        private void toolStripMenuItem26_Click(object sender, EventArgs e)
+        private void ChangeUserPasswordMenuItem_Click(object sender, EventArgs e)
         {
             FrmChangePassword frm = new FrmChangePassword(ClsGlobal.CurrentUser.UserID);
             frm.ShowDialog();
+        }
+
+        private void DrivingLicensesServicesMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ManageApplicationsMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void DetaindLicensesMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ManageApplicationTypesMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmListApplicationTypes frm = new FrmListApplicationTypes();
+            frm.ShowDialog();
+        }
+
+        private void ManageTestTypeMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -454,5 +454,15 @@ namespace DVLD_Project
                 return cp;
             }
         }
+
+        private void txtPhoneNumber_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtNationalNo_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

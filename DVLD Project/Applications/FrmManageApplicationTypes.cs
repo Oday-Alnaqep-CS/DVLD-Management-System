@@ -104,14 +104,14 @@ namespace DVLD_Project
 
         private void btnAddNewApplicationType_Click(object sender, EventArgs e)
         {
-            FrmAddUpdateApplicationType frm = new FrmAddUpdateApplicationType();
+            FrmUpdateApplicationType frm = new FrmUpdateApplicationType();
             frm.ShowDialog();
             FrmManageApplicationTypes_Load(null, null);
         }
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FrmAddUpdateApplicationType frm = new FrmAddUpdateApplicationType((int)dgvApplicationType.CurrentRow.Cells[0].Value);
+            FrmUpdateApplicationType frm = new FrmUpdateApplicationType((int)dgvApplicationType.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
             FrmManageApplicationTypes_Load(null, null);
         }

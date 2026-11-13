@@ -17,6 +17,7 @@ namespace DVLD_Buisness
 
         public int ApplicationID { get; set; }
         public int ApplicatPersonID { get; set; }
+        public clsPerson PersonInfo { get; set; }
         public string ApplicationFullName
         {
             get
@@ -76,6 +77,7 @@ namespace DVLD_Buisness
 
             this.ApplicationID = ApplicationID;
             this.ApplicatPersonID = ApplicatPersonID;
+            this.PersonInfo = clsPerson.Find(ApplicatPersonID);
             this.ApplicationID = ApplicationID;
             this.ApplicatPersonID = ApplicatPersonID;
             this.ApplicationDate = ApplicationDate;

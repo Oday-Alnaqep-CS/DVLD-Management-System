@@ -14,7 +14,7 @@ namespace DVLD_Buisness
         public string CountryName { get; set; }
         public string CountryCode { get; set; }
         public string FlagPath { get; set; }
-
+        
         public clsCountry()
         {
             CountryID = -1;

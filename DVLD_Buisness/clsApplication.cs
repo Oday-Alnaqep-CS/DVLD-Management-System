@@ -73,6 +73,9 @@ namespace DVLD_Buisness
             enApplicationStatus ApplicationStatus, DateTime LastStatusDate,
             float PaidFees, int CreatedByUserID)
         {
+
+            this.ApplicationID = ApplicationID;
+            this.ApplicatPersonID = ApplicatPersonID;
             this.ApplicationID = ApplicationID;
             this.ApplicatPersonID = ApplicatPersonID;
             this.ApplicationDate = ApplicationDate;

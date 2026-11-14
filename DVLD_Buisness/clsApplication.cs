@@ -78,8 +78,6 @@ namespace DVLD_Buisness
             this.ApplicationID = ApplicationID;
             this.ApplicatPersonID = ApplicatPersonID;
             this.PersonInfo = clsPerson.Find(ApplicatPersonID);
-            this.ApplicationID = ApplicationID;
-            this.ApplicatPersonID = ApplicatPersonID;
             this.ApplicationDate = ApplicationDate;
             this.ApplicationTypeID = ApplicationTypeID;
             this.ApplicationTypeInfo = clsApplicationType.Find(ApplicationTypeID);

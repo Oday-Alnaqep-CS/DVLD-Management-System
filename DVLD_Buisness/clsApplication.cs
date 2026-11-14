@@ -53,7 +53,7 @@ namespace DVLD_Buisness
         }
         public DateTime LastStatusDate { get; set; }
         public float PaidFees { get; set; }
-        public int CreatedByUserID { get; set; }
+        public int CreatedByUser { get; set; }
         public clsUser CreatedByUserInfo;
 
         public clsApplication()
@@ -65,7 +65,7 @@ namespace DVLD_Buisness
             this.ApplicationStatus = enApplicationStatus.New;
             this.LastStatusDate = DateTime.Now;
             this.PaidFees = 0;
-            this.CreatedByUserID = -1;
+            this.CreatedByUser = -1;
             this.Mode = enMode.AddNew;
         }
 
@@ -84,7 +84,7 @@ namespace DVLD_Buisness
             this.ApplicationStatus = ApplicationStatus;
             this.LastStatusDate = LastStatusDate;
             this.PaidFees = PaidFees;
-            this.CreatedByUserID = CreatedByUserID;
+            this.CreatedByUser = CreatedByUserID;
             this.CreatedByUserInfo = clsUser.FindUserByUserID(CreatedByUserID);
             Mode = enMode.Update;
         }
@@ -92,7 +92,7 @@ namespace DVLD_Buisness
         private bool _AddNewApplication()
         {
             this.ApplicationID = clsApplicationData.AddNewApplication(ApplicatPersonID, ApplicationDate, ApplicationTypeID,
-                (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
+                (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUser);
 
             return ApplicationID != -1;
         }
@@ -100,7 +100,7 @@ namespace DVLD_Buisness
         private bool _UpdateApplication()
         {
             return clsApplicationData.UpdateApplication(ApplicationID, ApplicatPersonID, ApplicationDate, ApplicationTypeID,
-                (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
+                (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUser);
         }
 
         public static clsApplication FindApplication(int ApplicationID)

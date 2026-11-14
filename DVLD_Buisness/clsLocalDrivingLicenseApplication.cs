@@ -18,6 +18,8 @@ namespace DVLD_Buisness
         public int LocalDrivingLicenseApplicationID { get; set; }
         public int LicenseClassID { get; set; }
 
+       
+
         public string PersonFullName
         {
             get
@@ -49,7 +51,7 @@ namespace DVLD_Buisness
             this.ApplicationStatus = ApplicationStatus;
             this.LastStatusDate = LastStatusDate;
             this.PaidFees = PaidFees;
-            this.CreatedByUserID = CreatedByUserID;
+            this.CreatedByUser = CreatedByUserID;
 
             Mode = enMode.Update;
         }
@@ -80,7 +82,7 @@ namespace DVLD_Buisness
 
                 return new clsLocalDrivingLicenseApplication(LocalDrivingLicenseApplicatioID, LicenseClassID,
                     Application.ApplicationID, Application.ApplicatPersonID, Application.ApplicationDate, Application.ApplicationTypeID
-                    , (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate, Application.PaidFees, Application.CreatedByUserID);
+                    , (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate, Application.PaidFees, Application.CreatedByUser);
             }
             else
                 return null;
@@ -99,7 +101,7 @@ namespace DVLD_Buisness
 
                 return new clsLocalDrivingLicenseApplication(LocalDrivingLicenseApplicatioID, LicenseClassID,
                     Application.ApplicationID, Application.ApplicatPersonID, Application.ApplicationDate, Application.ApplicationTypeID
-                    , (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate, Application.PaidFees, Application.CreatedByUserID);
+                    , (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate, Application.PaidFees, Application.CreatedByUser);
             }
             else
                 return null;

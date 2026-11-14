@@ -75,5 +75,11 @@ namespace DVLD_Project
             FrmManageTestType frm = new FrmManageTestType();
             frm.ShowDialog();
         }
+
+        private void LocalDrivingLicenseApplicationMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmLAddUpdateLocalDrivingLicenseApplication frm = new FrmLAddUpdateLocalDrivingLicenseApplication();
+            frm.ShowDialog();
+        }
     }
 }

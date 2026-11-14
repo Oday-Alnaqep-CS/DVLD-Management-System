@@ -164,6 +164,7 @@
             this.toolStripMenuItem6.Name = "toolStripMenuItem6";
             this.toolStripMenuItem6.Size = new System.Drawing.Size(383, 38);
             this.toolStripMenuItem6.Text = "Local License";
+            this.toolStripMenuItem6.Click += new System.EventHandler(this.LocalDrivingLicenseApplicationMenuItem_Click);
             // 
             // toolStripMenuItem7
             // 

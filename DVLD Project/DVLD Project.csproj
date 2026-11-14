@@ -53,6 +53,13 @@
     <Compile Include="Applications\FrmUpdateApplicationType.Designer.cs">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </Compile>
+    <Compile Include="clsFormat.cs" />
+    <Compile Include="FrmLAddUpdateLocalDrivingLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLAddUpdateLocalDrivingLicenseApplication.Designer.cs">
+      <DependentUpon>FrmLAddUpdateLocalDrivingLicenseApplication.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmManageTestType.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -172,6 +179,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Applications\FrmUpdateApplicationType.resx">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLAddUpdateLocalDrivingLicenseApplication.resx">
+      <DependentUpon>FrmLAddUpdateLocalDrivingLicenseApplication.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmManageTestType.resx">
       <DependentUpon>FrmManageTestType.cs</DependentUpon>

@@ -163,6 +163,11 @@ namespace DVLD_Project
             cbFilterBy.SelectedIndex = 0;
             txtFilterValue.Text = PersonID.ToString();
             ctrlPersonCard1.LoadPersonInfo(PersonID);
+
+            if (OnPersonSelected != null)
+            {
+                PersonSelected(PersonID);
+            }
         }
 
         // Focus on the filter text box programmatically
@@ -187,6 +192,11 @@ namespace DVLD_Project
         }
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
         {
 
         }

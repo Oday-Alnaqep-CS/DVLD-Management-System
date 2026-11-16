@@ -153,26 +153,32 @@ namespace DVLD_Project
             txtAddress.Text = _Person.Address;
             txtNationalNo.Text = _Person.NationalID;
 
-             dtpDateOfBirth.Value = _Person.DateOfBirth;
+            dtpDateOfBirth.Value = _Person.DateOfBirth;
 
-         
+
+            
+            cmbCountries.SelectedIndex = cmbCountries.FindString(_Person.CountryInfo.CountryName);
             if (_Person.PersonGender == 0)
             {
                 rbMale.Checked = true;
+                picPersonalPhoto.Image = Properties.Resources.DefaultMaleAvatar;
             }
             else
             {
                 rbFemale.Checked = true;
+                picPersonalPhoto.Image = Properties.Resources.DefaultFemaleAvatar; 
             }
 
-            cmbCountries.SelectedIndex = cmbCountries.FindString(_Person.CountryInfo.CountryName);
-
-            if (picPersonalPhoto.Image != null)
+            if (!string.IsNullOrWhiteSpace(_Person.ImagePath) && System.IO.File.Exists(_Person.ImagePath))
             {
                 picPersonalPhoto.ImageLocation = _Person.ImagePath;
+                lkRemove.Visible = true;
             }
-
-            lkRemove.Visible = (picPersonalPhoto.Image != null);
+            else
+            {
+                picPersonalPhoto.ImageLocation = null;
+                lkRemove.Visible = false;
+            }
         }
 
         private void frmAddUpdatePerson_Load(object sender, EventArgs e)

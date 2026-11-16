@@ -81,8 +81,8 @@ namespace DVLD_Buisness
         private bool _AddNewPerson()
         {
 
-             this.PersonID  = clsPersonData.AddNewPerson(this.FirstName, this.SecondName, this.ThirdName,
-                this.LastName, this.NationalID, this.DateOfBirth, (byte)this.PersonGender,
+             this.PersonID  = clsPersonData.AddNewPerson(this.NationalID, this.FirstName, this.SecondName, this.ThirdName,
+                this.LastName,this.DateOfBirth, (byte)this.PersonGender,
                 this.Phone, this.Email, this.Address, this.NationalityCountryID, this.ImagePath);
 
             return (this.PersonID != -1);

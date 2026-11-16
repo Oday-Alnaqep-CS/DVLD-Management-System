@@ -45,10 +45,7 @@
     <Compile Include="clsApplication.cs" />
     <Compile Include="clsApplicationType.cs" />
     <Compile Include="clsCountry.cs" />
-<<<<<<< HEAD
     <Compile Include="clsLicenseClass.cs" />
-=======
->>>>>>> 8c5282b (Add clsLocalDrivingLicenseApplication class & fix bug)
     <Compile Include="clsLocalDrivingLicenseApplication.cs" />
     <Compile Include="clsPerson.cs" />
     <Compile Include="clsTestType.cs" />

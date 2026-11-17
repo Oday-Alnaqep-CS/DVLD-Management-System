@@ -52,7 +52,7 @@ namespace DVLD_Buisness
             }
         }
         public DateTime LastStatusDate { get; set; }
-         decimal PaidFees { get; set; }
+        public decimal PaidFees { get; set; }
         public int CreatedByUser { get; set; }
          public clsUser CreatedByUserInfo;
 

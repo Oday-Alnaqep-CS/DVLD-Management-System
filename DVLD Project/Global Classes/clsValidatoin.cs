@@ -24,7 +24,7 @@ namespace DVLD_Project
             if (string.IsNullOrWhiteSpace(input))
                 return false;
 
-            return float.TryParse(input, NumberStyles.Any, CultureInfo.InvariantCulture, out _);
+            return decimal.TryParse(input, NumberStyles.Any, CultureInfo.InvariantCulture, out _);
         }
 
     }

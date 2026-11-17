@@ -183,7 +183,7 @@ namespace DVLD_Project
                 _LocalDrivingLicenseApplication.ApplicationDate = DateTime.Now;
                 _LocalDrivingLicenseApplication.ApplicationStatus = clsApplication.enApplicationStatus.New;
                 _LocalDrivingLicenseApplication.CreatedByUser = ClsGlobal.CurrentUser.UserID;
-                _LocalDrivingLicenseApplication.PaidFees = Convert.ToSingle(lblFees.Text.Trim());
+                _LocalDrivingLicenseApplication.PaidFees = Convert.ToDecimal(lblFees.Text.Trim());
             }
 
             if (_LocalDrivingLicenseApplication.Save())

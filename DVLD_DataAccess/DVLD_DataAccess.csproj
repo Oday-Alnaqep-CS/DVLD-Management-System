@@ -45,7 +45,7 @@
     <Compile Include="clsApplicationData.cs" />
     <Compile Include="clsApplicationTypesData.cs" />
     <Compile Include="clsCountryData.cs" />
-    <Compile Include="clsDataAccessSettings.cs" />
+    <Compile Include="clsDataConnectionSettings.cs" />
     <Compile Include="clsLicenseClasses.cs" />
     <Compile Include="clsLocalDrivingLicenseApplicationData.cs" />
     <Compile Include="clsManageTestTypesData.cs" />

@@ -52,9 +52,9 @@ namespace DVLD_Buisness
             }
         }
         public DateTime LastStatusDate { get; set; }
-        public float PaidFees { get; set; }
+         decimal PaidFees { get; set; }
         public int CreatedByUser { get; set; }
-        public clsUser CreatedByUserInfo;
+         public clsUser CreatedByUserInfo;
 
         public clsApplication()
         {
@@ -72,9 +72,9 @@ namespace DVLD_Buisness
         private clsApplication(int ApplicationID, int ApplicatPersonID,
             DateTime ApplicationDate, int ApplicationTypeID,
             enApplicationStatus ApplicationStatus, DateTime LastStatusDate,
-            float PaidFees, int CreatedByUserID)
+            decimal PaidFees, int CreatedByUserID)
         {
-
+            
             this.ApplicationID = ApplicationID;
             this.ApplicatPersonID = ApplicatPersonID;
             this.PersonInfo = clsPerson.Find(ApplicatPersonID);
@@ -110,7 +110,7 @@ namespace DVLD_Buisness
             int ApplicationTypeID = -1;
             byte ApplicationStatus = 0;
             DateTime LastStatusDate = DateTime.Now;
-            float PaidFees = 0;
+            decimal PaidFees = 0;
             int CreatedByUserID = -1;
 
             bool IsFound = clsApplicationData.GetApplicationInfoByID(ApplicationID, ref ApplicationPersonID, ref ApplicationDate,
@@ -191,6 +191,7 @@ namespace DVLD_Buisness
         {
             return clsApplicationData.GetActiveApplicationIDForLicenseClass(this.ApplicatPersonID, (int)ApplicationType, LicenseID);
         }
+
 
     }
        

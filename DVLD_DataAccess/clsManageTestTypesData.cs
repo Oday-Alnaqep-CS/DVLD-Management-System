@@ -10,10 +10,10 @@ namespace DVLD_DataAccess
 {
     public class clsTestTypesData
     {
-        public static bool GetTestTypeInfoByID(int TestTypeID, ref string TestTypeTitle, ref string TestTypeDescription, ref float TestTypeFees)
+        public static bool GetTestTypeInfoByID(int TestTypeID, ref string TestTypeTitle, ref string TestTypeDescription, ref decimal TestTypeFees)
         {
             bool IsFound = false;
-            string ConnectionString = clsDataAccessSettings.ConnectionString;
+            string ConnectionString = clsDataConnectionSettings.ConnectionString;
             string Query = "SELECT TestTypeTitle, TestTypeDescription, TestTypeFees FROM TestTypes WHERE TestTypeID = @TestTypeID";
 
             using (SqlConnection Connection = new SqlConnection(ConnectionString))
@@ -32,7 +32,7 @@ namespace DVLD_DataAccess
                                 IsFound = true;
                                 TestTypeTitle = reader["TestTypeTitle"].ToString();
                                 TestTypeDescription = reader["TestTypeDescription"].ToString();
-                                TestTypeFees = Convert.ToSingle(reader["TestTypeFees"]);
+                                TestTypeFees = (decimal)reader["TestTypeFees"];
                             }
                         }
                     }
@@ -49,7 +49,7 @@ namespace DVLD_DataAccess
         public static DataTable GetAllTestTypes()
         {
             DataTable dt = new DataTable();
-            string ConnectionString = clsDataAccessSettings.ConnectionString;
+            string ConnectionString = clsDataConnectionSettings.ConnectionString;
             string Query = "SELECT * FROM TestTypes";
 
             using (SqlConnection Connection = new SqlConnection(ConnectionString))
@@ -73,10 +73,10 @@ namespace DVLD_DataAccess
             return dt;
         }
 
-        public static int AddNewTestType(string Title, string Description, float Fees)
+        public static int AddNewTestType(string Title, string Description, decimal Fees)
         {
             int NewTestType = -1;
-            string ConnectionString = clsDataAccessSettings.ConnectionString;
+            string ConnectionString = clsDataConnectionSettings.ConnectionString;
             string Query = "INSERT INTO TestTypes (TestTypeTitle, TestTypeDescription, TestTypeFees) " +
                            "VALUES (@Title, @Description, @Fees); " +
                            "SELECT SCOPE_IDENTITY();";
@@ -107,10 +107,10 @@ namespace DVLD_DataAccess
             return NewTestType;
         }
 
-        public static bool UpdateTestType(int TestTypeID, string Title, string Description, float Fees)
+        public static bool UpdateTestType(int TestTypeID, string Title, string Description, decimal Fees)
         {
             bool IsUpdate = false;
-            string ConnectionString = clsDataAccessSettings.ConnectionString;
+            string ConnectionString = clsDataConnectionSettings.ConnectionString;
             string Query = "UPDATE TestTypes SET TestTypeTitle = @Title, TestTypeDescription = @Description, " +
                            "TestTypeFees = @Fees WHERE TestTypeID = @TestTypeID";
 

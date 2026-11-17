@@ -11,10 +11,10 @@ namespace DVLD_DataAccess
     public class clsApplicationTypeData
     {
 
-        public static bool GetApplicationTypeInfoByID(int ApplicationTypeID, ref string ApplicationTypeTitle, ref float ApplicationFees)
+        public static bool GetApplicationTypeInfoByID(int ApplicationTypeID, ref string ApplicationTypeTitle, ref decimal ApplicationFees)
         {
             bool IsFound = false;
-            string ConnectionString = clsDataAccessSettings.ConnectionString;
+            string ConnectionString = clsDataConnectionSettings.ConnectionString;
             string Query = "SELECT ApplicationTypeTitle, ApplicationFees FROM ApplicationTypes WHERE ApplicationTypeID = @ApplicationTypeID";
 
             using (SqlConnection Connection = new SqlConnection(ConnectionString))
@@ -34,7 +34,7 @@ namespace DVLD_DataAccess
                                 ApplicationTypeTitle = reader["ApplicationTypeTitle"].ToString();
 
                                 
-                                ApplicationFees = Convert.ToSingle(reader["ApplicationFees"]);
+                                ApplicationFees = (decimal)reader["ApplicationFees"];
                             }
                         }  
                     }
@@ -51,7 +51,7 @@ namespace DVLD_DataAccess
         public static DataTable GetAllApplicationTypes()
         {
             DataTable dt = new DataTable();
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
             string Query = "Select * from ApplicationTypes";
             SqlCommand Command = new SqlCommand(Query, Connection);
             try
@@ -74,10 +74,10 @@ namespace DVLD_DataAccess
 
         }
 
-        public static int AddNewApplicationType(string Title, float Fees)
+        public static int AddNewApplicationType(string Title, decimal Fees)
         {
             int NewApplicationType = -1;
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
             string Query = "INSERT INTO ApplicationTypes (ApplicationTypeTitle, ApplicationFees) " +
                            "VALUES (@Title, @Fees); " +
                            "SELECT SCOPE_IDENTITY();";
@@ -108,10 +108,10 @@ namespace DVLD_DataAccess
             return NewApplicationType;
         }
 
-        public static bool UpdateApplicationType(int ApplicationTypeID, string Title, float Fees)
+        public static bool UpdateApplicationType(int ApplicationTypeID, string Title, decimal Fees)
         {
             bool IsUpdate = false;
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
             string Query = "UPDATE ApplicationTypes SET ApplicationTypeTitle = @Title, ApplicationFees = @Fees " +
                            "WHERE ApplicationTypeID = @ApplicationTypeID";
 

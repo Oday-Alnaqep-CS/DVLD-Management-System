@@ -16,7 +16,7 @@ namespace DVLD_Buisness
 
         public int ID { set; get; }
         public string Title { set; get; }
-        public float Fees { set; get; }
+        public decimal Fees { set; get; }
 
         public clsApplicationType()
         {
@@ -26,7 +26,7 @@ namespace DVLD_Buisness
             Mode = enMode.AddNew;
         }
 
-        public clsApplicationType(int ID , string Title,float Fees)
+        public clsApplicationType(int ID , string Title,decimal Fees)
         {
             this.ID = ID;
             this.Title = Title;
@@ -72,7 +72,7 @@ namespace DVLD_Buisness
         public static clsApplicationType Find(int ID)
         {
             string ApplicationTypeTitle = "";
-            float ApplicationTypeFees = 0;
+            decimal ApplicationTypeFees = 0;
             bool IsFound = clsApplicationTypeData.GetApplicationTypeInfoByID(ID, ref ApplicationTypeTitle, ref ApplicationTypeFees);
             if (IsFound)
                 return new clsApplicationType(ID, ApplicationTypeTitle, ApplicationTypeFees);

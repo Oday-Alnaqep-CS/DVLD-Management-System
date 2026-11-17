@@ -6,12 +6,13 @@ namespace DVLD_Buisness
     public class clsTestType
     {
         public enum enMode { AddNew = 0, Update = 1 }
+        public enum enTestType { Vision = 1, Written = 2, Street = 3 }
         public enMode Mode = enMode.AddNew;
 
         public int ID { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
-        public float Fees { get; set; }
+        public decimal Fees { get; set; }
 
         public clsTestType()
         {
@@ -21,7 +22,7 @@ namespace DVLD_Buisness
             Fees = 0;
         }
 
-        private clsTestType(int ID, string Title, string Description, float Fees)
+        private clsTestType(int ID, string Title, string Description, decimal Fees)
         {
             this.ID = ID;
             this.Title = Title;
@@ -59,7 +60,7 @@ namespace DVLD_Buisness
         {
             string Title = "";
             string Description = "";
-            float Fees = 0;
+            decimal Fees = 0;
 
             bool IsFound = clsTestTypesData.GetTestTypeInfoByID(
                 ID, ref Title, ref Description, ref Fees);

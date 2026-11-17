@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlTypes;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -38,7 +39,7 @@ namespace DVLD_Buisness
         public clsLocalDrivingLicenseApplication( int LocalDrivingLicenseApplicationID , int LicenseClassID, int ApplicationID, int ApplicatPersonID,
             DateTime ApplicationDate, int ApplicationTypeID,
             enApplicationStatus ApplicationStatus, DateTime LastStatusDate,
-            float PaidFees, int CreatedByUserID)
+            decimal PaidFees, int CreatedByUserID)
 
         {
 
@@ -99,6 +100,9 @@ namespace DVLD_Buisness
             {
                 clsApplication Application = clsApplication.FindApplication(ApplicationID);
 
+                if (Application == null)
+                    return null;
+
                 return new clsLocalDrivingLicenseApplication(LocalDrivingLicenseApplicatioID, LicenseClassID,
                     Application.ApplicationID, Application.ApplicatPersonID, Application.ApplicationDate, Application.ApplicationTypeID
                     , (enApplicationStatus)Application.ApplicationStatus, Application.LastStatusDate, Application.PaidFees, Application.CreatedByUser);
@@ -138,6 +142,90 @@ namespace DVLD_Buisness
             return clsLocalDrivingLicenseApplicationData.GetAllLocalDrivingLicenseApplications();
             
         }
+
+        // Does Pass Test Type (Static)
+        public static bool DoesPassTestType(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.DoesPassTestType(LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        // Does Pass Test Type (Instance)
+        public bool DoesPassTestType(clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.DoesPassTestType(this.LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        // Does Attend Test Type (Static)
+        public static bool DoesAttendTestType(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.DoesAttendTestType(LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        // Does Attend Test Type (Instance)
+        public bool DoesAttendTestType(clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.DoesAttendTestType(this.LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        // Total Trials Per Test (Static)
+        public static byte TotalTrialsPerTest(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        // Total Trials Per Test (Instance)
+        public byte TotalTrialsPerTest(clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(this.LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        // Does Pass Previous Test
+        public bool DoesPassPreviousTest(clsTestType.enTestType CurrentTestType)
+        {
+            switch (CurrentTestType)
+            {
+                case clsTestType.enTestType.Vision:
+                    return true;
+
+                case clsTestType.enTestType.Written:
+                    return this.DoesPassTestType(clsTestType.enTestType.Vision);
+
+                case clsTestType.enTestType.Street:
+                    return this.DoesPassTestType(clsTestType.enTestType.Written);
+
+                default:
+                    return false;
+            }
+        }
+
+        public static bool AttendedTest(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(LocalDrivingLicenseApplicationID, (int)TestTypeID) > 0;
+
+        }
+
+        public bool AttendedTest(clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.TotalTrialsPerTest(this.LocalDrivingLicenseApplicationID, (int)TestTypeID) > 0;
+
+        }
+
+        public static bool IsTheerAnActiveScheduledTest(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.IsThereAnActiveScheduledTest(LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        public bool IsTheerAnActiveScheduledTest(clsTestType.enTestType TestTypeID)
+        {
+            return clsLocalDrivingLicenseApplicationData.IsThereAnActiveScheduledTest(this.LocalDrivingLicenseApplicationID, (int)TestTypeID);
+        }
+
+        public bool Delete()
+        {
+            return clsLocalDrivingLicenseApplicationData.DeleteLocalDrivingLicenseApplication(
+                LocalDrivingLicenseApplicationID);
+        }
+
 
     }
 }

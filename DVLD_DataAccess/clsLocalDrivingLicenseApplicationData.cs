@@ -15,7 +15,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
             {
                 string Query = "Select * From LocalDrivingLicenseApplications Where LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID";
 
@@ -52,7 +52,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
             {
                 string Query = "Select * From LocalDrivingLicenseApplications Where ApplicationID = @ApplicationID";
 
@@ -87,7 +87,7 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
             {
 
                 string Query = "Select * From LocalDrivingLicenseApplications_View order By ApplicationDate Desc";
@@ -119,7 +119,7 @@ namespace DVLD_DataAccess
 
             int NewLDLApplication = -1;
 
-            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
             {
                 string Query = "INSERT INTO LocalDrivingLicenseApplications (ApplicationID, LicenseClassID) "
                     + "VALUES (@ApplicationID, @LicenseClassID); "
@@ -154,7 +154,7 @@ namespace DVLD_DataAccess
         public static bool UpdateLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicationID,  int ApplicationID,  int LicenseClassID)
         {
             bool IsUpdated = false;
-            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
             {
 
                 string Query = "Update LocalDrivingLicenseApplications set ApplicationID = @ApplicationID ," +
@@ -186,7 +186,7 @@ namespace DVLD_DataAccess
             bool IsDeleted = false;
             string Query = "DELETE FROM LocalDrivingLicenseApplications WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID";
 
-            using (SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
             {
 
                 using (SqlCommand Command = new SqlCommand(Query, Connection))

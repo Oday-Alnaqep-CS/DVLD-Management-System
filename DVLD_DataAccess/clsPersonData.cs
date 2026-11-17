@@ -14,7 +14,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
  
             
             string Query = "SELECT * FROM People WHERE PersonID = @PersonID";
@@ -74,7 +74,7 @@ namespace DVLD_DataAccess
 
             bool IsFound = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
 
              
             string Query = "SELECT * FROM People WHERE NationalID = @NationalNo";
@@ -134,7 +134,7 @@ namespace DVLD_DataAccess
 
             int NewPersonID = -1;
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
 
             string Query = "INSERT INTO People (NationalID, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender, Phone, Email, Address, NationalityCountryID, ImagePath) " +
                            "VALUES (@NationalNo, @FirstName, @SecondName, @ThirdName, @LastName, @DateOfBirth, @Gender, @Phone, @Email, @Address, @NationalityCountryID, @ImagePath); " +
@@ -183,7 +183,7 @@ namespace DVLD_DataAccess
         {
             bool IsUpdated = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
             string Query = "UPDATE People SET NationalID = @NationalNo, FirstName = @FirstName, SecondName = @SecondName, " +
                            "ThirdName = @ThirdName, LastName = @LastName, DateOfBirth = @DateOfBirth, Gender = @Gender, " +
                            "Phone = @Phone, Email = @Email, Address = @Address, NationalityCountryID = @NationalityCountryID, " +
@@ -232,7 +232,7 @@ namespace DVLD_DataAccess
 
             bool IsDeleted = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
 
             string Query = "DELETE FROM People WHERE PersonID = @PersonID";
 
@@ -265,7 +265,7 @@ namespace DVLD_DataAccess
 
             DataTable PeopleTable = new DataTable();
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
             string Query = "SELECT People.PersonID AS [Person ID], People.NationalID AS [National No], People.FirstName AS [First Name], People.SecondName AS [Second Name], " +
             "ISNULL(People.ThirdName, 'N/A') AS [Third Name], People.LastName AS [Last Name], " +
             "People.DateOfBirth AS [Date of Birth], " +
@@ -300,7 +300,7 @@ namespace DVLD_DataAccess
 
             bool IsExists = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
 
             string Query = "SELECT Found= 1 FROM People WHERE NationalID = @NationalNo";
 
@@ -337,7 +337,7 @@ namespace DVLD_DataAccess
 
             bool IsExists = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
 
             string Query = "SELECT Found= 1 FROM People WHERE PersonID = @PersonID";
 

@@ -15,7 +15,7 @@ namespace DataAccessLayer
         static public DataTable GetAllLicenseClass()
         {
             DataTable dt = new DataTable();
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
             string query = "select LicenseClassID,ClassName,ClassFees,MinimumAllowedAge from LicenseClasses;";
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -43,7 +43,7 @@ namespace DataAccessLayer
         {
             bool IsFound = false;
 
-            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlConnection connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
             string query = "select * from LicenseClasses where LicenseClassID=@LicenseClassID;";
             SqlCommand command = new SqlCommand(query, connection);
 
@@ -81,6 +81,7 @@ namespace DataAccessLayer
             return IsFound;
         }
 
+ 
 
     }
 }

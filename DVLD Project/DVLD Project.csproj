@@ -36,6 +36,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -54,17 +55,41 @@
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </Compile>
     <Compile Include="clsFormat.cs" />
+    <Compile Include="ctrlApplicationBaiscInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ctrlApplicationBaiscInfo.Designer.cs">
+      <DependentUpon>ctrlApplicationBaiscInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ctrlDrivingLicenseApplicationInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ctrlDrivingLicenseApplicationInfo.Designer.cs">
+      <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmLAddUpdateLocalDrivingLicenseApplication.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmLAddUpdateLocalDrivingLicenseApplication.Designer.cs">
       <DependentUpon>FrmLAddUpdateLocalDrivingLicenseApplication.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmLocalDrivinglicenseApplicationInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLocalDrivinglicenseApplicationInfo.Designer.cs">
+      <DependentUpon>FrmLocalDrivinglicenseApplicationInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmManageTestType.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmManageTestType.Designer.cs">
       <DependentUpon>FrmManageTestType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmShowLocalDrivingLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmShowLocalDrivingLicenseApplication.Designer.cs">
+      <DependentUpon>FrmShowLocalDrivingLicenseApplication.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmUpdateTestType.cs">
       <SubType>Form</SubType>
@@ -180,11 +205,23 @@
     <EmbeddedResource Include="Applications\FrmUpdateApplicationType.resx">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ctrlApplicationBaiscInfo.resx">
+      <DependentUpon>ctrlApplicationBaiscInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ctrlDrivingLicenseApplicationInfo.resx">
+      <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmLAddUpdateLocalDrivingLicenseApplication.resx">
       <DependentUpon>FrmLAddUpdateLocalDrivingLicenseApplication.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmLocalDrivinglicenseApplicationInfo.resx">
+      <DependentUpon>FrmLocalDrivinglicenseApplicationInfo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmManageTestType.resx">
       <DependentUpon>FrmManageTestType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmShowLocalDrivingLicenseApplication.resx">
+      <DependentUpon>FrmShowLocalDrivingLicenseApplication.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmUpdateTestType.resx">
       <DependentUpon>FrmUpdateTestType.cs</DependentUpon>
@@ -260,12 +297,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\DVLD_Buisness\DVLD_Buisness.csproj">
-      <Project>{38f76938-591e-467a-9e85-da9ee3007c0e}</Project>
-      <Name>DVLD_Buisness</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Drivers\" />
@@ -497,6 +528,12 @@
     <PackageReference Include="ThemeController.ForGunaUI2">
       <Version>1.0.0</Version>
     </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DVLD_Buisness\DVLD_Buisness.csproj">
+      <Project>{38f76938-591e-467a-9e85-da9ee3007c0e}</Project>
+      <Name>DVLD_Buisness</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

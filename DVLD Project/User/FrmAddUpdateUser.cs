@@ -227,6 +227,9 @@ namespace DVLD_Project
             this.Close();
         }
 
+        private void ctrlPersonCardWithFilter1_Load(object sender, EventArgs e)
+        {
 
+        }
     }
 }

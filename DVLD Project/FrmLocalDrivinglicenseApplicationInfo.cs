@@ -12,16 +12,16 @@ namespace DVLD_Project
 {
     public partial class FrmLocalDrivinglicenseApplicationInfo : Form
     {
-        private int _ApplicationID = -1;
-        public FrmLocalDrivinglicenseApplicationInfo(int ApplicationID)
+        private int _LocalDrivingLicenaeApplicationID = -1;
+        public FrmLocalDrivinglicenseApplicationInfo(int LocalDrivingLicenaeApplicationID)
         {
             InitializeComponent();
-            _ApplicationID = ApplicationID;
+            _LocalDrivingLicenaeApplicationID = LocalDrivingLicenaeApplicationID;
         }
 
         private void FrmLocalDrivinglicenseApplicationInfo_Load(object sender, EventArgs e)
         {
-            ctrlDrivingLicenseApplicationInfo1.LoadApplicationInfoByApplicationID(_ApplicationID);
+            ctrlDrivingLicenseApplicationInfo1.LoadApplicationInfoByLoacalDrivingAppID(_LocalDrivingLicenaeApplicationID);
         }
 
         private void btnCancel_Click(object sender, EventArgs e)

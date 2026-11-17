@@ -124,7 +124,7 @@ namespace DVLD_Project
 
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
-            string FilterColumn = "";
+             string FilterColumn = "";
 
             switch (cmbFilterBy.Text)
             {

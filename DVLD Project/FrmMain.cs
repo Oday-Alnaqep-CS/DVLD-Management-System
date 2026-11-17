@@ -76,9 +76,15 @@ namespace DVLD_Project
             frm.ShowDialog();
         }
 
-        private void LocalDrivingLicenseApplicationMenuItem_Click(object sender, EventArgs e)
+        private void AddLocalDrivingLicenseApplicationMenuItem_Click(object sender, EventArgs e)
         {
             FrmLAddUpdateLocalDrivingLicenseApplication frm = new FrmLAddUpdateLocalDrivingLicenseApplication();
+            frm.ShowDialog();
+        }
+
+        private void ShoeLocalDrivingLicenseApplicationStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmShowLocalDrivingLicenseApplication();
             frm.ShowDialog();
         }
     }

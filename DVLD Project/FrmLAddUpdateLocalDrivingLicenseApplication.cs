@@ -53,7 +53,7 @@ namespace DVLD_Project
                 cbLicenseClasses.SelectedIndex = 2;
                 lblFees.Text = clsApplicationType.Find((int)clsApplication.enApplicationType.NewDrivingLicense).Fees.ToString();
                 lblApplicationDate.Text = clsFormat.DateToShort(DateTime.Now);
-                lblCreatedByUserID.Text = ClsGlobal.CurrentUser.UserName;
+               // lblCreatedByUserID.Text = ClsGlobal.CurrentUser.UserName;
             }
             else
             {

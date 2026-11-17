@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -28,36 +29,74 @@ namespace DVLD_Project
         private void FrmShowLocalDrivingLicenseApplication_Load(object sender, EventArgs e)
         {
 
+            _ApplyCleanGridViewStyle();
+
             cbFilterBy.SelectedIndex = 0;
 
             _dtAllLocalDrivingLicenseApplications = clsLocalDrivingLicenseApplication.GetAllLocalDrivingLicenseApplications();
-            dgvLocalDrivingApplications.DataSource = _dtAllLocalDrivingLicenseApplications;
-            lbRecord.Text = dgvLocalDrivingApplications.Rows.Count.ToString();
+            dgvLocalDrivingLicenseApplications.DataSource = _dtAllLocalDrivingLicenseApplications;
+          /// lbRecord.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
 
-            if (dgvLocalDrivingApplications.Rows.Count > 0)
+            if (dgvLocalDrivingLicenseApplications.Rows.Count > 0)
             {
-                dgvLocalDrivingApplications.Columns[0].HeaderText = "L.D.L.AppID";
-                dgvLocalDrivingApplications.Columns[0].Width = 100;
+                dgvLocalDrivingLicenseApplications.Columns[0].HeaderText = "L.D.L.AppID";
+                dgvLocalDrivingLicenseApplications.Columns[0].Width = 100;
 
-                dgvLocalDrivingApplications.Columns[1].HeaderText = "Driving Class";
-                dgvLocalDrivingApplications.Columns[1].Width = 270;
+                dgvLocalDrivingLicenseApplications.Columns[1].HeaderText = "Driving Class";
+                dgvLocalDrivingLicenseApplications.Columns[1].Width = 270;
 
-                dgvLocalDrivingApplications.Columns[2].HeaderText = "National No";
-                dgvLocalDrivingApplications.Columns[2].Width = 150;
+                dgvLocalDrivingLicenseApplications.Columns[2].HeaderText = "National No";
+                dgvLocalDrivingLicenseApplications.Columns[2].Width = 150;
 
-                dgvLocalDrivingApplications.Columns[3].HeaderText = "Full Name";
-                dgvLocalDrivingApplications.Columns[3].Width = 360;
+                dgvLocalDrivingLicenseApplications.Columns[3].HeaderText = "Full Name";
+                dgvLocalDrivingLicenseApplications.Columns[3].Width = 360;
 
-                dgvLocalDrivingApplications.Columns[4].HeaderText = "Application Date";
-                dgvLocalDrivingApplications.Columns[4].Width = 180;
+                dgvLocalDrivingLicenseApplications.Columns[4].HeaderText = "Application Date";
+                dgvLocalDrivingLicenseApplications.Columns[4].Width = 180;
 
-                dgvLocalDrivingApplications.Columns[5].HeaderText = "Passed Test";
-                dgvLocalDrivingApplications.Columns[5].Width = 150;
+                dgvLocalDrivingLicenseApplications.Columns[5].HeaderText = "Passed Test";
+                dgvLocalDrivingLicenseApplications.Columns[5].Width = 150;
 
-                dgvLocalDrivingApplications.Columns[6].HeaderText = "Status";
-                dgvLocalDrivingApplications.Columns[6].Width = 110;
+                dgvLocalDrivingLicenseApplications.Columns[6].HeaderText = "Status";
+                dgvLocalDrivingLicenseApplications.Columns[6].Width = 110;
             }
-            }
+           
+
+        }
+
+        private void _ApplyCleanGridViewStyle()
+        {
+
+            dgvLocalDrivingLicenseApplications.EnableHeadersVisualStyles = true;
+            dgvLocalDrivingLicenseApplications.BackgroundColor = Color.White;
+            dgvLocalDrivingLicenseApplications.BorderStyle = BorderStyle.Fixed3D;
+            dgvLocalDrivingLicenseApplications.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            dgvLocalDrivingLicenseApplications.GridColor = Color.FromArgb(224, 224, 224);
+            dgvLocalDrivingLicenseApplications.AllowUserToAddRows = false;
+
+
+            dgvLocalDrivingLicenseApplications.ColumnHeadersHeight = 30;
+            dgvLocalDrivingLicenseApplications.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvLocalDrivingLicenseApplications.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            dgvLocalDrivingLicenseApplications.ColumnHeadersDefaultCellStyle.Font = new Font("Georgia", 11F, FontStyle.Bold);
+            dgvLocalDrivingLicenseApplications.ColumnHeadersDefaultCellStyle.Padding = new Padding(5, 0, 5, 0);
+
+
+            dgvLocalDrivingLicenseApplications.RowTemplate.Height = 20;
+            dgvLocalDrivingLicenseApplications.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvLocalDrivingLicenseApplications.DefaultCellStyle.BackColor = Color.White;
+            dgvLocalDrivingLicenseApplications.DefaultCellStyle.ForeColor = Color.Black;
+            dgvLocalDrivingLicenseApplications.DefaultCellStyle.SelectionBackColor = Color.FromArgb(51, 153, 255);
+            dgvLocalDrivingLicenseApplications.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgvLocalDrivingLicenseApplications.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
+            dgvLocalDrivingLicenseApplications.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+
+
+            dgvLocalDrivingLicenseApplications.RowHeadersVisible = false;
+            dgvLocalDrivingLicenseApplications.AllowUserToResizeRows = false;
+            dgvLocalDrivingLicenseApplications.AllowUserToResizeColumns = true;
+            dgvLocalDrivingLicenseApplications.ScrollBars = ScrollBars.Both;
+        }
 
         private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -84,20 +123,36 @@ namespace DVLD_Project
                 case "Full Name":
                     ColumnFilter = "FullName";
                     break;
+
+                default:
+                    ColumnFilter = "None";
+                    break;
             }
 
-            if (cbFilterBy.Text == "None" || string.IsNullOrEmpty(txtFilterValue.Text.Trim()))
+            if (string.IsNullOrWhiteSpace(txtFilterValue.Text) || ColumnFilter == "None")
             {
                 _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = "";
-                txtFilterValue.Focus();
-                return;
+                 return;
             }
 
-            if (cbFilterBy.Text == "L.D.L.AppID")
-                _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = string.Format($"{ColumnFilter}={txtFilterValue.Text.Trim()}");
+            if (ColumnFilter == "LocalDrivingLicenseApplicationID")
+            {
+                 if (int.TryParse(txtFilterValue.Text.Trim(), out int appId))
+                {
+                    _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = string.Format("[{0}] = {1}", ColumnFilter, appId);
+                }
+                else
+                {
+                    _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = "1 = 0";
+                }
+            }
             else
-                _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = string.Format($"{ColumnFilter} like '{txtFilterValue.Text.Trim()}%'");
+            {
+                 string escapedText = txtFilterValue.Text.Trim().Replace("'", "''");
+                _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", ColumnFilter, escapedText);
+            }
 
+            // lblRecords.Text = DataGridView1.Rows.Count.ToString; // تحديث عداد السجلات هنا أيضاً إذا لزم الأمر
         }
 
         private void cbStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -115,28 +170,53 @@ namespace DVLD_Project
 
         private void showToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           // Form frm = new Frm((int)dgvLocalDrivingApplications.CurrentRow.Cells[0].Value);
+           Form frm = new FrmLocalDrivinglicenseApplicationInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            FrmShowLocalDrivingLicenseApplication_Load(null, null);
 
         }
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Form frm = new FrmLAddUpdateLocalDrivingLicenseApplication((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            FrmShowLocalDrivingLicenseApplication_Load(null, null);
         }
 
         private void deleteApplicationToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            int LDLAppID = Convert.ToInt32(dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            if (MessageBox.Show("Are you sure you want to delete this Application ?", "Confirm", MessageBoxButtons.OK, MessageBoxIcon.Information) == DialogResult.Cancel)
+                return;
 
+            clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseApplicatioID((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            if (_LocalDrivingLicenseApplication != null)
+            {
+                if (_LocalDrivingLicenseApplication.Delete())
+                {
+                    MessageBox.Show("Application Deleted Successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    FrmShowLocalDrivingLicenseApplication_Load(null, null);
+                }
+                else
+                    MessageBox.Show("Could not delete Application, other data depend on it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void cancelApplicationToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void sechedulMenueItemStrip_Click(object sender, EventArgs e)
-        {
-
+            if (MessageBox.Show("Are you sure, do you want to cancel this application?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.No)
+                return;
+            clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseApplicatioID((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            if (LocalDrivingLicenseApplication != null)
+            {
+                if (LocalDrivingLicenseApplication.SetCancel())
+                {
+                    MessageBox.Show("Application canceled Successfully.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    FrmShowLocalDrivingLicenseApplication_Load(null, null);
+                }
+                else
+                    MessageBox.Show("Application did not canceled,because there is data depend on it.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
@@ -153,5 +233,69 @@ namespace DVLD_Project
         {
 
         }
+
+        private void dgvLocalDrivingLicenseApplications_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                dgvLocalDrivingLicenseApplications.ClearSelection();
+
+                dgvLocalDrivingLicenseApplications.Rows[e.RowIndex].Selected = true;
+
+                dgvLocalDrivingLicenseApplications.CurrentCell = dgvLocalDrivingLicenseApplications.Rows[e.RowIndex].Cells[0];
+            }
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void cmsApplication(object sender, CancelEventArgs e)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+            clsLocalDrivingLicenseApplication LocalDrivingLicensApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseApplicatioID(LocalDrivingLicenseApplicationID);
+            if (LocalDrivingLicensApplication == null)
+                return;
+
+            int TotalPaseedTests = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[5].Value;
+            bool IsLicenseExists = true;//LocalDrivingLicensApplication.IsTheerAnActiveScheduledTest()
+
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (TotalPaseedTests == 3) & !IsLicenseExists;
+            showLicenseToolStripMenuItem.Enabled = IsLicenseExists;
+            sechduleTestsToolStripMenuItem.Enabled = !IsLicenseExists;
+            editToolStripMenuItem.Enabled = !IsLicenseExists && (LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
+            cancelApplicationToolStripMenuItem.Enabled = LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
+            deleteApplicationToolStripMenuItem.Enabled = LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
+
+            bool IsPassedVisionTest = LocalDrivingLicensApplication.DoesPassTestType(clsTestType.enTestType.Vision);
+            bool IsPassedWrittenTest = LocalDrivingLicensApplication.DoesPassTestType(clsTestType.enTestType.Written);
+            bool IsPassedStreetTest = LocalDrivingLicensApplication.DoesPassTestType(clsTestType.enTestType.Street);
+
+            sechedulMenueItemStrip.Enabled = (!IsPassedVisionTest || !IsPassedWrittenTest || !IsPassedStreetTest) && LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
+          
+
+            if (sechedulMenueItemStrip.Enabled)
+            {
+                visionTestToolStripMenuItem.Enabled = !IsPassedVisionTest;
+                writtenTestToolStripMenuItem.Enabled = IsPassedVisionTest && !IsPassedWrittenTest;
+                streetTestToolStripMenuItem.Enabled = IsPassedVisionTest && IsPassedWrittenTest && !IsPassedStreetTest;
+            }
+
+        }
+
+        protected override CreateParams CreateParams
+
+
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
+                return cp;
+            }
+        }
+
+     
     }
 }

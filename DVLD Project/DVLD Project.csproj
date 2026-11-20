@@ -48,53 +48,71 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Applications\FrmUpdateApplicationType.cs">
+    <Compile Include="Applications\Application Type\FrmUpdateApplicationType.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Applications\FrmUpdateApplicationType.Designer.cs">
+    <Compile Include="Applications\Application Type\FrmUpdateApplicationType.Designer.cs">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </Compile>
     <Compile Include="clsFormat.cs" />
-    <Compile Include="ctrlApplicationBaiscInfo.cs">
+    <Compile Include="Applications\Controls\ctrlApplicationBaiscInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlApplicationBaiscInfo.Designer.cs">
+    <Compile Include="Applications\Controls\ctrlApplicationBaiscInfo.Designer.cs">
       <DependentUpon>ctrlApplicationBaiscInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlDrivingLicenseApplicationInfo.cs">
+    <Compile Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlDrivingLicenseApplicationInfo.Designer.cs">
+    <Compile Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.Designer.cs">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmLAddUpdateLocalDrivingLicenseApplication.cs">
+    <Compile Include="Test\FrmListTestAppointment.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmLAddUpdateLocalDrivingLicenseApplication.Designer.cs">
+    <Compile Include="Test\FrmListTestAppointment.Designer.cs">
+      <DependentUpon>FrmListTestAppointment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Test\Controls\ctrlScheduleTest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Test\Controls\ctrlScheduleTest.Designer.cs">
+      <DependentUpon>ctrlScheduleTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\Local Driving License\FrmLAddUpdateLocalDrivingLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Local Driving License\FrmLAddUpdateLocalDrivingLicenseApplication.Designer.cs">
       <DependentUpon>FrmLAddUpdateLocalDrivingLicenseApplication.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmLocalDrivinglicenseApplicationInfo.cs">
+    <Compile Include="Applications\Local Driving License\FrmLocalDrivinglicenseApplicationInfo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmLocalDrivinglicenseApplicationInfo.Designer.cs">
+    <Compile Include="Applications\Local Driving License\FrmLocalDrivinglicenseApplicationInfo.Designer.cs">
       <DependentUpon>FrmLocalDrivinglicenseApplicationInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmManageTestType.cs">
+    <Compile Include="Test\Test Type\FrmManageTestType.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmManageTestType.Designer.cs">
+    <Compile Include="Test\Test Type\FrmManageTestType.Designer.cs">
       <DependentUpon>FrmManageTestType.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmShowLocalDrivingLicenseApplication.cs">
+    <Compile Include="Test\FrmScheduleTest.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmShowLocalDrivingLicenseApplication.Designer.cs">
+    <Compile Include="Test\FrmScheduleTest.Designer.cs">
+      <DependentUpon>FrmScheduleTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\Local Driving License\FrmShowLocalDrivingLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Local Driving License\FrmShowLocalDrivingLicenseApplication.Designer.cs">
       <DependentUpon>FrmShowLocalDrivingLicenseApplication.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmUpdateTestType.cs">
+    <Compile Include="Test\Test Type\FrmUpdateTestType.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmUpdateTestType.Designer.cs">
+    <Compile Include="Test\Test Type\FrmUpdateTestType.Designer.cs">
       <DependentUpon>FrmUpdateTestType.cs</DependentUpon>
     </Compile>
     <Compile Include="Global Classes\clsEmailSend.cs" />
@@ -122,10 +140,10 @@
     <Compile Include="User\FrmListUsers.Designer.cs">
       <DependentUpon>FrmListUsers.cs</DependentUpon>
     </Compile>
-    <Compile Include="Applications\FrmManageApplicationTypes.cs">
+    <Compile Include="Applications\Application Type\FrmManageApplicationTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Applications\FrmManageApplicationTypes.Designer.cs">
+    <Compile Include="Applications\Application Type\FrmManageApplicationTypes.Designer.cs">
       <DependentUpon>FrmManageApplicationTypes.cs</DependentUpon>
     </Compile>
     <Compile Include="Global Classes\FrmSendToEmail.cs">
@@ -202,28 +220,37 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Applications\FrmUpdateApplicationType.resx">
+    <EmbeddedResource Include="Applications\Application Type\FrmUpdateApplicationType.resx">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlApplicationBaiscInfo.resx">
+    <EmbeddedResource Include="Applications\Controls\ctrlApplicationBaiscInfo.resx">
       <DependentUpon>ctrlApplicationBaiscInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlDrivingLicenseApplicationInfo.resx">
+    <EmbeddedResource Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.resx">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmLAddUpdateLocalDrivingLicenseApplication.resx">
+    <EmbeddedResource Include="Test\FrmListTestAppointment.resx">
+      <DependentUpon>FrmListTestAppointment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Test\Controls\ctrlScheduleTest.resx">
+      <DependentUpon>ctrlScheduleTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Local Driving License\FrmLAddUpdateLocalDrivingLicenseApplication.resx">
       <DependentUpon>FrmLAddUpdateLocalDrivingLicenseApplication.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmLocalDrivinglicenseApplicationInfo.resx">
+    <EmbeddedResource Include="Applications\Local Driving License\FrmLocalDrivinglicenseApplicationInfo.resx">
       <DependentUpon>FrmLocalDrivinglicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmManageTestType.resx">
+    <EmbeddedResource Include="Test\Test Type\FrmManageTestType.resx">
       <DependentUpon>FrmManageTestType.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmShowLocalDrivingLicenseApplication.resx">
+    <EmbeddedResource Include="Test\FrmScheduleTest.resx">
+      <DependentUpon>FrmScheduleTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Local Driving License\FrmShowLocalDrivingLicenseApplication.resx">
       <DependentUpon>FrmShowLocalDrivingLicenseApplication.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmUpdateTestType.resx">
+    <EmbeddedResource Include="Test\Test Type\FrmUpdateTestType.resx">
       <DependentUpon>FrmUpdateTestType.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="User\ctrlUserCard.resx">
@@ -238,7 +265,7 @@
     <EmbeddedResource Include="User\FrmListUsers.resx">
       <DependentUpon>FrmListUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Applications\FrmManageApplicationTypes.resx">
+    <EmbeddedResource Include="Applications\Application Type\FrmManageApplicationTypes.resx">
       <DependentUpon>FrmManageApplicationTypes.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Global Classes\FrmSendToEmail.resx">
@@ -299,10 +326,13 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Applications\International License\" />
+    <Folder Include="Applications\Release Detain License\" />
+    <Folder Include="Applications\Renew Local License\" />
+    <Folder Include="Applications\Replace Lost Or Damage License\" />
     <Folder Include="Drivers\" />
     <Folder Include="Licenses\" />
     <Folder Include="Setting\" />
-    <Folder Include="Tests\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Image\CountriesFlag\Afghanistan.png" />

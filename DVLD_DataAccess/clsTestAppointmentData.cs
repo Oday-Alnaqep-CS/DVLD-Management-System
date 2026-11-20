@@ -262,8 +262,7 @@ namespace DVLD_DataAccess
                 try
                 {
                     Connection.Open();
-                    SqlDataReader reader = Command.ExecuteReader();
-                    if (reader.HasRows)
+                    using (SqlDataReader reader = Command.ExecuteReader())
                     {
                         dt.Load(reader);
                     }

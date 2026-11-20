@@ -145,6 +145,7 @@ namespace DVLD_Project
             return PersonAge >= LicenseClass.MinimiumAllowedAge;
         }
 
+      
         private void btnSave_Click(object sender, EventArgs e)
         {
             
@@ -166,14 +167,32 @@ namespace DVLD_Project
                 return;
             }
 
-         
-            //if (clsLicense.IsLicenseExistByPersonID(_SelectedPersonID, LicenseClassID))
+            int LicenseClass = Convert.ToInt32(cbLicenseClasses.SelectedValue);
+            int ActiveApplication = clsApplication.GetActiveApplicationIDForLicenseClass(_SelectedPersonID, clsApplication.enApplicationType.NewDrivingLicense, LicenseClass);
+
+            if (ActiveApplication != -1)
+            {
+                MessageBox.Show("Choose another license class ,the selected Person Already have an active application for the selected class with id=" + ctrlPersonCardWithFilter1.PersonID, "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                cbLicenseClasses.Focus();
+                return;
+            }
+
+            //if (clsLicense.IsLicenseExistByPersonID(_SelectedPersonID, LicenseClass))
+            //{
+            //    MessageBox.Show("Person Already have a License with the same applied driving class,choose diffrent driving class.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    cbLicenseClass.Focus();
+            //    return;
+            //}
+
+
+
+            //if (clsLicenseClass.Find(LicenseClassID))
             //{
             //    MessageBox.Show("Person already has a license with the same applied driving class, Choose different driving class.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             //    return;
             //}
 
-             _LocalDrivingLicenseApplication.ApplicatPersonID = ctrlPersonCardWithFilter1.PersonID;
+            _LocalDrivingLicenseApplication.ApplicatPersonID = ctrlPersonCardWithFilter1.PersonID;
             _LocalDrivingLicenseApplication.ApplicationTypeID = (int)clsApplication.enApplicationType.NewDrivingLicense;
             _LocalDrivingLicenseApplication.LicenseClassID = LicenseClassID;
             _LocalDrivingLicenseApplication.LastStatusDate = DateTime.Now;

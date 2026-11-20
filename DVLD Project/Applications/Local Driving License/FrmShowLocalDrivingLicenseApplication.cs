@@ -303,13 +303,10 @@ namespace DVLD_Project
 
         private void streetTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _SechedulTest(clsTestType.enTestType.Written);
+            _SechedulTest(clsTestType.enTestType.Street);
         }
 
-
         protected override CreateParams CreateParams
-
-
         {
             get
             {

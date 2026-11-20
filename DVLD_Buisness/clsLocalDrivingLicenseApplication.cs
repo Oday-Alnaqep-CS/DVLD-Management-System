@@ -19,7 +19,7 @@ namespace DVLD_Buisness
 
         public int LocalDrivingLicenseApplicationID { get; set; }
         public int LicenseClassID { get; set; }
-
+        public clsLicenseClass LicenseClassInfo;
        
 
         public string PersonFullName

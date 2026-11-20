@@ -26,7 +26,7 @@ namespace DVLD_Buisness
         {
             get
             {
-                return base.PersonInfo.FullName;
+                return base.ApplicationFullName;
             }
         }
 
@@ -46,8 +46,11 @@ namespace DVLD_Buisness
 
             this.LocalDrivingLicenseApplicationID = LocalDrivingLicenseApplicationID;
             this.LicenseClassID = LicenseClassID;
+            this.LicenseClassID = LicenseClassID;
+            this.LicenseClassInfo = clsLicenseClass.Find(LicenseClassID);
             this.ApplicationID = ApplicationID;
             this.ApplicatPersonID = ApplicatPersonID;
+            this.PersonInfo = clsPerson.Find(ApplicatPersonID);
             this.ApplicationDate = ApplicationDate;
             this.ApplicationTypeID = (int)ApplicationTypeID;
             this.ApplicationStatus = ApplicationStatus;

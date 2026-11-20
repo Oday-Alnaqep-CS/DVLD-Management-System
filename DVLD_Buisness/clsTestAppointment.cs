@@ -136,7 +136,7 @@ namespace DVLD_Buisness
 
         public static DataTable GetApplicationTestAppointmentsPerTestType(int LocalDrivingLicenseApplicationID, int TestTypeID)
         {
-            return clsTestAppointmentData.GetApplicationTestAppointmentsPerTestType(LocalDrivingLicenseApplicationID, TestTypeID);
+            return clsTestAppointmentData.GetTestAppointmentPerTest(LocalDrivingLicenseApplicationID, TestTypeID);
         }
 
         public DataTable GetApplicationTestAppointmentsPerTestType(clsTestType.enTestType TestType)

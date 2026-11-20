@@ -13,7 +13,7 @@ namespace DVLD_DataAccess
         {
 
             bool IsFound = false;
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "SELECT ApplicantPersonID, ApplicationDate, ApplicationTypeID, " +
                                "ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID " +
@@ -59,7 +59,7 @@ namespace DVLD_DataAccess
             DataTable dt = new DataTable();
            
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "SELECT ApplicationID, ApplicationPersonID, ApplicationDate, " +
                           "ApplicationTypeID, ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID " +
@@ -96,7 +96,7 @@ namespace DVLD_DataAccess
             int NewApplicationID = -1;
 
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "INSERT INTO Applications " +
                           "(ApplicantPersonID, ApplicationDate, ApplicationTypeID, ApplicationStatus, " +
@@ -144,7 +144,7 @@ namespace DVLD_DataAccess
             bool IsUpdated = false;
 
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "UPDATE Applications SET ApplicantPersonID = @ApplicantPersonID, " +
                         "ApplicationDate = @ApplicationDate, ApplicationTypeID = @ApplicationTypeID, " +
@@ -184,7 +184,7 @@ namespace DVLD_DataAccess
             bool IsDeleted = false;
             string Query = "DELETE FROM Applications WHERE ApplicationID = @ApplicationID";
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
 
                 using (SqlCommand Command = new SqlCommand(Query, Connection))
@@ -211,7 +211,7 @@ namespace DVLD_DataAccess
 
             bool IsExists = false;
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "SELECT Found= 1 FROM Applications WHERE ApplicationID = @ApplicationID";
 
@@ -249,7 +249,7 @@ namespace DVLD_DataAccess
         {
             int activeApplicationID = -1;
 
-            using (SqlConnection connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string query = "SELECT ApplicationID FROM Applications WHERE ApplicationPersonID = @PersonID AND ApplicationTypeID = @ApplicationTypeID AND ApplicationStatus = 1";
 
@@ -289,7 +289,7 @@ namespace DVLD_DataAccess
         {
             int ActiveApplicationID = -1;
 
-            using (SqlConnection connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
 
             {
                 string query = @"SELECT ActiveApplicationID = Applications.ApplicationID
@@ -331,7 +331,7 @@ namespace DVLD_DataAccess
         {
             int rowsAffected = 0;
 
-            using (SqlConnection connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
 
                 string query = @"UPDATE Applications 

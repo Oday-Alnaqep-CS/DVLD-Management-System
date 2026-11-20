@@ -249,7 +249,7 @@ namespace DVLD_DataAccess
         public static DataTable GetTestAppointmentPerTest(int LocalDrivingLicenseApplicationID, int TestTypeID)
         {
             DataTable dt = new DataTable();
-            string Query = "SELECT * FROM TestAppointments " +
+            string Query = "SELECT TestAppointmentID,AppointmentDate,PaidFees,IsLocked FROM TestAppointments " +
                            "WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID " +
                            "AND TestTypeID = @TestTypeID ORDER BY AppointmentDate";
 
@@ -262,9 +262,10 @@ namespace DVLD_DataAccess
                 try
                 {
                     Connection.Open();
-                    using (SqlDataAdapter Adapter = new SqlDataAdapter(Command))
+                    SqlDataReader reader = Command.ExecuteReader();
+                    if (reader.HasRows)
                     {
-                        Adapter.Fill(dt);
+                        dt.Load(reader);
                     }
                 }
                 catch (Exception ex)

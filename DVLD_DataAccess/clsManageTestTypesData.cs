@@ -13,7 +13,7 @@ namespace DVLD_DataAccess
         public static bool GetTestTypeInfoByID(int TestTypeID, ref string TestTypeTitle, ref string TestTypeDescription, ref decimal TestTypeFees)
         {
             bool IsFound = false;
-            string ConnectionString = clsDataConnectionSettings.ConnectionString;
+            string ConnectionString = clsDataConnection.ConnectionString;
             string Query = "SELECT TestTypeTitle, TestTypeDescription, TestTypeFees FROM TestTypes WHERE TestTypeID = @TestTypeID";
 
             using (SqlConnection Connection = new SqlConnection(ConnectionString))
@@ -49,7 +49,7 @@ namespace DVLD_DataAccess
         public static DataTable GetAllTestTypes()
         {
             DataTable dt = new DataTable();
-            string ConnectionString = clsDataConnectionSettings.ConnectionString;
+            string ConnectionString = clsDataConnection.ConnectionString;
             string Query = "SELECT * FROM TestTypes";
 
             using (SqlConnection Connection = new SqlConnection(ConnectionString))
@@ -76,7 +76,7 @@ namespace DVLD_DataAccess
         public static int AddNewTestType(string Title, string Description, decimal Fees)
         {
             int NewTestType = -1;
-            string ConnectionString = clsDataConnectionSettings.ConnectionString;
+            string ConnectionString = clsDataConnection.ConnectionString;
             string Query = "INSERT INTO TestTypes (TestTypeTitle, TestTypeDescription, TestTypeFees) " +
                            "VALUES (@Title, @Description, @Fees); " +
                            "SELECT SCOPE_IDENTITY();";
@@ -110,7 +110,7 @@ namespace DVLD_DataAccess
         public static bool UpdateTestType(int TestTypeID, string Title, string Description, decimal Fees)
         {
             bool IsUpdate = false;
-            string ConnectionString = clsDataConnectionSettings.ConnectionString;
+            string ConnectionString = clsDataConnection.ConnectionString;
             string Query = "UPDATE TestTypes SET TestTypeTitle = @Title, TestTypeDescription = @Description, " +
                            "TestTypeFees = @Fees WHERE TestTypeID = @TestTypeID";
 

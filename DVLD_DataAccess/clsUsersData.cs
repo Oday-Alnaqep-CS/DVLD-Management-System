@@ -11,7 +11,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT * FROM Users WHERE UserID = @UserID";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@UserID", UserID);
@@ -48,7 +48,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT * FROM Users WHERE PersonID = @PersonID";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@PersonID", PersonID);
@@ -85,7 +85,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT * FROM Users WHERE UserName = @UserName";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@UserName", UserName);
@@ -122,7 +122,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT * FROM Users WHERE TRIM(UserName) = TRIM(@UserName) AND TRIM(Password) = TRIM(@Password)";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@UserName", UserName);
@@ -159,7 +159,7 @@ namespace DVLD_DataAccess
         {
             int NewUserID = -1;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "INSERT INTO Users (PersonID, UserName, Password, IsActive) " +
                            "VALUES (@PersonID, @UserName, @Password, @IsActive); " +
                            "SELECT SCOPE_IDENTITY();";
@@ -195,7 +195,7 @@ namespace DVLD_DataAccess
         {
             bool IsUpdated = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "UPDATE Users SET PersonID = @PersonID, UserName = @UserName, Password = @Password, IsActive = @IsActive " +
                            "WHERE UserID = @UserID";
 
@@ -228,7 +228,7 @@ namespace DVLD_DataAccess
         {
             bool IsDeleted = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "DELETE FROM Users WHERE UserID = @UserID";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@UserID", UserID);
@@ -255,7 +255,7 @@ namespace DVLD_DataAccess
         {
             DataTable UsersTable = new DataTable();
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT Users.UserID AS [User ID], Users.PersonID AS [Person ID], " +
                  "People.FirstName + ' ' + People.SecondName + ' ' +ISNULL(' ' + People.ThirdName, '') + ' ' + People.LastName AS [Full Name], " +
                  "Users.UserName, Users.IsActive " +
@@ -284,7 +284,7 @@ namespace DVLD_DataAccess
         {
             bool IsExists = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT Found = 1 FROM Users WHERE UserID = @UserID";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@UserID", UserID);
@@ -314,7 +314,7 @@ namespace DVLD_DataAccess
         {
             bool IsExists = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT Found = 1 FROM Users WHERE UserName = @UserName";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@UserName", UserName);
@@ -344,7 +344,7 @@ namespace DVLD_DataAccess
         {
             bool IsExists = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT Found = 1 FROM Users WHERE PersonID = @PersonID";
 
             SqlCommand Command = new SqlCommand(Query, Connection);
@@ -376,7 +376,7 @@ namespace DVLD_DataAccess
         public static bool ChangePassword(int UserID, string NewPassword)
         {
             bool IsChanged = false;
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
 
             string Query = "UPDATE Users SET Password = @NewPassword WHERE UserID = @UserID";
             SqlCommand Command = new SqlCommand(Query, Connection);
@@ -412,7 +412,7 @@ namespace DVLD_DataAccess
         {
             bool IsActive = false;
 
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT IsActive FROM Users WHERE UserName = @UserName";
 
             SqlCommand Command = new SqlCommand(Query, Connection);

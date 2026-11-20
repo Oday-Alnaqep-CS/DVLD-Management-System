@@ -10,7 +10,7 @@ namespace DVLD_DataAccess
         public static DataTable GetAllCountries()
         {
             DataTable CountriesTable = new DataTable();
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT CountryID, CountryName, CountryCode, FlagPath AS Flag FROM Countries";
             SqlCommand Command = new SqlCommand(Query, Connection);
             try
@@ -35,7 +35,7 @@ namespace DVLD_DataAccess
         {
 
             
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
 
             string Query = "SELECT CountryName , CountryCode , FlagPath FROM Countries WHERE CountryID = @CountryID";
             SqlCommand Command = new SqlCommand(Query, Connection);
@@ -72,7 +72,7 @@ namespace DVLD_DataAccess
         public static bool GetCountryInfoByName(string CountryName, ref int CountryID, ref string CountryCode, ref string FlagPath)
         {
             CountryID = 0;
-            SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString);
+            SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString);
             string Query = "SELECT CountryID , CountryCode , FlagPath FROM Countries WHERE CountryName = @CountryName";
             SqlCommand Command = new SqlCommand(Query, Connection);
             Command.Parameters.AddWithValue("@CountryName", CountryName);

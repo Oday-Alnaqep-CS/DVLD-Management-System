@@ -15,7 +15,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "Select * From LocalDrivingLicenseApplications Where LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID";
 
@@ -52,7 +52,7 @@ namespace DVLD_DataAccess
         {
             bool IsFound = false;
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "Select * From LocalDrivingLicenseApplications Where ApplicationID = @ApplicationID";
 
@@ -87,7 +87,7 @@ namespace DVLD_DataAccess
         {
             DataTable dt = new DataTable();
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
 
                 string Query = "Select * From LocalDrivingLicenseApplications_View order By ApplicationDate Desc";
@@ -119,7 +119,7 @@ namespace DVLD_DataAccess
 
             int NewLDLApplication = -1;
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
                 string Query = "INSERT INTO LocalDrivingLicenseApplications (ApplicationID, LicenseClassID) "
                     + "VALUES (@ApplicationID, @LicenseClassID); "
@@ -154,7 +154,7 @@ namespace DVLD_DataAccess
         public static bool UpdateLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicationID,  int ApplicationID,  int LicenseClassID)
         {
             bool IsUpdated = false;
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
 
                 string Query = "Update LocalDrivingLicenseApplications set ApplicationID = @ApplicationID ," +
@@ -186,7 +186,7 @@ namespace DVLD_DataAccess
             bool IsDeleted = false;
             string Query = "DELETE FROM LocalDrivingLicenseApplications WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID";
 
-            using (SqlConnection Connection = new SqlConnection(clsDataConnectionSettings.ConnectionString))
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             {
 
                 using (SqlCommand Command = new SqlCommand(Query, Connection))
@@ -206,6 +206,122 @@ namespace DVLD_DataAccess
             }
 
             return IsDeleted;
+        }
+
+        public static bool DoesPassTestType(int LocalDrivingLicenseApplicationID, int TestTypeID)
+        {
+            bool IsPass = false;
+            string Query = "SELECT CASE WHEN EXISTS (" +
+                           "SELECT 1 FROM Tests " +
+                           "INNER JOIN TestAppointments ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID " +
+                           "WHERE TestAppointments.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID " +
+                           "AND TestAppointments.TestTypeID = @TestTypeID " +
+                           "AND Tests.TestResult = 1) THEN 1 ELSE 0 END";
+
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
+            using (SqlCommand Command = new SqlCommand(Query, Connection))
+            {
+                Command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+                Command.Parameters.AddWithValue("@TestTypeID", TestTypeID);
+
+                try
+                {
+                    Connection.Open();
+                    IsPass = Convert.ToBoolean(Command.ExecuteScalar());
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error in DoesPassTestType: " + ex.Message);
+                }
+            }
+
+            return IsPass;
+        }
+
+        public static bool DoesAttendTestType(int LocalDrivingLicenseApplicationID, int TestTypeID)
+        {
+            bool IsAttend = false;
+            string Query = "SELECT CASE WHEN EXISTS (" +
+                           "SELECT 1 FROM TestAppointments " +
+                           "INNER JOIN Tests ON TestAppointments.TestAppointmentID = Tests.TestAppointmentID " +
+                           "WHERE TestAppointments.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID " +
+                           "AND TestAppointments.TestTypeID = @TestTypeID) THEN 1 ELSE 0 END";
+
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
+            using (SqlCommand Command = new SqlCommand(Query, Connection))
+            {
+                Command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+                Command.Parameters.AddWithValue("@TestTypeID", TestTypeID);
+
+                try
+                {
+                    Connection.Open();
+                    IsAttend = Convert.ToBoolean(Command.ExecuteScalar());
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error in DoesAttendTestType: " + ex.Message);
+                }
+            }
+
+            return IsAttend;
+        }
+
+        public static byte TotalTrialsPerTest(int LocalDrivingLicenseApplicationID, int TestTypeID)
+        {
+            byte TotalTrials = 0;
+            string Query = "SELECT COUNT(*) FROM TestAppointments " +
+                           "INNER JOIN Tests ON TestAppointments.TestAppointmentID = Tests.TestAppointmentID " +
+                           "WHERE TestAppointments.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID " +
+                           "AND TestAppointments.TestTypeID = @TestTypeID";
+
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
+            using (SqlCommand Command = new SqlCommand(Query, Connection))
+            {
+                Command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+                Command.Parameters.AddWithValue("@TestTypeID", TestTypeID);
+
+                try
+                {
+                    Connection.Open();
+                    TotalTrials = Convert.ToByte(Command.ExecuteScalar());
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error in TotalTrialsPerTest: " + ex.Message);
+                }
+            }
+
+            return TotalTrials;
+        }
+
+        public static bool IsThereAnActiveScheduledTest(int LocalDrivingLicenseApplicationID, int TestTypeID)
+        {
+            bool IsThereAnActiveTest = false;
+            string Query = "SELECT CASE WHEN EXISTS (" +
+                           "SELECT 1 FROM TestAppointments " +
+                           "WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID " +
+                           "AND TestTypeID = @TestTypeID " +
+                           "AND IsLocked = 0) THEN 1 ELSE 0 END";
+
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
+            using (SqlCommand Command = new SqlCommand(Query, Connection))
+            {
+                Command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", LocalDrivingLicenseApplicationID);
+                Command.Parameters.AddWithValue("@TestTypeID", TestTypeID);
+
+                try
+                {
+                    Connection.Open();
+                    IsThereAnActiveTest = Convert.ToBoolean(Command.ExecuteScalar());
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error in IsThereAnActiveScheduledTest: " + ex.Message);
+                }
+            }
+
+            return IsThereAnActiveTest;
         }
 
 

@@ -1,0 +1,38 @@
+﻿using DVLD_Buisness;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DVLD_Project
+{
+    public partial class FrmScheduleTest : Form
+    {
+        private int _LocalDrivingLicenseApplicationID = -1;
+        private clsTestType.enTestType _TestTypeID = clsTestType.enTestType.Vision;
+        private int _AppointmentID = -1;
+        public FrmScheduleTest(int LocatDrivingLicenseApplicationID , clsTestType.enTestType TestTypeID,int AppointmentID=-1)
+        {
+            InitializeComponent();
+            _LocalDrivingLicenseApplicationID = LocatDrivingLicenseApplicationID;
+            _TestTypeID = TestTypeID;
+            _AppointmentID = AppointmentID;
+        }
+    
+        private void FrmScheduleTest_Load(object sender, EventArgs e)
+        {
+            ctrlScheduleTest1.TestTypeID = _TestTypeID;
+            ctrlScheduleTest1.LoadInfo(_LocalDrivingLicenseApplicationID,_AppointmentID);
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}

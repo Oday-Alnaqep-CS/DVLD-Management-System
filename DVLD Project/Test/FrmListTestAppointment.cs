@@ -43,13 +43,13 @@ namespace DVLD_Project
                 dgvLicenseTestAppointments.Columns[0].Width = 120;
 
                 dgvLicenseTestAppointments.Columns[1].HeaderText = "Appointment Date";
-                dgvLicenseTestAppointments.Columns[1].Width = 200;
+                dgvLicenseTestAppointments.Columns[1].Width = 290;
 
                 dgvLicenseTestAppointments.Columns[2].HeaderText = "Paid Fees";
-                dgvLicenseTestAppointments.Columns[2].Width = 100;
+                dgvLicenseTestAppointments.Columns[2].Width = 180;
 
                 dgvLicenseTestAppointments.Columns[3].HeaderText = "Is Locked";
-                dgvLicenseTestAppointments.Columns[3].Width = 80;
+                dgvLicenseTestAppointments.Columns[3].Width = 180;
 
             
 
@@ -74,7 +74,7 @@ namespace DVLD_Project
             dgvLicenseTestAppointments.ColumnHeadersDefaultCellStyle.Padding = new Padding(5, 0, 5, 0);
 
 
-            dgvLicenseTestAppointments.RowTemplate.Height = 20;
+            dgvLicenseTestAppointments.RowTemplate.Height = 30;
             dgvLicenseTestAppointments.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLicenseTestAppointments.DefaultCellStyle.BackColor = Color.White;
             dgvLicenseTestAppointments.DefaultCellStyle.ForeColor = Color.Black;
@@ -114,9 +114,31 @@ namespace DVLD_Project
             }
 
             //   if (clsLocalDrivingLicenseApplication.G)
+            if (LocalDrivingLicenseApplication.PersonInfo == null)
+            {
+                MessageBox.Show("Person info not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            FrmScheduleTest frm = new FrmScheduleTest(_LocalDrivingLicenseApplicationID, _TestTypeMode);
-            frm.ShowDialog();
+            clsTest LastTest = clsTest.GetLastTestperPersonAndLicenseClass(LocalDrivingLicenseApplication.PersonInfo.PersonID, LocalDrivingLicenseApplication, LocalDrivingLicenseApplication.LicenseClassID, _TestTypeMode);
+            if (LastTest == null)
+            {
+                FrmScheduleTest frm1 = new FrmScheduleTest(_LocalDrivingLicenseApplicationID, _TestTypeMode);
+                frm1.ShowDialog();
+                FrmListTestAppointment_Load(null, null);
+                return;
+            }
+
+            if (LastTest.TestResult == true)
+            {
+                MessageBox.Show("This person already passed the test before, you can only retake failed test.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+    
+
+            FrmScheduleTest frm2 = new FrmScheduleTest(LastTest.TestAppointmentInfo.LocalDrivinglicensApplicationID, _TestTypeMode);
+            frm2.ShowDialog();
             FrmListTestAppointment_Load(null, null);
 
         }
@@ -131,7 +153,10 @@ namespace DVLD_Project
 
         private void reTakeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            int TestAppointmentID = (int)dgvLicenseTestAppointments.CurrentRow.Cells[0].Value;
+            Form frm = new FrmTakeTest(TestAppointmentID, _TestTypeMode);
+            frm.ShowDialog();
+            FrmListTestAppointment_Load(null, null);
         }
 
         private void btnCancel_Click(object sender, EventArgs e)

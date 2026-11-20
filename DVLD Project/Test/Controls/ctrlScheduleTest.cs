@@ -142,7 +142,7 @@ namespace DVLD_Project
         {
             if (_Mode == enMode.AddNew && clsLocalDrivingLicenseApplication.IsTheerAnActiveScheduledTest(_LocalDrivingLicenseApplicaitonID,_TestTypeID))
             {
-                lblMessage.Text = "Person Already have an appointment for this appointment";
+                lblMessage.Text = "Person already has an active appointment for this test";
                 btnSave.Enabled = false;
                 return false;
             }
@@ -204,9 +204,9 @@ namespace DVLD_Project
                 Application.ApplicationDate = DateTime.Now;
                 Application.LastStatusDate = DateTime.Now;
                 Application.ApplicationTypeID = (int)clsApplication.enApplicationType.RetakeTest;
-                Application.ApplicationStatus = clsApplication.enApplicationStatus.Cancelled;
-                clsApplication RetakeApplication = clsApplication.FindApplication(
-                    (int)clsApplication.enApplicationType.RetakeTest);
+                Application.ApplicationStatus = clsApplication.enApplicationStatus.New;
+              //  clsApplication RetakeApplication = clsApplication.FindApplication((int)clsApplication.enApplicationType.RetakeTest);
+                clsApplicationType RetakeApplication = clsApplicationType.Find((int)clsApplication.enApplicationType.RetakeTest);
                 if (RetakeApplication == null)
                 {
                     MessageBox.Show("Retake application type was not found.", "Error",
@@ -214,7 +214,7 @@ namespace DVLD_Project
                     return false;
                 }
 
-                Application.PaidFees = RetakeApplication.PaidFees;
+                Application.PaidFees = RetakeApplication.Fees;
                 Application.CreatedByUser = ClsGlobal.CurrentUser.UserID;
                 if (!Application.Save())
                 {
@@ -254,6 +254,11 @@ namespace DVLD_Project
             }
             else
                 MessageBox.Show("Data is Not Saved Successfully!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void gbTypeTest_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

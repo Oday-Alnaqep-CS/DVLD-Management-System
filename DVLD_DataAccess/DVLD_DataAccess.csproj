@@ -48,6 +48,7 @@
     <Compile Include="clsDataConnection.cs" />
     <Compile Include="clsDriverData.cs" />
     <Compile Include="clsLicenseClasses.cs" />
+    <Compile Include="clsLicenseData.cs" />
     <Compile Include="clsLocalDrivingLicenseApplicationData.cs" />
     <Compile Include="clsManageTestTypesData.cs" />
     <Compile Include="clsPersonData.cs" />

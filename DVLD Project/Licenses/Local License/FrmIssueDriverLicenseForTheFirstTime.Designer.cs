@@ -29,22 +29,14 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmIssueDriverLicenseForTheFirstTime));
-            this.ctrlDrivingLicenseApplicationInfo1 = new DVLD_Project.ctrlDrivingLicenseApplicationInfo();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txtNotes = new System.Windows.Forms.TextBox();
             this.btnCancel = new Guna.UI2.WinForms.Guna2Button();
             this.btnIssue = new Guna.UI2.WinForms.Guna2Button();
+            this.ctrlDrivingLicenseApplicationInfo1 = new DVLD_Project.ctrlDrivingLicenseApplicationInfo();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // ctrlDrivingLicenseApplicationInfo1
-            // 
-            this.ctrlDrivingLicenseApplicationInfo1.BackColor = System.Drawing.Color.White;
-            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(1, 4);
-            this.ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
-            this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(1030, 475);
-            this.ctrlDrivingLicenseApplicationInfo1.TabIndex = 0;
             // 
             // pictureBox1
             // 
@@ -100,6 +92,7 @@
             this.btnCancel.Size = new System.Drawing.Size(174, 44);
             this.btnCancel.TabIndex = 256;
             this.btnCancel.Text = "Cancel";
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btnIssue
             // 
@@ -126,6 +119,14 @@
             this.btnIssue.TabIndex = 255;
             this.btnIssue.Text = "Issue";
             this.btnIssue.Click += new System.EventHandler(this.btnIssue_Click);
+            // 
+            // ctrlDrivingLicenseApplicationInfo1
+            // 
+            this.ctrlDrivingLicenseApplicationInfo1.BackColor = System.Drawing.Color.White;
+            this.ctrlDrivingLicenseApplicationInfo1.Location = new System.Drawing.Point(1, 4);
+            this.ctrlDrivingLicenseApplicationInfo1.Name = "ctrlDrivingLicenseApplicationInfo1";
+            this.ctrlDrivingLicenseApplicationInfo1.Size = new System.Drawing.Size(1030, 475);
+            this.ctrlDrivingLicenseApplicationInfo1.TabIndex = 0;
             // 
             // FrmIssueDriverLicenseForTheFirstTime
             // 

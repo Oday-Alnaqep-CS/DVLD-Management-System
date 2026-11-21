@@ -200,6 +200,7 @@ namespace DVLD_Project
                 else
                     MessageBox.Show("Could not delete Application, other data depend on it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
         }
 
         private void cancelApplicationToolStripMenuItem_Click(object sender, EventArgs e)
@@ -221,7 +222,9 @@ namespace DVLD_Project
 
         private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Form frm = new FrmIssueDriverLicenseForTheFirstTime((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            FrmShowLocalDrivingLicenseApplication_Load(null, null);
         }
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)

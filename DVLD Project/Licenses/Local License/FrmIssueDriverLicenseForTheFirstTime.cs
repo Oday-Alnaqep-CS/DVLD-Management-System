@@ -50,7 +50,7 @@ namespace DVLD_Project
 
         private void btnIssue_Click(object sender, EventArgs e)
         {
-            int LicenseID = _LocalDrivingLicenseApplication.IssueLicenseForTheFirstTime(txtNotes.Text.Trim(), ClsGlobal.CurrentUser.UserID);
+            int LicenseID = _LocalDrivingLicenseApplication.IssueLicenseForTheFirstTime(txtNotes.Text.Trim(), _LocalDrivingLicenseApplication.CreatedByUser);
             if (LicenseID != -1)
             {
                 MessageBox.Show("License Issued Successfully with id " + LicenseID + "", "Successfully",
@@ -62,6 +62,11 @@ namespace DVLD_Project
                 MessageBox.Show("License was not Issued ", "Falid",
                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

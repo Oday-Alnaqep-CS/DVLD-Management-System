@@ -67,10 +67,22 @@
     <Compile Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.Designer.cs">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmIssueDriverLicenseForTheFirstTime.cs">
+    <Compile Include="ctrlDriverlicenseInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ctrlDriverlicenseInfo.Designer.cs">
+      <DependentUpon>ctrlDriverlicenseInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ctrlShowLicenseInfoWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ctrlShowLicenseInfoWithFilter.Designer.cs">
+      <DependentUpon>ctrlShowLicenseInfoWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\Local License\FrmIssueDriverLicenseForTheFirstTime.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmIssueDriverLicenseForTheFirstTime.Designer.cs">
+    <Compile Include="Licenses\Local License\FrmIssueDriverLicenseForTheFirstTime.Designer.cs">
       <DependentUpon>FrmIssueDriverLicenseForTheFirstTime.cs</DependentUpon>
     </Compile>
     <Compile Include="Test\Controls\ctrlScheduledTest.cs">
@@ -247,7 +259,13 @@
     <EmbeddedResource Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.resx">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmIssueDriverLicenseForTheFirstTime.resx">
+    <EmbeddedResource Include="ctrlDriverlicenseInfo.resx">
+      <DependentUpon>ctrlDriverlicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ctrlShowLicenseInfoWithFilter.resx">
+      <DependentUpon>ctrlShowLicenseInfoWithFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Licenses\Local License\FrmIssueDriverLicenseForTheFirstTime.resx">
       <DependentUpon>FrmIssueDriverLicenseForTheFirstTime.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Test\Controls\ctrlScheduledTest.resx">
@@ -358,7 +376,9 @@
     <Folder Include="Applications\Renew Local License\" />
     <Folder Include="Applications\Replace Lost Or Damage License\" />
     <Folder Include="Drivers\" />
-    <Folder Include="Licenses\" />
+    <Folder Include="Licenses\Controls\" />
+    <Folder Include="Licenses\International License\" />
+    <Folder Include="Licenses\Local License\Controls\" />
     <Folder Include="Setting\" />
   </ItemGroup>
   <ItemGroup>

@@ -97,9 +97,11 @@ namespace DVLD_Buisness
 
         private bool AddNewLicense()
         {
-            return clsLicenseData.AddNewLicense(this.ApplicaitonID, this.DriverID, this.LicenseClassID,
+            this.LicenseID =  clsLicenseData.AddNewLicense(this.ApplicaitonID, this.DriverID, this.LicenseClassID,
                 this.IssueDate, this.ExpirationDate, this.Notes, this.PaidFees, Convert.ToByte(this.IsActice),
                 (byte)this.IssueReason, this.CreatedByUserID);
+
+            return (this.LicenseID != -1);
         }
 
         private bool UpdateLicense()

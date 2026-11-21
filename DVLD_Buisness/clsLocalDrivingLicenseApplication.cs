@@ -263,13 +263,14 @@ namespace DVLD_Buisness
                 ExpirationDate = DateTime.Now.AddYears(this.LicenseClassInfo.DefaultValidityLength),
                 Notes = Notes,
                 CreatedByUserID = CreatedByUserID,
-                IssueReason = clsLicense.enIssueReason.Renew,
+                IssueReason = clsLicense.enIssueReason.FirstTime,
                 PaidFees = this.LicenseClassInfo.ClassFees,
                 IsActive = true
             };
 
             if (License.Save())
             {
+                 
                 this.SetCompleted();
                 return License.LicenseID;
             }

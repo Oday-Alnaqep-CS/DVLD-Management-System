@@ -54,7 +54,7 @@ namespace DVLD_DataAccess
         public static DataTable GetAllLicenses()
         {
             DataTable dt = new DataTable();
-            const string query = "SELECT * FROM Licenses";
+             string query = "SELECT * FROM Licenses";
 
             using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
             using (SqlCommand command = new SqlCommand(query, connection))
@@ -75,7 +75,7 @@ namespace DVLD_DataAccess
         public static DataTable GetDriverLicenses(int DriverID)
         {
             DataTable dt = new DataTable();
-            const string query = "SELECT Licenses.LicenseID, Licenses.ApplicationID, " +
+             string query = "SELECT Licenses.LicenseID, Licenses.ApplicationID, " +
                 "LicenseClasses.ClassName, Licenses.IssueDate, Licenses.ExpirationDate, " +
                 "Licenses.IsActive FROM Licenses INNER JOIN LicenseClasses " +
                 "ON Licenses.LicenseClass = LicenseClasses.LicenseClassID " +
@@ -99,15 +99,18 @@ namespace DVLD_DataAccess
             return dt;
         }
 
-        public static bool AddNewLicense(int ApplicationID, int DriverID, int LicenseClassID,
-            DateTime IssueDate, DateTime ExpirationDate, string Notes, decimal PaidFees,
-            byte IsActive, byte IssueReason, int CreatedByUserID)
+        public static int AddNewLicense(int ApplicationID, int DriverID, int LicenseClassID,
+          DateTime IssueDate, DateTime ExpirationDate, string Notes, decimal PaidFees,
+          byte IsActive, byte IssueReason, int CreatedByUserID)
         {
+            int LicenseID = -1;
+
             const string query = "INSERT INTO Licenses " +
                 "(ApplicationID, DriverID, LicenseClass, IssueDate, ExpirationDate, Notes, " +
                 "PaidFees, IsActive, IssueReason, CreatedByUserID) " +
                 "VALUES (@ApplicationID, @DriverID, @LicenseClass, @IssueDate, @ExpirationDate, " +
-                "@Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUserID)";
+                "@Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUserID); " +
+                "SELECT SCOPE_IDENTITY();";
 
             using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
             using (SqlCommand command = new SqlCommand(query, connection))
@@ -118,21 +121,28 @@ namespace DVLD_DataAccess
                 try
                 {
                     connection.Open();
-                    return command.ExecuteNonQuery() > 0;
+                    object result = command.ExecuteScalar();
+                    if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                    {
+                        LicenseID = insertedID;
+                    }
                 }
                 catch (SqlException ex)
                 {
                     System.Diagnostics.Debug.WriteLine("Error in AddNewLicense: " + ex.Message);
-                    return false;
                 }
             }
+
+            return LicenseID;
         }
 
         public static bool UpdateLicense(int LicenseID, int ApplicationID, int DriverID, int LicenseClassID,
             DateTime IssueDate, DateTime ExpirationDate, string Notes, decimal PaidFees,
             byte IsActive, byte IssueReason, int CreatedByUserID)
         {
-            const string query = "UPDATE Licenses SET ApplicationID = @ApplicationID, DriverID = @DriverID, " +
+            
+            
+            string query = "UPDATE Licenses SET ApplicationID = @ApplicationID, DriverID = @DriverID, " +
                 "LicenseClass = @LicenseClass, IssueDate = @IssueDate, ExpirationDate = @ExpirationDate, " +
                 "Notes = @Notes, PaidFees = @PaidFees, IsActive = @IsActive, IssueReason = @IssueReason, " +
                 "CreatedByUserID = @CreatedByUserID WHERE LicenseID = @LicenseID";
@@ -209,7 +219,8 @@ namespace DVLD_DataAccess
         public static bool ReleaseDetainedLicense(int LicenseID, int ReleasedByUserID,
             int ReleaseApplicationID)
         {
-            const string query = "UPDATE DetainedLicenses SET IsReleased = 1, " +
+             
+            string query = "UPDATE DetainedLicenses SET IsReleased = 1, " +
                 "ReleaseDate = @ReleaseDate, ReleasedByUserID = @ReleasedByUserID, " +
                 "ReleaseApplicationID = @ReleaseApplicationID " +
                 "WHERE LicenseID = @LicenseID AND IsReleased = 0";

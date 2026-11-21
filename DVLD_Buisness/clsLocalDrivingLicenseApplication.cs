@@ -14,13 +14,13 @@ namespace DVLD_Buisness
     public class clsLocalDrivingLicenseApplication : clsApplication
     {
 
-        public enum enMode { AddNew = 0, Update =2};
+        public enum enMode { AddNew = 0, Update = 2 };
         public enMode Mode = enMode.AddNew;
 
         public int LocalDrivingLicenseApplicationID { get; set; }
         public int LicenseClassID { get; set; }
         public clsLicenseClass LicenseClassInfo;
-       
+
 
         public string PersonFullName
         {
@@ -37,7 +37,7 @@ namespace DVLD_Buisness
             Mode = enMode.AddNew;
         }
 
-        public clsLocalDrivingLicenseApplication( int LocalDrivingLicenseApplicationID , int LicenseClassID, int ApplicationID, int ApplicatPersonID,
+        public clsLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicationID, int LicenseClassID, int ApplicationID, int ApplicatPersonID,
             DateTime ApplicationDate, int ApplicationTypeID,
             enApplicationStatus ApplicationStatus, DateTime LastStatusDate,
             decimal PaidFees, int CreatedByUserID)
@@ -80,7 +80,7 @@ namespace DVLD_Buisness
 
             int ApplicationID = -1, LicenseClassID = -1;
 
-            bool  IsFound = clsLocalDrivingLicenseApplicationData.GetLocalDrivingLicenseApplicationInfoByID(LocalDrivingLicenseApplicatioID, ref ApplicationID, ref LicenseClassID);
+            bool IsFound = clsLocalDrivingLicenseApplicationData.GetLocalDrivingLicenseApplicationInfoByID(LocalDrivingLicenseApplicatioID, ref ApplicationID, ref LicenseClassID);
             if (IsFound)
             {
                 clsApplication Application = clsApplication.FindApplication(ApplicationID);
@@ -92,14 +92,14 @@ namespace DVLD_Buisness
             else
                 return null;
 
-         }
+        }
 
         public static clsLocalDrivingLicenseApplication FindByApplicatioID(int ApplicationID)
         {
 
             int LocalDrivingLicenseApplicatioID = -1, LicenseClassID = -1;
 
-            bool  IsFound = clsLocalDrivingLicenseApplicationData.GetLocalDrivingLicenseApplicationInfoByApplicationID(ApplicationID, ref LocalDrivingLicenseApplicatioID, ref LicenseClassID);
+            bool IsFound = clsLocalDrivingLicenseApplicationData.GetLocalDrivingLicenseApplicationInfoByApplicationID(ApplicationID, ref LocalDrivingLicenseApplicatioID, ref LicenseClassID);
             if (IsFound)
             {
                 clsApplication Application = clsApplication.FindApplication(ApplicationID);
@@ -114,18 +114,18 @@ namespace DVLD_Buisness
             else
                 return null;
 
-         }
+        }
 
-        public bool Save() 
+        public bool Save()
         {
             base.Mode = (clsApplication.enMode)Mode;
             if (!base.Save())
                 return false;
 
-            switch(Mode)
+            switch (Mode)
             {
                 case enMode.AddNew:
-                    if(_AddNewLocalDrivingLicenseApplicatio())
+                    if (_AddNewLocalDrivingLicenseApplicatio())
                     {
                         Mode = enMode.Update;
                         return true;
@@ -138,13 +138,13 @@ namespace DVLD_Buisness
                 case enMode.Update:
                     return _UpdateLocalDrivingLicenseApplicatio();
 
-                    default: return false;
+                default: return false;
             }
         }
         public static DataTable GetAllLocalDrivingLicenseApplications()
         {
             return clsLocalDrivingLicenseApplicationData.GetAllLocalDrivingLicenseApplications();
-            
+
         }
 
         // Does Pass Test Type (Static)
@@ -230,7 +230,60 @@ namespace DVLD_Buisness
                 LocalDrivingLicenseApplicationID);
         }
 
+        public int IssueLicenseForTheFirstTime(string Notes, int CreatedByUserID)
+        {
+            int DriverID = -1;
+            clsDriver Driver = clsDriver.FindByPersonID(this.ApplicatPersonID);
+            if (Driver == null)
+            {
+                Driver = new clsDriver();
+                Driver.PersonID = this.ApplicatPersonID;
+                Driver.CreateByUserID = CreatedByUserID;
+                if (Driver.Save())
+                {
+                    DriverID = Driver.DriverID;
+                }
+                else
+                {
+                    return -1;
+                }
 
+            }
+            else
+            {
+                DriverID = Driver.DriverID;
+            }
 
+            clsLicense License = new clsLicense
+            {
+                ApplicaitonID = this.ApplicationID,
+                DriverID = DriverID,
+                LicenseClassID = this.LicenseClassID,
+                IssueDate = DateTime.Now,
+                ExpirationDate = DateTime.Now.AddYears(this.LicenseClassInfo.DefaultValidityLength),
+                Notes = Notes,
+                CreatedByUserID = CreatedByUserID,
+                IssueReason = clsLicense.enIssueReason.Renew,
+                PaidFees = this.LicenseClassInfo.ClassFees,
+                IsActive = true
+            };
+
+            if (License.Save())
+            {
+                this.SetCompleted();
+                return License.LicenseID;
+            }
+            else
+            {
+                return -1;
+            }
+
+           
+        }
+
+        public int GetActiveLicenseID()
+        {
+            return clsLicense.GetActiveLicenseIDByPersonID(this.ApplicatPersonID, this.LicenseClassID);
+        }
     }
 }

@@ -250,38 +250,51 @@ namespace DVLD_Project
         {
             this.Close();
         }
-
+        
         private void cmsApplication(object sender, CancelEventArgs e)
         {
-            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
-            clsLocalDrivingLicenseApplication LocalDrivingLicensApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseApplicatioID(LocalDrivingLicenseApplicationID);
-            if (LocalDrivingLicensApplication == null)
+            if (dgvLocalDrivingLicenseApplications.CurrentRow == null)
+            {
+                e.Cancel = true;
                 return;
+            }
 
-            int TotalPaseedTests = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[5].Value;
-            bool IsLicenseExists = true;//LocalDrivingLicensApplication.IsTheerAnActiveScheduledTest()
+            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+            clsLocalDrivingLicenseApplication LocalDrivingLicensApplication =
+                clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseApplicatioID(LocalDrivingLicenseApplicationID);
 
-            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (TotalPaseedTests == 3) & !IsLicenseExists;
+            if (LocalDrivingLicensApplication == null)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            int TotalPassedTests = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[5].Value;
+
+            bool IsLicenseExists = clsLicense.IsLicenseExistsByPerosnID(LocalDrivingLicensApplication.ApplicatPersonID, LocalDrivingLicensApplication.LicenseClassID);  
+
+            bool IsNew = (LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
+
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (!IsLicenseExists && TotalPassedTests == 3);
+
             showLicenseToolStripMenuItem.Enabled = IsLicenseExists;
-            sechduleTestsToolStripMenuItem.Enabled = !IsLicenseExists;
-            editToolStripMenuItem.Enabled = !IsLicenseExists && (LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
-            cancelApplicationToolStripMenuItem.Enabled = LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
-            deleteApplicationToolStripMenuItem.Enabled = LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
+
+            editToolStripMenuItem.Enabled = IsNew && !IsLicenseExists;
+            cancelApplicationToolStripMenuItem.Enabled = IsNew && !IsLicenseExists;
+            deleteApplicationToolStripMenuItem.Enabled = IsNew && !IsLicenseExists;
 
             bool IsPassedVisionTest = LocalDrivingLicensApplication.DoesPassTestType(clsTestType.enTestType.Vision);
             bool IsPassedWrittenTest = LocalDrivingLicensApplication.DoesPassTestType(clsTestType.enTestType.Written);
             bool IsPassedStreetTest = LocalDrivingLicensApplication.DoesPassTestType(clsTestType.enTestType.Street);
 
-            sechedulMenueItemStrip.Enabled = (!IsPassedVisionTest || !IsPassedWrittenTest || !IsPassedStreetTest) && LocalDrivingLicensApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
-          
+            bool CanScheduleTests = IsNew && !IsLicenseExists && (TotalPassedTests < 3);
 
-            if (sechedulMenueItemStrip.Enabled)
-            {
-                visionTestToolStripMenuItem.Enabled = !IsPassedVisionTest;
-                writtenTestToolStripMenuItem.Enabled = IsPassedVisionTest && !IsPassedWrittenTest;
-                streetTestToolStripMenuItem.Enabled = IsPassedVisionTest && IsPassedWrittenTest && !IsPassedStreetTest;
-            }
+            sechduleTestsToolStripMenuItem.Enabled = CanScheduleTests;
+            sechedulMenueItemStrip.Enabled = CanScheduleTests;
 
+            visionTestToolStripMenuItem.Enabled = CanScheduleTests && !IsPassedVisionTest;
+            writtenTestToolStripMenuItem.Enabled = CanScheduleTests && IsPassedVisionTest && !IsPassedWrittenTest;
+            streetTestToolStripMenuItem.Enabled = CanScheduleTests && IsPassedVisionTest && IsPassedWrittenTest && !IsPassedStreetTest;
         }
 
         private void _SechedulTest(clsTestType.enTestType TestType)

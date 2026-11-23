@@ -164,7 +164,7 @@
             this.btnCancel.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnCancel.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
             this.btnCancel.FillColor = System.Drawing.Color.Transparent;
-            this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
+            this.btnCancel.Font = new System.Drawing.Font("Mongolian Baiti", 15.8F, System.Drawing.FontStyle.Bold);
             this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnCancel.Image = ((System.Drawing.Image)(resources.GetObject("btnCancel.Image")));
             this.btnCancel.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
@@ -175,6 +175,7 @@
             this.btnCancel.Size = new System.Drawing.Size(174, 44);
             this.btnCancel.TabIndex = 200;
             this.btnCancel.Text = "Close";
+            this.btnCancel.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // label1

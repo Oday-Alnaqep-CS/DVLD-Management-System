@@ -195,6 +195,7 @@
             this.toolStripMenuItem9.Name = "toolStripMenuItem9";
             this.toolStripMenuItem9.Size = new System.Drawing.Size(618, 38);
             this.toolStripMenuItem9.Text = "Replacement For Damage or Lost license";
+            this.toolStripMenuItem9.Click += new System.EventHandler(this.ReplacementforDamageandLostLicenseMenuItem_Click);
             // 
             // toolStripSeparator7
             // 

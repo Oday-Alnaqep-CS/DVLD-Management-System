@@ -571,7 +571,7 @@
             this.btnCancel.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnCancel.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
             this.btnCancel.FillColor = System.Drawing.Color.Transparent;
-            this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
+            this.btnCancel.Font = new System.Drawing.Font("Mongolian Baiti", 15.8F, System.Drawing.FontStyle.Bold);
             this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnCancel.Image = ((System.Drawing.Image)(resources.GetObject("btnCancel.Image")));
             this.btnCancel.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
@@ -582,6 +582,7 @@
             this.btnCancel.Size = new System.Drawing.Size(174, 44);
             this.btnCancel.TabIndex = 261;
             this.btnCancel.Text = "Cancel";
+            this.btnCancel.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btnRenew
@@ -595,7 +596,7 @@
             this.btnRenew.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
             this.btnRenew.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
             this.btnRenew.FillColor = System.Drawing.Color.Transparent;
-            this.btnRenew.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
+            this.btnRenew.Font = new System.Drawing.Font("Mongolian Baiti", 15.8F, System.Drawing.FontStyle.Bold);
             this.btnRenew.ForeColor = System.Drawing.Color.Black;
             this.btnRenew.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
             this.btnRenew.HoverState.ForeColor = System.Drawing.Color.Blue;
@@ -608,6 +609,7 @@
             this.btnRenew.Size = new System.Drawing.Size(181, 44);
             this.btnRenew.TabIndex = 260;
             this.btnRenew.Text = "Renew";
+            this.btnRenew.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnRenew.Click += new System.EventHandler(this.btnRenew_Click);
             // 
             // guna2PictureBox1

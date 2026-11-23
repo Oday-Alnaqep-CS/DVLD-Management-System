@@ -93,5 +93,11 @@ namespace DVLD_Project
             Form frm = new FrmRenewLocalDrivingLicenseApplication();
             frm.ShowDialog();
         }
+
+        private void ReplacementforDamageandLostLicenseMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmReplaceLostOrDamageLicenseApplication();
+            frm.ShowDialog();
+        }
     }
 }

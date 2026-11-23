@@ -43,7 +43,7 @@ namespace DVLD_Project
 
         private void FillLocalDrivingLicenseApplication()
         {
-            _LicenseID = 5; // _LocalDrivingLicenseApplication.GetActiveApplicationIDForLicenseClass();
+            _LicenseID = _LocalDrivingLicenseApplication.GetActiveLicenseID();
 
             _LocalDrivingLicenseApplicationID = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID;
             lblDrivingLicenseApplicationID.Text = _LocalDrivingLicenseApplicationID.ToString();
@@ -84,6 +84,16 @@ namespace DVLD_Project
         private void groupBox1_Enter(object sender, EventArgs e)
         {
 
+        }
+
+        private void lkShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            Form frm = new FrmShowDrivingLicenseInfo(_LicenseID);
+            frm.ShowDialog();
+        }
+
+        private void ctrlApplicationBaiscInfo1_Load(object sender, EventArgs e)
+        {
         }
     }
 }

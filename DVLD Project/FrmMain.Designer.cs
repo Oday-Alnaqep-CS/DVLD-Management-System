@@ -56,8 +56,8 @@
             this.toolStripSeparator9 = new System.Windows.Forms.ToolStripSeparator();
             this.ManageApplicationTypesMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ManageTestTypeMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.PeopleMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.DriversMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.PeopleMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.UsersMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.AccountSettingMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem25 = new System.Windows.Forms.ToolStripMenuItem();
@@ -99,8 +99,8 @@
             this.menuStrip2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.menuStrip2.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.ApplicationsStripMenuIte,
-            this.PeopleMenuItem,
             this.DriversMenuItem,
+            this.PeopleMenuItem,
             this.UsersMenuItem,
             this.AccountSettingMenuItem});
             this.menuStrip2.Location = new System.Drawing.Point(0, 0);
@@ -154,16 +154,16 @@
             this.toolStripMenuItem5.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem5.Image")));
             this.toolStripMenuItem5.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem5.Name = "toolStripMenuItem5";
-            this.toolStripMenuItem5.Size = new System.Drawing.Size(627, 38);
-            this.toolStripMenuItem5.Text = "New Driving License";
+            this.toolStripMenuItem5.Size = new System.Drawing.Size(618, 38);
+            this.toolStripMenuItem5.Text = "New Driving license";
             // 
             // toolStripMenuItem6
             // 
             this.toolStripMenuItem6.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem6.Image")));
             this.toolStripMenuItem6.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem6.Name = "toolStripMenuItem6";
-            this.toolStripMenuItem6.Size = new System.Drawing.Size(383, 38);
-            this.toolStripMenuItem6.Text = "Local License";
+            this.toolStripMenuItem6.Size = new System.Drawing.Size(374, 38);
+            this.toolStripMenuItem6.Text = "Local license";
             this.toolStripMenuItem6.Click += new System.EventHandler(this.AddLocalDrivingLicenseApplicationMenuItem_Click);
             // 
             // toolStripMenuItem7
@@ -171,49 +171,50 @@
             this.toolStripMenuItem7.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem7.Image")));
             this.toolStripMenuItem7.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem7.Name = "toolStripMenuItem7";
-            this.toolStripMenuItem7.Size = new System.Drawing.Size(383, 38);
-            this.toolStripMenuItem7.Text = "InterNational License";
+            this.toolStripMenuItem7.Size = new System.Drawing.Size(374, 38);
+            this.toolStripMenuItem7.Text = "InterNational license";
             // 
             // toolStripMenuItem8
             // 
             this.toolStripMenuItem8.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem8.Image")));
             this.toolStripMenuItem8.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem8.Name = "toolStripMenuItem8";
-            this.toolStripMenuItem8.Size = new System.Drawing.Size(627, 38);
-            this.toolStripMenuItem8.Text = "Renew Driving License";
+            this.toolStripMenuItem8.Size = new System.Drawing.Size(618, 38);
+            this.toolStripMenuItem8.Text = "Renew Driving license";
+            this.toolStripMenuItem8.Click += new System.EventHandler(this.RenewLocalDrivingLicenseMenuItem_Click);
             // 
             // toolStripSeparator6
             // 
             this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(624, 6);
+            this.toolStripSeparator6.Size = new System.Drawing.Size(615, 6);
             // 
             // toolStripMenuItem9
             // 
             this.toolStripMenuItem9.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem9.Image")));
             this.toolStripMenuItem9.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem9.Name = "toolStripMenuItem9";
-            this.toolStripMenuItem9.Size = new System.Drawing.Size(627, 38);
-            this.toolStripMenuItem9.Text = "Replacement For Damage or Lost License";
+            this.toolStripMenuItem9.Size = new System.Drawing.Size(618, 38);
+            this.toolStripMenuItem9.Text = "Replacement For Damage or Lost license";
             // 
             // toolStripSeparator7
             // 
             this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(624, 6);
+            this.toolStripSeparator7.Size = new System.Drawing.Size(615, 6);
             // 
             // toolStripMenuItem10
             // 
             this.toolStripMenuItem10.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem10.Image")));
             this.toolStripMenuItem10.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem10.Name = "toolStripMenuItem10";
-            this.toolStripMenuItem10.Size = new System.Drawing.Size(627, 38);
-            this.toolStripMenuItem10.Text = "Release Detained Driving License";
+            this.toolStripMenuItem10.Size = new System.Drawing.Size(618, 38);
+            this.toolStripMenuItem10.Text = "Release Detained Driving license";
             // 
             // toolStripMenuItem11
             // 
             this.toolStripMenuItem11.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem11.Image")));
             this.toolStripMenuItem11.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem11.Name = "toolStripMenuItem11";
-            this.toolStripMenuItem11.Size = new System.Drawing.Size(627, 38);
+            this.toolStripMenuItem11.Size = new System.Drawing.Size(618, 38);
             this.toolStripMenuItem11.Text = "Retake Test";
             // 
             // toolStripSeparator8
@@ -238,8 +239,8 @@
             this.toolStripMenuItem13.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem13.Image")));
             this.toolStripMenuItem13.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem13.Name = "toolStripMenuItem13";
-            this.toolStripMenuItem13.Size = new System.Drawing.Size(542, 38);
-            this.toolStripMenuItem13.Text = "Local Driving License Applications";
+            this.toolStripMenuItem13.Size = new System.Drawing.Size(533, 38);
+            this.toolStripMenuItem13.Text = "Local Driving license Applications";
             this.toolStripMenuItem13.Click += new System.EventHandler(this.ShoeLocalDrivingLicenseApplicationStripMenuItem_Click);
             // 
             // toolStripMenuItem14
@@ -247,8 +248,8 @@
             this.toolStripMenuItem14.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem14.Image")));
             this.toolStripMenuItem14.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem14.Name = "toolStripMenuItem14";
-            this.toolStripMenuItem14.Size = new System.Drawing.Size(542, 38);
-            this.toolStripMenuItem14.Text = "International License Applications";
+            this.toolStripMenuItem14.Size = new System.Drawing.Size(533, 38);
+            this.toolStripMenuItem14.Text = "International license Applications";
             // 
             // DetaindLicensesMenuItem
             // 
@@ -268,24 +269,24 @@
             this.toolStripMenuItem16.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem16.Image")));
             this.toolStripMenuItem16.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem16.Name = "toolStripMenuItem16";
-            this.toolStripMenuItem16.Size = new System.Drawing.Size(419, 38);
-            this.toolStripMenuItem16.Text = "Manage Detaind License";
+            this.toolStripMenuItem16.Size = new System.Drawing.Size(410, 38);
+            this.toolStripMenuItem16.Text = "Manage Detaind license";
             // 
             // toolStripMenuItem17
             // 
             this.toolStripMenuItem17.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem17.Image")));
             this.toolStripMenuItem17.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem17.Name = "toolStripMenuItem17";
-            this.toolStripMenuItem17.Size = new System.Drawing.Size(419, 38);
-            this.toolStripMenuItem17.Text = "Detaind License";
+            this.toolStripMenuItem17.Size = new System.Drawing.Size(410, 38);
+            this.toolStripMenuItem17.Text = "Detaind license";
             // 
             // toolStripMenuItem18
             // 
             this.toolStripMenuItem18.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem18.Image")));
             this.toolStripMenuItem18.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
             this.toolStripMenuItem18.Name = "toolStripMenuItem18";
-            this.toolStripMenuItem18.Size = new System.Drawing.Size(419, 38);
-            this.toolStripMenuItem18.Text = "Release Detaind License";
+            this.toolStripMenuItem18.Size = new System.Drawing.Size(410, 38);
+            this.toolStripMenuItem18.Text = "Release Detaind license";
             // 
             // toolStripSeparator9
             // 
@@ -310,6 +311,15 @@
             this.ManageTestTypeMenuItem.Text = "Manage Test Type";
             this.ManageTestTypeMenuItem.Click += new System.EventHandler(this.ManageTestTypeMenuItem_Click);
             // 
+            // DriversMenuItem
+            // 
+            this.DriversMenuItem.Font = new System.Drawing.Font("Goudy Old Style", 18F, System.Drawing.FontStyle.Bold);
+            this.DriversMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("DriversMenuItem.Image")));
+            this.DriversMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
+            this.DriversMenuItem.Name = "DriversMenuItem";
+            this.DriversMenuItem.Size = new System.Drawing.Size(182, 70);
+            this.DriversMenuItem.Text = "Drivers";
+            // 
             // PeopleMenuItem
             // 
             this.PeopleMenuItem.Font = new System.Drawing.Font("Goudy Old Style", 18F, System.Drawing.FontStyle.Bold);
@@ -320,15 +330,6 @@
             this.PeopleMenuItem.Size = new System.Drawing.Size(176, 68);
             this.PeopleMenuItem.Text = "People";
             this.PeopleMenuItem.Click += new System.EventHandler(this.PeopleInfoMenuItem_Click);
-            // 
-            // DriversMenuItem
-            // 
-            this.DriversMenuItem.Font = new System.Drawing.Font("Goudy Old Style", 18F, System.Drawing.FontStyle.Bold);
-            this.DriversMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("DriversMenuItem.Image")));
-            this.DriversMenuItem.ImageScaling = System.Windows.Forms.ToolStripItemImageScaling.None;
-            this.DriversMenuItem.Name = "DriversMenuItem";
-            this.DriversMenuItem.Size = new System.Drawing.Size(182, 70);
-            this.DriversMenuItem.Text = "Drivers";
             // 
             // UsersMenuItem
             // 

@@ -77,10 +77,11 @@
             this.lkShowLicenseInfo.Font = new System.Drawing.Font("Mongolian Baiti", 14.8F, System.Drawing.FontStyle.Bold);
             this.lkShowLicenseInfo.Location = new System.Drawing.Point(204, 101);
             this.lkShowLicenseInfo.Name = "lkShowLicenseInfo";
-            this.lkShowLicenseInfo.Size = new System.Drawing.Size(219, 26);
+            this.lkShowLicenseInfo.Size = new System.Drawing.Size(211, 26);
             this.lkShowLicenseInfo.TabIndex = 227;
             this.lkShowLicenseInfo.TabStop = true;
-            this.lkShowLicenseInfo.Text = "Show License Info";
+            this.lkShowLicenseInfo.Text = "Show license Info";
+            this.lkShowLicenseInfo.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lkShowLicenseInfo_LinkClicked);
             // 
             // pictureBox12
             // 
@@ -162,9 +163,9 @@
             this.label3.Location = new System.Drawing.Point(368, 57);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(241, 24);
+            this.label3.Size = new System.Drawing.Size(233, 24);
             this.label3.TabIndex = 219;
-            this.label3.Text = "Applied For License : ";
+            this.label3.Text = "Applied For license : ";
             // 
             // pictureBox5
             // 
@@ -208,6 +209,7 @@
             this.ctrlApplicationBaiscInfo1.Name = "ctrlApplicationBaiscInfo1";
             this.ctrlApplicationBaiscInfo1.Size = new System.Drawing.Size(1019, 289);
             this.ctrlApplicationBaiscInfo1.TabIndex = 229;
+            this.ctrlApplicationBaiscInfo1.Load += new System.EventHandler(this.ctrlApplicationBaiscInfo1_Load);
             // 
             // ctrlDrivingLicenseApplicationInfo
             // 

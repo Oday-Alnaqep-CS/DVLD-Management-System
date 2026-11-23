@@ -87,5 +87,11 @@ namespace DVLD_Project
             Form frm = new FrmShowLocalDrivingLicenseApplication();
             frm.ShowDialog();
         }
+
+        private void RenewLocalDrivingLicenseMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmRenewLocalDrivingLicenseApplication();
+            frm.ShowDialog();
+        }
     }
 }

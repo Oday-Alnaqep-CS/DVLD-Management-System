@@ -42,6 +42,7 @@
             this.lbWhenLocked = new System.Windows.Forms.Label();
             this.radFaild = new Guna.UI2.WinForms.Guna2RadioButton();
             this.ctrlScheduledTest1 = new DVLD_Project.ctrlScheduledTest();
+            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -248,12 +249,30 @@
             this.ctrlScheduledTest1.Size = new System.Drawing.Size(637, 610);
             this.ctrlScheduledTest1.TabIndex = 0;
             // 
+            // guna2Button1
+            // 
+            this.guna2Button1.BorderRadius = 30;
+            this.guna2Button1.BorderThickness = 1;
+            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.guna2Button1.FillColor = System.Drawing.Color.Red;
+            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.guna2Button1.ForeColor = System.Drawing.Color.White;
+            this.guna2Button1.Location = new System.Drawing.Point(216, 250);
+            this.guna2Button1.Name = "guna2Button1";
+            this.guna2Button1.Size = new System.Drawing.Size(190, 3);
+            this.guna2Button1.TabIndex = 254;
+            this.guna2Button1.Text = "guna2Button1";
+            // 
             // FrmTakeTest
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(651, 827);
+            this.Controls.Add(this.guna2Button1);
             this.Controls.Add(this.pictureBox11);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.lbWhenLocked);
@@ -292,5 +311,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lbWhenLocked;
         private Guna.UI2.WinForms.Guna2RadioButton radFaild;
+        private Guna.UI2.WinForms.Guna2Button guna2Button1;
     }
 }

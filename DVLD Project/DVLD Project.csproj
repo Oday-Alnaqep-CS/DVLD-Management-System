@@ -54,7 +54,7 @@
     <Compile Include="Applications\Application Type\FrmUpdateApplicationType.Designer.cs">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </Compile>
-    <Compile Include="clsFormat.cs" />
+    <Compile Include="Global Classes\clsFormat.cs" />
     <Compile Include="Applications\Controls\ctrlApplicationBaiscInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -67,16 +67,22 @@
     <Compile Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.Designer.cs">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlDriverlicenseInfo.cs">
+    <Compile Include="Licenses\Local License\FrmShowDrivingLicenseInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\Local License\FrmShowDrivingLicenseInfo.Designer.cs">
+      <DependentUpon>FrmShowDrivingLicenseInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\Local License\Controls\ctrlDriverlicenseInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlDriverlicenseInfo.Designer.cs">
+    <Compile Include="Licenses\Local License\Controls\ctrlDriverlicenseInfo.Designer.cs">
       <DependentUpon>ctrlDriverlicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrlShowLicenseInfoWithFilter.cs">
+    <Compile Include="Licenses\Local License\Controls\ctrlShowLicenseInfoWithFilter.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrlShowLicenseInfoWithFilter.Designer.cs">
+    <Compile Include="Licenses\Local License\Controls\ctrlShowLicenseInfoWithFilter.Designer.cs">
       <DependentUpon>ctrlShowLicenseInfoWithFilter.cs</DependentUpon>
     </Compile>
     <Compile Include="Licenses\Local License\FrmIssueDriverLicenseForTheFirstTime.cs">
@@ -84,6 +90,12 @@
     </Compile>
     <Compile Include="Licenses\Local License\FrmIssueDriverLicenseForTheFirstTime.Designer.cs">
       <DependentUpon>FrmIssueDriverLicenseForTheFirstTime.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\Renew Local License\FrmRenewLocalDrivingLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Renew Local License\FrmRenewLocalDrivingLicenseApplication.Designer.cs">
+      <DependentUpon>FrmRenewLocalDrivingLicenseApplication.cs</DependentUpon>
     </Compile>
     <Compile Include="Test\Controls\ctrlScheduledTest.cs">
       <SubType>UserControl</SubType>
@@ -259,14 +271,20 @@
     <EmbeddedResource Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.resx">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlDriverlicenseInfo.resx">
+    <EmbeddedResource Include="Licenses\Local License\FrmShowDrivingLicenseInfo.resx">
+      <DependentUpon>FrmShowDrivingLicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Licenses\Local License\Controls\ctrlDriverlicenseInfo.resx">
       <DependentUpon>ctrlDriverlicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrlShowLicenseInfoWithFilter.resx">
+    <EmbeddedResource Include="Licenses\Local License\Controls\ctrlShowLicenseInfoWithFilter.resx">
       <DependentUpon>ctrlShowLicenseInfoWithFilter.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\Local License\FrmIssueDriverLicenseForTheFirstTime.resx">
       <DependentUpon>FrmIssueDriverLicenseForTheFirstTime.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Renew Local License\FrmRenewLocalDrivingLicenseApplication.resx">
+      <DependentUpon>FrmRenewLocalDrivingLicenseApplication.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Test\Controls\ctrlScheduledTest.resx">
       <DependentUpon>ctrlScheduledTest.cs</DependentUpon>
@@ -373,12 +391,10 @@
   <ItemGroup>
     <Folder Include="Applications\International License\" />
     <Folder Include="Applications\Release Detain License\" />
-    <Folder Include="Applications\Renew Local License\" />
     <Folder Include="Applications\Replace Lost Or Damage License\" />
     <Folder Include="Drivers\" />
     <Folder Include="Licenses\Controls\" />
     <Folder Include="Licenses\International License\" />
-    <Folder Include="Licenses\Local License\Controls\" />
     <Folder Include="Setting\" />
   </ItemGroup>
   <ItemGroup>

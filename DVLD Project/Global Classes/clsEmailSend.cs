@@ -65,7 +65,7 @@ public static class clsEmailSender
             <p style='color:#bfdbfe;
                       font-size:14px;
                       margin:10px 0 0;'>
-                Digital Vehicle License Department
+                Digital Vehicle license Department
             </p>
 
         </div>

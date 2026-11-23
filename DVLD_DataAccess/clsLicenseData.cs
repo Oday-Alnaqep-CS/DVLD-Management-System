@@ -216,6 +216,32 @@ namespace DVLD_DataAccess
             }
         }
 
+        public static bool IsActiveLicense(int LicenseID)
+        {
+            const string query = "SELECT IsActive FROM Licenses WHERE LicenseID = @LicenseID";
+
+            using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@LicenseID", SqlDbType.Int).Value = LicenseID;
+
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+
+                    if (result == null || result == DBNull.Value)
+                        return false;
+
+                    return Convert.ToBoolean(result);
+                }
+                catch (SqlException ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error in IsActiveLicense: " + ex.Message);
+                    return false;
+                }
+            }
+        }
         public static bool ReleaseDetainedLicense(int LicenseID, int ReleasedByUserID,
             int ReleaseApplicationID)
         {

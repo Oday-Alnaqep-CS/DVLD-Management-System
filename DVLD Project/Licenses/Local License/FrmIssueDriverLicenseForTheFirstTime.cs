@@ -39,7 +39,7 @@ namespace DVLD_Project
             int LicenseID = _LocalDrivingLicenseApplication.GetActiveLicenseID();
             if (LicenseID !=-1)
             {
-                MessageBox.Show("Perons already has License with licenseID " + LicenseID + "", "",
+                MessageBox.Show("Perons already has license with licenseID " + LicenseID + "", "",
                               MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
                 return;
@@ -53,13 +53,13 @@ namespace DVLD_Project
             int LicenseID = _LocalDrivingLicenseApplication.IssueLicenseForTheFirstTime(txtNotes.Text.Trim(), _LocalDrivingLicenseApplication.CreatedByUser);
             if (LicenseID != -1)
             {
-                MessageBox.Show("License Issued Successfully with id " + LicenseID + "", "Successfully",
+                MessageBox.Show("license Issued Successfully with id " + LicenseID + "", "Successfully",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
             else
             {
-                MessageBox.Show("License was not Issued ", "Falid",
+                MessageBox.Show("license was not Issued ", "Falid",
                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

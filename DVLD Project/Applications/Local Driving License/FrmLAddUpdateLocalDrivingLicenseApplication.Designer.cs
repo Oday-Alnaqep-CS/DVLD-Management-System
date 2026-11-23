@@ -91,7 +91,7 @@
             this.lblTitel.Name = "lblTitel";
             this.lblTitel.Size = new System.Drawing.Size(594, 42);
             this.lblTitel.TabIndex = 228;
-            this.lblTitel.Text = "New Local Driving License Application";
+            this.lblTitel.Text = "New Local Driving license Application";
             // 
             // btnCancel
             // 
@@ -276,7 +276,7 @@
             this.m.Name = "m";
             this.m.Size = new System.Drawing.Size(163, 24);
             this.m.TabIndex = 204;
-            this.m.Text = "License Class :";
+            this.m.Text = "license Class :";
             // 
             // l
             // 
@@ -468,7 +468,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "FrmLAddUpdateLocalDrivingLicenseApplication";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "New Local Driving License Application";
+            this.Text = "New Local Driving license Application";
             this.Activated += new System.EventHandler(this.FrmLAddUpdateLocalDrivingLicenseApplication_Activated);
             this.Load += new System.EventHandler(this.FrmLAddUpdateLocalDrivingLicenseApplication_Load);
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox3)).EndInit();

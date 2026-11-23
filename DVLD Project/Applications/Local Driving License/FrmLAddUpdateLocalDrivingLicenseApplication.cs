@@ -43,8 +43,8 @@ namespace DVLD_Project
 
             if (_Mode == enMode.AddNew)
             {
-                lblTitel.Text = "New Local Driving License Application";
-                this.Text = "New Local Driving License Application";
+                lblTitel.Text = "New Local Driving license Application";
+                this.Text = "New Local Driving license Application";
                 _LocalDrivingLicenseApplication = new clsLocalDrivingLicenseApplication();
                 ctrlPersonCardWithFilter1.FilterFocus();
                 tpApplicationInfo.Enabled = false;
@@ -57,8 +57,8 @@ namespace DVLD_Project
             }
             else
             {
-                lblTitel.Text = "Update Local Driving License Application";
-                this.Text = "Update Local Driving License Application";
+                lblTitel.Text = "Update Local Driving license Application";
+                this.Text = "Update Local Driving license Application";
 
                 tpApplicationInfo.Enabled = true;
                 btnSave.Enabled = true;
@@ -179,7 +179,7 @@ namespace DVLD_Project
 
             //if (clsLicense.IsLicenseExistByPersonID(_SelectedPersonID, LicenseClass))
             //{
-            //    MessageBox.Show("Person Already have a License with the same applied driving class,choose diffrent driving class.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    MessageBox.Show("Person Already have a license with the same applied driving class,choose diffrent driving class.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             //    cbLicenseClass.Focus();
             //    return;
             //}
@@ -209,8 +209,8 @@ namespace DVLD_Project
             {
                 lblDrivingLicenseApplicationID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
                 _Mode = enMode.Update;
-                lblTitel.Text = "Update Local Driving License Application";
-                this.Text = "Update Local Driving License Application";
+                lblTitel.Text = "Update Local Driving license Application";
+                this.Text = "Update Local Driving license Application";
 
                 MessageBox.Show("Data Saved Successfully.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }

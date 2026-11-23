@@ -137,6 +137,7 @@
             this.groupBox1.TabIndex = 243;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Driving License Info";
+            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // pictureBox8
             // 
@@ -196,10 +197,10 @@
             // picPerson
             // 
             this.picPerson.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picPerson.Location = new System.Drawing.Point(913, 142);
+            this.picPerson.Location = new System.Drawing.Point(921, 142);
             this.picPerson.Margin = new System.Windows.Forms.Padding(4);
             this.picPerson.Name = "picPerson";
-            this.picPerson.Size = new System.Drawing.Size(218, 208);
+            this.picPerson.Size = new System.Drawing.Size(204, 208);
             this.picPerson.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picPerson.TabIndex = 174;
             this.picPerson.TabStop = false;
@@ -208,12 +209,12 @@
             // 
             this.label27.AutoSize = true;
             this.label27.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold);
-            this.label27.Location = new System.Drawing.Point(497, 337);
+            this.label27.Location = new System.Drawing.Point(483, 337);
             this.label27.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(133, 24);
+            this.label27.Size = new System.Drawing.Size(144, 24);
             this.label27.TabIndex = 173;
-            this.label27.Text = "Is Detaind ?";
+            this.label27.Text = "Is Detained ?";
             // 
             // pictureBox14
             // 
@@ -340,7 +341,7 @@
             // 
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold);
-            this.label19.Location = new System.Drawing.Point(506, 169);
+            this.label19.Location = new System.Drawing.Point(507, 169);
             this.label19.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(120, 24);
@@ -431,9 +432,9 @@
             this.label1.Location = new System.Drawing.Point(20, 245);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(107, 24);
+            this.label1.Size = new System.Drawing.Size(105, 24);
             this.label1.TabIndex = 153;
-            this.label1.Text = "Gendor : ";
+            this.label1.Text = "Gender : ";
             // 
             // picGendor
             // 

@@ -86,7 +86,7 @@ namespace DVLD_Project
             {
                 _LicenseID = -1;
                 _ResetDefault();
-                MessageBox.Show("License with License ID : " + LicenseID.ToString() + " not found", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("license with license ID : " + LicenseID.ToString() + " not found", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -99,7 +99,7 @@ namespace DVLD_Project
             lbNationalNo.Text = _License.DriverInfo.PersonInfo.NationalID;
             lbName.Text = _License.DriverInfo.PersonInfo.FullName;
             lbIsActive.Text = _License.IsActive ? "Yes" : "No";
-            lbIsDtaind.Text = /*(clsDetaind.IsLicenseDetaind(_LicenseID)) ? */"Yes";//: "No";
+            lbIsDtaind.Text = /*(clsDetaind.IsLicenseDetaind(_RenewedLicenseID)) ? */"Yes";//: "No";
             lbIssueDate.Text = clsFormat.DateToShort(_License.IssueDate);
             lbExpirationDate.Text = clsFormat.DateToShort(_License.ExpirationDate);
             lbIssueReason.Text = _License.IssueReasonText;
@@ -109,6 +109,11 @@ namespace DVLD_Project
             _PerformImage();
 
 
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
 
         }
     }

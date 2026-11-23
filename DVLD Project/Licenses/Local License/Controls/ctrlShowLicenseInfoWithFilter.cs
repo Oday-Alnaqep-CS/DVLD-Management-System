@@ -26,7 +26,7 @@ namespace DVLD_Project
             set { gbFilter.Enabled = value; }
             get { return gbFilter.Enabled; }
         }
-        public clsLicense License
+        public clsLicense license
         {
             get { return ctrlDriverlicenseInfo1.License; }
         }
@@ -49,7 +49,7 @@ namespace DVLD_Project
             e.Handled = !char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar);
 
             if (e.KeyChar == (char)13)
-                btnSearch.PerformClick();
+                btnFind.PerformClick();
 
         }
         private void btnSearch_Click(object sender, EventArgs e)
@@ -59,8 +59,19 @@ namespace DVLD_Project
                 MessageBox.Show("Some fields are not valid,put mouse over the red icon(s) to see the error! ", "Validating Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            ctrlDriverlicenseInfo1.LoadLicenseInfo(Convert.ToInt32(tbFilter.Text.Trim()));
-            if (onLicenseSelected != null && FilterEnable)
+            if (!int.TryParse(tbFilter.Text.Trim(), out int licenseId))
+            {
+                string rawText = tbFilter.Text;
+                System.Diagnostics.Debug.WriteLine($"Text='{rawText}', Length={rawText.Length}, Trim='{rawText.Trim()}'");
+
+                MessageBox.Show("Please enter a valid numeric License ID.", "Invalid Input",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                tbFilter.Focus();
+                return;
+            }
+
+            ctrlDriverlicenseInfo1.LoadLicenseInfo(licenseId);
+             if (onLicenseSelected != null && FilterEnable)
                 onLicenseSelected(ctrlDriverlicenseInfo1.LicenseID);
             tbFilter.Focus();
         }
@@ -80,6 +91,11 @@ namespace DVLD_Project
             if (onLicenseSelected != null && FilterEnable)
                 onLicenseSelected(ctrlDriverlicenseInfo1.LicenseID);
             tbFilter.Focus();
+        }
+
+        private void ctrlShowLicenseInfoWithFilter_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

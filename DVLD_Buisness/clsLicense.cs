@@ -163,6 +163,11 @@ namespace DVLD_Buisness
             return clsLicenseData.GetActiveLicenseIDByPersonID(personID, licenseClassID);
         }
 
+        public static bool IsActiveLicense(int LicenID)
+        {
+            return clsLicenseData.IsActiveLicense(LicenID);
+        }
+
         public bool DeactivateCurrentlicense()
         {
             return (clsLicenseData.DeactivateLicense(this.LicenseID));
@@ -209,6 +214,16 @@ namespace DVLD_Buisness
 
         public clsLicense RenewLicense(string Notes , int CreateByUserID)
         {
+            if (LicenseID == -1 || DriverInfo == null || LicenseClassInfo == null ||
+                !IsLicenseExpired() || !IsActive)
+                return null;
+
+            clsApplicationType ApplicationTypeInfo = clsApplicationType.Find(
+                (int)clsApplication.enApplicationType.RenemDrivingLicense);
+
+            if (ApplicationTypeInfo == null)
+                return null;
+
             clsApplication Application = new clsApplication();
 
             Application.ApplicatPersonID = this.DriverInfo.PersonID;
@@ -216,7 +231,7 @@ namespace DVLD_Buisness
             Application.LastStatusDate = DateTime.Now;
             Application.ApplicationTypeID = (int)clsApplication.enApplicationType.RenemDrivingLicense;
             Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
-            Application.PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.RenemDrivingLicense).Fees;
+            Application.PaidFees = ApplicationTypeInfo.Fees;
             Application.CreatedByUser = CreateByUserID;
 
             if (!Application.Save())
@@ -240,7 +255,9 @@ namespace DVLD_Buisness
             if (!NewLicense.Save())
                 return null;
 
-            DeactivateCurrentlicense();
+            if (!DeactivateCurrentlicense())
+                return null;
+
             return NewLicense;
 
         }

@@ -243,21 +243,21 @@ namespace DVLD_DataAccess
             }
         }
         public static bool ReleaseDetainedLicense(int LicenseID, int ReleasedByUserID,
-            int ReleaseApplicationID)
+            int ReleasedApplicationID)
         {
              
             string query = "UPDATE DetainedLicenses SET IsReleased = 1, " +
-                "ReleaseDate = @ReleaseDate, ReleasedByUserID = @ReleasedByUserID, " +
-                "ReleaseApplicationID = @ReleaseApplicationID " +
+                "ReleasedDate = @ReleasedDate, ReleasedByUserID = @ReleasedByUserID, " +
+                "ReleasedApplicationID = @ReleasedApplicationID " +
                 "WHERE LicenseID = @LicenseID AND IsReleased = 0";
 
             using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
             using (SqlCommand command = new SqlCommand(query, connection))
             {
                 command.Parameters.Add("@LicenseID", SqlDbType.Int).Value = LicenseID;
-                command.Parameters.Add("@ReleaseDate", SqlDbType.DateTime).Value = DateTime.Now;
+                command.Parameters.Add("@ReleasedDate", SqlDbType.DateTime).Value = DateTime.Now;
                 command.Parameters.Add("@ReleasedByUserID", SqlDbType.Int).Value = ReleasedByUserID;
-                command.Parameters.Add("@ReleaseApplicationID", SqlDbType.Int).Value = ReleaseApplicationID;
+                command.Parameters.Add("@ReleasedApplicationID", SqlDbType.Int).Value = ReleasedApplicationID;
 
                 try
                 {

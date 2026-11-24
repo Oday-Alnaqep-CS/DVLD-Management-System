@@ -229,7 +229,7 @@
             this.showLicenseDetailsToolStripMenuItem,
             this.showPersonLicenseHistoryToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(340, 118);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(340, 146);
             // 
             // showPersonDetailsToolStripMenuItem
             // 

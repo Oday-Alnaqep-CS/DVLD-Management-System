@@ -118,7 +118,7 @@ namespace DVLD_Project
 
         private void lkShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Form frm = new FrmShowLocalDrivingLicenseInfo(_LicenseID);
+            Form frm = new FrmShowInternationalDrivingLicenseInfo(_LicenseID);
             frm.ShowDialog();
         }
 

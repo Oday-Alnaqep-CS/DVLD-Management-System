@@ -65,6 +65,7 @@ namespace DVLD_Project
 
         private void FrmManageInternationalLicense_Load(object sender, EventArgs e)
         {
+            _ApplyCleanGridViewStyle();
 
             _dtInternationalLicense = clsInternationalLicense.GetAllInternationalLicenses();
             if (_dtInternationalLicense == null)
@@ -105,12 +106,33 @@ namespace DVLD_Project
         {
             Form frm = new FrmAddInternationalLicenseApplicaiton();
             frm.ShowDialog();
+            FrmManageInternationalLicense_Load(null, null);
             _RefreshData();
         }
 
         private void showPersonDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new FrmShowPersonInfo((int)dgvInternationalDrivingLicenseApplications.CurrentRow.Cells[3].Value);
+            if (dgvInternationalDrivingLicenseApplications.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a row first.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            object rawValue = dgvInternationalDrivingLicenseApplications.CurrentRow.Cells[3].Value;
+            if (rawValue == null || rawValue == DBNull.Value || !int.TryParse(rawValue.ToString(), out int licenseId))
+            {
+                MessageBox.Show("Invalid license ID in the selected row.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            clsLicense license = clsLicense.Find(licenseId);
+            if (license == null || license.DriverInfo == null)
+            {
+                MessageBox.Show("Associated license or driver information was not found.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Form frm = new FrmShowPersonInfo(license.DriverInfo.PersonID);
             frm.ShowDialog();
 
         }
@@ -123,7 +145,28 @@ namespace DVLD_Project
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new FrmShowPersonLicenseHistory((int)dgvInternationalDrivingLicenseApplications.CurrentRow.Cells[3].Value);
+            if (dgvInternationalDrivingLicenseApplications.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a row first.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            object rawValue = dgvInternationalDrivingLicenseApplications.CurrentRow.Cells[3].Value;
+            if (rawValue == null || rawValue == DBNull.Value || !int.TryParse(rawValue.ToString(), out int licenseId))
+            {
+                MessageBox.Show("Invalid license ID in the selected row.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            clsLicense license = clsLicense.Find(licenseId);
+            if (license == null || license.DriverInfo == null)
+            {
+                MessageBox.Show("Associated license or driver information was not found.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Confirm whether FrmShowPersonLicenseHistory expects PersonID or DriverID
+            Form frm = new FrmShowPersonLicenseHistory(license.DriverInfo.PersonID);
             frm.ShowDialog();
         }
 
@@ -192,6 +235,18 @@ namespace DVLD_Project
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvInternationalDrivingLicenseApplications_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                dgvInternationalDrivingLicenseApplications.ClearSelection();
+
+                dgvInternationalDrivingLicenseApplications.Rows[e.RowIndex].Selected = true;
+
+                dgvInternationalDrivingLicenseApplications.CurrentCell = dgvInternationalDrivingLicenseApplications.Rows[e.RowIndex].Cells[0];
+            }
         }
     }
 }

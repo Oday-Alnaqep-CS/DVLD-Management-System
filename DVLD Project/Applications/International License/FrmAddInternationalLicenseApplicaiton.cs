@@ -118,7 +118,20 @@ namespace DVLD_Project
 
         private void lkShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Form frm = new FrmShowInternationalDrivingLicenseInfo(_LicenseID);
+            if (!int.TryParse(lblInternationalLicenseID.Text, out int internationalLicenseID))
+            {
+                MessageBox.Show("Invalid international license ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            clsInternationalLicense license = clsInternationalLicense.Find(internationalLicenseID);
+            if (license == null)
+            {
+                MessageBox.Show("No international license found with this ID.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Form frm = new FrmShowInternationalDrivingLicenseInfo(license.InternationalLicenseID);
             frm.ShowDialog();
         }
 

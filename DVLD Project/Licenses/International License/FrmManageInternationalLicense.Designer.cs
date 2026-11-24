@@ -207,6 +207,7 @@
             this.dgvInternationalDrivingLicenseApplications.RowTemplate.Height = 26;
             this.dgvInternationalDrivingLicenseApplications.Size = new System.Drawing.Size(1528, 379);
             this.dgvInternationalDrivingLicenseApplications.TabIndex = 184;
+            this.dgvInternationalDrivingLicenseApplications.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvInternationalDrivingLicenseApplications_CellMouseDown);
             // 
             // lblRecords
             // 
@@ -229,7 +230,7 @@
             this.showLicenseDetailsToolStripMenuItem,
             this.showPersonLicenseHistoryToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(340, 146);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(340, 118);
             // 
             // showPersonDetailsToolStripMenuItem
             // 

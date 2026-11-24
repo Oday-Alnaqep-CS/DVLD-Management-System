@@ -58,6 +58,7 @@
             this.cbFilterBy = new System.Windows.Forms.ComboBox();
             this.dgvLocalDrivingLicenseApplications = new System.Windows.Forms.DataGridView();
             this.btnCancel = new Guna.UI2.WinForms.Guna2Button();
+            this.lblRecords = new System.Windows.Forms.Label();
             this.contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.btnAddNew)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
@@ -340,6 +341,7 @@
             // 
             // dgvLocalDrivingLicenseApplications
             // 
+            this.dgvLocalDrivingLicenseApplications.AllowUserToAddRows = false;
             this.dgvLocalDrivingLicenseApplications.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dgvLocalDrivingLicenseApplications.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLocalDrivingLicenseApplications.ContextMenuStrip = this.contextMenuStrip1;
@@ -376,12 +378,26 @@
             this.btnCancel.Text = "Close";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
+            // lblRecords
+            // 
+            this.lblRecords.AutoSize = true;
+            this.lblRecords.BackColor = System.Drawing.Color.White;
+            this.lblRecords.Font = new System.Drawing.Font("Mongolian Baiti", 18.8F, System.Drawing.FontStyle.Bold);
+            this.lblRecords.Location = new System.Drawing.Point(2, 716);
+            this.lblRecords.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblRecords.Name = "lblRecords";
+            this.lblRecords.Size = new System.Drawing.Size(210, 34);
+            this.lblRecords.TabIndex = 200;
+            this.lblRecords.Text = "#Records :  ??";
+            // 
             // FrmShowLocalDrivingLicenseApplication
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
+            this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1548, 760);
+            this.Controls.Add(this.lblRecords);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.dgvLocalDrivingLicenseApplications);
             this.Controls.Add(this.btnAddNew);
@@ -403,6 +419,7 @@
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLocalDrivingLicenseApplications)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -436,5 +453,6 @@
         private System.Windows.Forms.ComboBox cbFilterBy;
         private System.Windows.Forms.DataGridView dgvLocalDrivingLicenseApplications;
         private Guna.UI2.WinForms.Guna2Button btnCancel;
+        private System.Windows.Forms.Label lblRecords;
     }
 }

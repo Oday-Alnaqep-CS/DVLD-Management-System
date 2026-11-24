@@ -35,7 +35,7 @@ namespace DVLD_Project
 
             _dtAllLocalDrivingLicenseApplications = clsLocalDrivingLicenseApplication.GetAllLocalDrivingLicenseApplications();
             dgvLocalDrivingLicenseApplications.DataSource = _dtAllLocalDrivingLicenseApplications;
-          /// lbRecord.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
+            lblRecords.Text = "#Records : " + dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
 
             if (dgvLocalDrivingLicenseApplications.Rows.Count > 0)
             {
@@ -229,7 +229,7 @@ namespace DVLD_Project
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new FrmShowDrivingLicenseInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            Form frm = new FrmShowLocalDrivingLicenseInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
         }
 

@@ -31,7 +31,6 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmLAddUpdateLocalDrivingLicenseApplication));
             this.guna2PictureBox3 = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.lblTitel = new System.Windows.Forms.Label();
             this.btnCancel = new Guna.UI2.WinForms.Guna2Button();
             this.btnSave = new Guna.UI2.WinForms.Guna2Button();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
@@ -48,7 +47,6 @@
             this.l = new System.Windows.Forms.Label();
             this.guna2PictureBox2 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.tpLPersonalInfo = new System.Windows.Forms.TabPage();
-            this.ctrlPersonCardWithFilter1 = new DVLD_Project.ctrlPersonCardWithFilter();
             this.tpApplicationInfo = new System.Windows.Forms.TabPage();
             this.cbLicenseClasses = new System.Windows.Forms.ComboBox();
             this.lblApplicationDate = new System.Windows.Forms.Label();
@@ -57,7 +55,9 @@
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.label3 = new System.Windows.Forms.Label();
             this.tcApplicationInfo = new System.Windows.Forms.TabControl();
+            this.ctrlPersonCardWithFilter1 = new DVLD_Project.ctrlPersonCardWithFilter();
             this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            this.lblTitel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).BeginInit();
@@ -80,18 +80,6 @@
             this.guna2PictureBox3.Size = new System.Drawing.Size(90, 10);
             this.guna2PictureBox3.TabIndex = 229;
             this.guna2PictureBox3.TabStop = false;
-            // 
-            // lblTitel
-            // 
-            this.lblTitel.AutoSize = true;
-            this.lblTitel.Font = new System.Drawing.Font("Times New Roman", 21.8F);
-            this.lblTitel.ForeColor = System.Drawing.Color.MediumBlue;
-            this.lblTitel.Location = new System.Drawing.Point(212, 26);
-            this.lblTitel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTitel.Name = "lblTitel";
-            this.lblTitel.Size = new System.Drawing.Size(594, 42);
-            this.lblTitel.TabIndex = 228;
-            this.lblTitel.Text = "New Local Driving license Application";
             // 
             // btnCancel
             // 
@@ -274,7 +262,7 @@
             this.m.Location = new System.Drawing.Point(84, 186);
             this.m.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.m.Name = "m";
-            this.m.Size = new System.Drawing.Size(163, 24);
+            this.m.Size = new System.Drawing.Size(155, 24);
             this.m.TabIndex = 204;
             this.m.Text = "license Class :";
             // 
@@ -311,17 +299,6 @@
             this.tpLPersonalInfo.TabIndex = 0;
             this.tpLPersonalInfo.Text = "Personal Info";
             this.tpLPersonalInfo.UseVisualStyleBackColor = true;
-            // 
-            // ctrlPersonCardWithFilter1
-            // 
-            this.ctrlPersonCardWithFilter1.BackColor = System.Drawing.Color.White;
-            this.ctrlPersonCardWithFilter1.FilterEnabled = true;
-            this.ctrlPersonCardWithFilter1.Location = new System.Drawing.Point(4, 4);
-            this.ctrlPersonCardWithFilter1.Name = "ctrlPersonCardWithFilter1";
-            this.ctrlPersonCardWithFilter1.ShowAddPerson = true;
-            this.ctrlPersonCardWithFilter1.Size = new System.Drawing.Size(1039, 443);
-            this.ctrlPersonCardWithFilter1.TabIndex = 124;
-            this.ctrlPersonCardWithFilter1.OnPersonSelected += new System.Action<int>(this.ctrlPersonCardWithFilter1_OnPersonSelected_1);
             // 
             // tpApplicationInfo
             // 
@@ -437,6 +414,17 @@
             this.tcApplicationInfo.Size = new System.Drawing.Size(1047, 530);
             this.tcApplicationInfo.TabIndex = 225;
             // 
+            // ctrlPersonCardWithFilter1
+            // 
+            this.ctrlPersonCardWithFilter1.BackColor = System.Drawing.Color.White;
+            this.ctrlPersonCardWithFilter1.FilterEnabled = true;
+            this.ctrlPersonCardWithFilter1.Location = new System.Drawing.Point(4, 4);
+            this.ctrlPersonCardWithFilter1.Name = "ctrlPersonCardWithFilter1";
+            this.ctrlPersonCardWithFilter1.ShowAddPerson = true;
+            this.ctrlPersonCardWithFilter1.Size = new System.Drawing.Size(1039, 443);
+            this.ctrlPersonCardWithFilter1.TabIndex = 124;
+            this.ctrlPersonCardWithFilter1.OnPersonSelected += new System.Action<int>(this.ctrlPersonCardWithFilter1_OnPersonSelected_1);
+            // 
             // guna2Button1
             // 
             this.guna2Button1.BorderRadius = 30;
@@ -448,11 +436,23 @@
             this.guna2Button1.FillColor = System.Drawing.Color.Red;
             this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.guna2Button1.ForeColor = System.Drawing.Color.White;
-            this.guna2Button1.Location = new System.Drawing.Point(218, 71);
+            this.guna2Button1.Location = new System.Drawing.Point(257, 44);
             this.guna2Button1.Name = "guna2Button1";
             this.guna2Button1.Size = new System.Drawing.Size(550, 3);
-            this.guna2Button1.TabIndex = 230;
+            this.guna2Button1.TabIndex = 234;
             this.guna2Button1.Text = "guna2Button1";
+            // 
+            // lblTitel
+            // 
+            this.lblTitel.AutoSize = true;
+            this.lblTitel.Font = new System.Drawing.Font("Times New Roman", 21.8F);
+            this.lblTitel.ForeColor = System.Drawing.Color.MediumBlue;
+            this.lblTitel.Location = new System.Drawing.Point(251, -1);
+            this.lblTitel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTitel.Name = "lblTitel";
+            this.lblTitel.Size = new System.Drawing.Size(581, 42);
+            this.lblTitel.TabIndex = 233;
+            this.lblTitel.Text = "New Local Driving license Application";
             // 
             // FrmLAddUpdateLocalDrivingLicenseApplication
             // 
@@ -460,8 +460,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1063, 668);
             this.Controls.Add(this.guna2Button1);
-            this.Controls.Add(this.guna2PictureBox3);
             this.Controls.Add(this.lblTitel);
+            this.Controls.Add(this.guna2PictureBox3);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.tcApplicationInfo);
@@ -492,7 +492,6 @@
         #endregion
 
         private Guna.UI2.WinForms.Guna2PictureBox guna2PictureBox3;
-        private System.Windows.Forms.Label lblTitel;
         private Guna.UI2.WinForms.Guna2Button btnCancel;
         private Guna.UI2.WinForms.Guna2Button btnSave;
         private System.Windows.Forms.ErrorProvider errorProvider1;
@@ -519,5 +518,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox cbLicenseClasses;
         private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private System.Windows.Forms.Label lblTitel;
     }
 }

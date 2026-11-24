@@ -11,9 +11,9 @@ using System.Windows.Forms;
 
 namespace DVLD_Project
 {
-    public partial class FrmMain : Form
+    public partial class FrmDashBoard : Form
     {
-        public FrmMain()
+        public FrmDashBoard()
         {
             InitializeComponent();
         }
@@ -49,21 +49,6 @@ namespace DVLD_Project
             frm.ShowDialog();
         }
 
-        private void DrivingLicensesServicesMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ManageApplicationsMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void DetaindLicensesMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void ManageApplicationTypesMenuItem_Click(object sender, EventArgs e)
         {
             FrmListApplicationTypes frm = new FrmListApplicationTypes();
@@ -82,12 +67,23 @@ namespace DVLD_Project
             frm.ShowDialog();
         }
 
-        private void ShoeLocalDrivingLicenseApplicationStripMenuItem_Click(object sender, EventArgs e)
+        private void AddInternationalDrivingLicenseApplicationMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmAddInternationalLicenseApplicaiton();
+            frm.ShowDialog();
+        }
+
+        private void ShowLocalDrivingLicenseApplicationStripMenuItem_Click(object sender, EventArgs e)
         {
             Form frm = new FrmShowLocalDrivingLicenseApplication();
             frm.ShowDialog();
         }
 
+        private void ShowInternationalDrivingLicenseApplicationStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmManageInternationalLicense();
+            frm.ShowDialog();
+        }
         private void RenewLocalDrivingLicenseMenuItem_Click(object sender, EventArgs e)
         {
             Form frm = new FrmRenewLocalDrivingLicenseApplication();
@@ -105,5 +101,26 @@ namespace DVLD_Project
             Form frm = new FrmListDrivers();
             frm.ShowDialog();
         }
+
+        private void AddDetainLicenseMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmDetainedLicenseApplication();
+            frm.ShowDialog();
+        }
+
+
+        private void ReleaseDetainLicenseMenuItem_Click(object sender, EventArgs e)
+        { 
+            Form frm = new FrmRelaceDetainedLIcense();
+            frm.ShowDialog();
+        }
+
+        private void toolStripMenuItem11_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmShowLocalDrivingLicenseApplication();
+            frm.ShowDialog();
+        }
+
+     
     }
 }

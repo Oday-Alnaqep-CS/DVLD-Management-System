@@ -55,6 +55,42 @@
     <Compile Include="Applications\Application Type\FrmUpdateApplicationType.Designer.cs">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Licenses\International License\Controls\ctrlInternationalDriverLicenseInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Licenses\International License\Controls\ctrlInternationalDriverLicenseInfo.Designer.cs">
+      <DependentUpon>ctrlInternationalDriverLicenseInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\International License\FrmAddInternationalLicenseApplicaiton.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\International License\FrmAddInternationalLicenseApplicaiton.Designer.cs">
+      <DependentUpon>FrmAddInternationalLicenseApplicaiton.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\International License\FrmManageInternationalLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\International License\FrmManageInternationalLicense.Designer.cs">
+      <DependentUpon>FrmManageInternationalLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\International License\FrmShowInternationalDrivingLicenseInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\International License\FrmShowInternationalDrivingLicenseInfo.Designer.cs">
+      <DependentUpon>FrmShowInternationalDrivingLicenseInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\Detatin License\FrmDetainedLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\Detatin License\FrmDetainedLicenseApplication.Designer.cs">
+      <DependentUpon>FrmDetainedLicenseApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\Release Detain License\FrmRelaceDetainedLIcense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Release Detain License\FrmRelaceDetainedLIcense.Designer.cs">
+      <DependentUpon>FrmRelaceDetainedLIcense.cs</DependentUpon>
+    </Compile>
     <Compile Include="Licenses\Local License\Controls\ctrlDriverLicenses.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -98,17 +134,17 @@
     <Compile Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.Designer.cs">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="Licenses\Local License\FrmShowDrivingLicenseInfo.cs">
+    <Compile Include="Licenses\Local License\FrmShowLocalDrivingLicenseInfo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Licenses\Local License\FrmShowDrivingLicenseInfo.Designer.cs">
-      <DependentUpon>FrmShowDrivingLicenseInfo.cs</DependentUpon>
+    <Compile Include="Licenses\Local License\FrmShowLocalDrivingLicenseInfo.Designer.cs">
+      <DependentUpon>FrmShowLocalDrivingLicenseInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="Licenses\Local License\Controls\ctrlDriverlicenseInfo.cs">
+    <Compile Include="Licenses\Local License\Controls\ctrlLocalDriverlicenseInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Licenses\Local License\Controls\ctrlDriverlicenseInfo.Designer.cs">
-      <DependentUpon>ctrlDriverlicenseInfo.cs</DependentUpon>
+    <Compile Include="Licenses\Local License\Controls\ctrlLocalDriverlicenseInfo.Designer.cs">
+      <DependentUpon>ctrlLocalDriverlicenseInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Licenses\Local License\Controls\ctrlShowLicenseInfoWithFilter.cs">
       <SubType>UserControl</SubType>
@@ -231,12 +267,6 @@
     <Compile Include="People\FrmFindPerson.Designer.cs">
       <DependentUpon>FrmFindPerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmTest.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmTest.Designer.cs">
-      <DependentUpon>FrmTest.cs</DependentUpon>
-    </Compile>
     <Compile Include="Global Classes\ClsUI.cs" />
     <Compile Include="People\Controls\ctrlPersonCardWithFilter.cs">
       <SubType>UserControl</SubType>
@@ -279,11 +309,11 @@
     </Compile>
     <Compile Include="Global Classes\GlobalSuppressions.cs" />
     <Compile Include="Image\ClsImageSetting.cs" />
-    <Compile Include="FrmMain.cs">
+    <Compile Include="FrmDashBoard.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmMain.Designer.cs">
-      <DependentUpon>FrmMain.cs</DependentUpon>
+    <Compile Include="FrmDashBoard.Designer.cs">
+      <DependentUpon>FrmDashBoard.cs</DependentUpon>
     </Compile>
     <Compile Include="People\FrmShowPersonInfo.cs">
       <SubType>Form</SubType>
@@ -302,6 +332,24 @@
     <EmbeddedResource Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.resx">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Licenses\International License\Controls\ctrlInternationalDriverLicenseInfo.resx">
+      <DependentUpon>ctrlInternationalDriverLicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\International License\FrmAddInternationalLicenseApplicaiton.resx">
+      <DependentUpon>FrmAddInternationalLicenseApplicaiton.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Licenses\International License\FrmManageInternationalLicense.resx">
+      <DependentUpon>FrmManageInternationalLicense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\International License\FrmShowInternationalDrivingLicenseInfo.resx">
+      <DependentUpon>FrmShowInternationalDrivingLicenseInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Licenses\Detatin License\FrmDetainedLicenseApplication.resx">
+      <DependentUpon>FrmDetainedLicenseApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Release Detain License\FrmRelaceDetainedLIcense.resx">
+      <DependentUpon>FrmRelaceDetainedLIcense.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Licenses\Local License\Controls\ctrlDriverLicenses.resx">
       <DependentUpon>ctrlDriverLicenses.cs</DependentUpon>
     </EmbeddedResource>
@@ -317,11 +365,11 @@
     <EmbeddedResource Include="People\FrmShowPersonDetails.resx">
       <DependentUpon>FrmShowPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Licenses\Local License\FrmShowDrivingLicenseInfo.resx">
-      <DependentUpon>FrmShowDrivingLicenseInfo.cs</DependentUpon>
+    <EmbeddedResource Include="Licenses\Local License\FrmShowLocalDrivingLicenseInfo.resx">
+      <DependentUpon>FrmShowLocalDrivingLicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Licenses\Local License\Controls\ctrlDriverlicenseInfo.resx">
-      <DependentUpon>ctrlDriverlicenseInfo.cs</DependentUpon>
+    <EmbeddedResource Include="Licenses\Local License\Controls\ctrlLocalDriverlicenseInfo.resx">
+      <DependentUpon>ctrlLocalDriverlicenseInfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\Local License\Controls\ctrlShowLicenseInfoWithFilter.resx">
       <DependentUpon>ctrlShowLicenseInfoWithFilter.cs</DependentUpon>
@@ -383,9 +431,6 @@
     <EmbeddedResource Include="People\FrmFindPerson.resx">
       <DependentUpon>FrmFindPerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmTest.resx">
-      <DependentUpon>FrmTest.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="People\Controls\ctrlPersonCardWithFilter.resx">
       <DependentUpon>ctrlPersonCardWithFilter.cs</DependentUpon>
     </EmbeddedResource>
@@ -404,8 +449,8 @@
     <EmbeddedResource Include="People\FrmListPeople.resx">
       <DependentUpon>FrmListPeople.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmMain.resx">
-      <DependentUpon>FrmMain.cs</DependentUpon>
+    <EmbeddedResource Include="FrmDashBoard.resx">
+      <DependentUpon>FrmDashBoard.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\FrmShowPersonInfo.resx">
       <DependentUpon>FrmShowPersonInfo.cs</DependentUpon>
@@ -432,14 +477,10 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="Global Classes\App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Applications\International License\" />
-    <Folder Include="Applications\Release Detain License\" />
     <Folder Include="Licenses\Controls\" />
-    <Folder Include="Licenses\International License\" />
-    <Folder Include="Setting\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Image\CountriesFlag\Afghanistan.png" />

@@ -1,6 +1,6 @@
 ﻿namespace DVLD_Project
 {
-    partial class FrmMain
+    partial class FrmDashBoard
     {
         /// <summary>
         /// Required designer variable.
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmDashBoard));
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
@@ -144,8 +144,7 @@
             this.DrivingLicensesServicesMenuItem.Name = "DrivingLicensesServicesMenuItem";
             this.DrivingLicensesServicesMenuItem.Size = new System.Drawing.Size(444, 38);
             this.DrivingLicensesServicesMenuItem.Text = "Driving Licenses Services";
-            this.DrivingLicensesServicesMenuItem.Click += new System.EventHandler(this.DrivingLicensesServicesMenuItem_Click);
-            // 
+             // 
             // toolStripMenuItem5
             // 
             this.toolStripMenuItem5.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -173,6 +172,7 @@
             this.toolStripMenuItem7.Name = "toolStripMenuItem7";
             this.toolStripMenuItem7.Size = new System.Drawing.Size(374, 38);
             this.toolStripMenuItem7.Text = "InterNational license";
+            this.toolStripMenuItem7.Click += new System.EventHandler(this.AddInternationalDrivingLicenseApplicationMenuItem_Click);
             // 
             // toolStripMenuItem8
             // 
@@ -217,6 +217,7 @@
             this.toolStripMenuItem11.Name = "toolStripMenuItem11";
             this.toolStripMenuItem11.Size = new System.Drawing.Size(618, 38);
             this.toolStripMenuItem11.Text = "Retake Test";
+            this.toolStripMenuItem11.Click += new System.EventHandler(this.toolStripMenuItem11_Click);
             // 
             // toolStripSeparator8
             // 
@@ -233,8 +234,7 @@
             this.ManageApplicationsMenuItem.Name = "ManageApplicationsMenuItem";
             this.ManageApplicationsMenuItem.Size = new System.Drawing.Size(444, 38);
             this.ManageApplicationsMenuItem.Text = "Manage Applications";
-            this.ManageApplicationsMenuItem.Click += new System.EventHandler(this.ManageApplicationsMenuItem_Click);
-            // 
+             // 
             // toolStripMenuItem13
             // 
             this.toolStripMenuItem13.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem13.Image")));
@@ -242,7 +242,7 @@
             this.toolStripMenuItem13.Name = "toolStripMenuItem13";
             this.toolStripMenuItem13.Size = new System.Drawing.Size(533, 38);
             this.toolStripMenuItem13.Text = "Local Driving license Applications";
-            this.toolStripMenuItem13.Click += new System.EventHandler(this.ShoeLocalDrivingLicenseApplicationStripMenuItem_Click);
+            this.toolStripMenuItem13.Click += new System.EventHandler(this.ShowLocalDrivingLicenseApplicationStripMenuItem_Click);
             // 
             // toolStripMenuItem14
             // 
@@ -251,6 +251,7 @@
             this.toolStripMenuItem14.Name = "toolStripMenuItem14";
             this.toolStripMenuItem14.Size = new System.Drawing.Size(533, 38);
             this.toolStripMenuItem14.Text = "International license Applications";
+            this.toolStripMenuItem14.Click += new System.EventHandler(this.ShowInternationalDrivingLicenseApplicationStripMenuItem_Click);
             // 
             // DetaindLicensesMenuItem
             // 
@@ -263,8 +264,7 @@
             this.DetaindLicensesMenuItem.Name = "DetaindLicensesMenuItem";
             this.DetaindLicensesMenuItem.Size = new System.Drawing.Size(444, 38);
             this.DetaindLicensesMenuItem.Text = "Detaind Licenses";
-            this.DetaindLicensesMenuItem.Click += new System.EventHandler(this.DetaindLicensesMenuItem_Click);
-            // 
+             // 
             // toolStripMenuItem16
             // 
             this.toolStripMenuItem16.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem16.Image")));
@@ -272,7 +272,7 @@
             this.toolStripMenuItem16.Name = "toolStripMenuItem16";
             this.toolStripMenuItem16.Size = new System.Drawing.Size(410, 38);
             this.toolStripMenuItem16.Text = "Manage Detaind license";
-            // 
+             // 
             // toolStripMenuItem17
             // 
             this.toolStripMenuItem17.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem17.Image")));
@@ -280,6 +280,7 @@
             this.toolStripMenuItem17.Name = "toolStripMenuItem17";
             this.toolStripMenuItem17.Size = new System.Drawing.Size(410, 38);
             this.toolStripMenuItem17.Text = "Detaind license";
+            this.toolStripMenuItem17.Click += new System.EventHandler(this.AddDetainLicenseMenuItem_Click);
             // 
             // toolStripMenuItem18
             // 
@@ -288,6 +289,7 @@
             this.toolStripMenuItem18.Name = "toolStripMenuItem18";
             this.toolStripMenuItem18.Size = new System.Drawing.Size(410, 38);
             this.toolStripMenuItem18.Text = "Release Detaind license";
+            this.toolStripMenuItem18.Click += new System.EventHandler(this.ReleaseDetainLicenseMenuItem_Click);
             // 
             // toolStripSeparator9
             // 

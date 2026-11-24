@@ -183,7 +183,7 @@ namespace DVLD_Project
              
                 ClsGlobal.CurrentUser = User;
                 this.Hide();
-                FrmMain MainForm = new FrmMain();
+                FrmDashBoard MainForm = new FrmDashBoard();
                 MainForm.Show();
             }
             else

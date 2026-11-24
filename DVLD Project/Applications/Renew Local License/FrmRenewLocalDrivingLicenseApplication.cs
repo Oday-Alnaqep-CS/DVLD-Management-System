@@ -160,8 +160,8 @@ namespace DVLD_Project
             clsLicense license = clsLicense.Find(_SelectedLicenseID);
             if (license != null)
             {
-              //  Form frm = new FrmShowPersonLicenseHistory(license.DriverID);
-              //  frm.ShowDialog();
+                Form frm = new FrmShowPersonLicenseHistory(_SelectedLicenseID);
+                frm.ShowDialog();
             }
         }
 
@@ -170,7 +170,7 @@ namespace DVLD_Project
             if (_RenewedLicenseID == -1)
                 return;
 
-            Form frm = new FrmShowDrivingLicenseInfo(_RenewedLicenseID);
+            Form frm = new FrmShowLocalDrivingLicenseInfo(_RenewedLicenseID);
             frm.ShowDialog();
         }
 

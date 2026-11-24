@@ -30,6 +30,11 @@ namespace DVLD_Project
         {
             get { return ctrlDriverlicenseInfo1.License; }
         }
+
+        public int PersonID
+        {
+            get { return Convert.ToInt32(tbFilter.Text); }
+        }
         public ctrlShowLicenseInfoWithFilter()
         {
             InitializeComponent();

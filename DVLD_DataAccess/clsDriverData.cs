@@ -73,7 +73,20 @@ namespace DVLD_DataAccess
         public static DataTable GetAllDrivers()
         {
             DataTable dt = new DataTable();
-            string Query = "SELECT DriverID, PersonID, CreatedByUserID, CreatedDate FROM Drivers";
+            string Query  =
+                           "SELECT Drivers.DriverID, Drivers.PersonID, People.NationalID, " +
+                           "LTRIM(RTRIM(REPLACE( " +
+                               "ISNULL(People.FirstName, '') + ' ' + " +
+                               "ISNULL(People.SecondName, '') + ' ' + " +
+                               "ISNULL(People.ThirdName, '') + ' ' + " +
+                               "ISNULL(People.LastName, ''), " +
+                               "'  ', ' ' " +
+                           "))) AS FullName, " +
+                           "Drivers.CreatedDate, " +
+                           "(SELECT COUNT(*) FROM Licenses WHERE Licenses.DriverID = Drivers.DriverID AND Licenses.IsActive = 1) AS ActiveLicense " +
+                           "FROM Drivers " +
+                           "INNER JOIN People ON Drivers.PersonID = People.PersonID;";
+
             using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
             using (SqlCommand Command = new SqlCommand(Query, Connection))
             {

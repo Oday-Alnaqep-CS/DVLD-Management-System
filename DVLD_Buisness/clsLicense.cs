@@ -163,6 +163,11 @@ namespace DVLD_Buisness
             return clsLicenseData.GetActiveLicenseIDByPersonID(personID, licenseClassID);
         }
 
+        public int GetActiveLicenseIDByPersonID(int personID)
+        {
+            return clsLicenseData.GetActiveLicenseIDByPersonID(personID,this.LicenseClassID);
+        }
+
         public static bool IsActiveLicense(int LicenID)
         {
             return clsLicenseData.IsActiveLicense(LicenID);

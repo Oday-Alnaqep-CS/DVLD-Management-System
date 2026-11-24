@@ -229,12 +229,18 @@ namespace DVLD_Project
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Form frm = new FrmShowDrivingLicenseInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
         }
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            clsLicense License = clsLicense.Find((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            if (License != null)
+            {
+                Form frm = new FrmShowPersonLicenseHistory(License.DriverInfo.PersonID);
+                frm.ShowDialog();
+            }
         }
 
         private void dgvLocalDrivingLicenseApplications_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)

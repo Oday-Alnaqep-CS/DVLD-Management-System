@@ -99,5 +99,11 @@ namespace DVLD_Project
             Form frm = new FrmReplaceLostOrDamageLicenseApplication();
             frm.ShowDialog();
         }
+
+        private void DriversMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new FrmListDrivers();
+            frm.ShowDialog();
+        }
     }
 }

@@ -320,6 +320,7 @@
             this.DriversMenuItem.Name = "DriversMenuItem";
             this.DriversMenuItem.Size = new System.Drawing.Size(182, 70);
             this.DriversMenuItem.Text = "Drivers";
+            this.DriversMenuItem.Click += new System.EventHandler(this.DriversMenuItem_Click);
             // 
             // PeopleMenuItem
             // 

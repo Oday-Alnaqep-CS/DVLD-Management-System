@@ -37,6 +37,7 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -54,11 +55,35 @@
     <Compile Include="Applications\Application Type\FrmUpdateApplicationType.Designer.cs">
       <DependentUpon>FrmUpdateApplicationType.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmReplaceLostOrDamageLicenseApplication.cs">
+    <Compile Include="Licenses\Local License\Controls\ctrlDriverLicenses.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Licenses\Local License\Controls\ctrlDriverLicenses.Designer.cs">
+      <DependentUpon>ctrlDriverLicenses.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Drivers\FrmListDrivers.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmReplaceLostOrDamageLicenseApplication.Designer.cs">
+    <Compile Include="Drivers\FrmListDrivers.Designer.cs">
+      <DependentUpon>FrmListDrivers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\Replace Lost Or Damage License\FrmReplaceLostOrDamageLicenseApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\Replace Lost Or Damage License\FrmReplaceLostOrDamageLicenseApplication.Designer.cs">
       <DependentUpon>FrmReplaceLostOrDamageLicenseApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\FrmShowPersonLicenseHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\FrmShowPersonLicenseHistory.Designer.cs">
+      <DependentUpon>FrmShowPersonLicenseHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\FrmShowPersonDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\FrmShowPersonDetails.Designer.cs">
+      <DependentUpon>FrmShowPersonDetails.cs</DependentUpon>
     </Compile>
     <Compile Include="Global Classes\clsFormat.cs" />
     <Compile Include="Applications\Controls\ctrlApplicationBaiscInfo.cs">
@@ -277,8 +302,20 @@
     <EmbeddedResource Include="Applications\Controls\ctrlDrivingLicenseApplicationInfo.resx">
       <DependentUpon>ctrlDrivingLicenseApplicationInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmReplaceLostOrDamageLicenseApplication.resx">
+    <EmbeddedResource Include="Licenses\Local License\Controls\ctrlDriverLicenses.resx">
+      <DependentUpon>ctrlDriverLicenses.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Drivers\FrmListDrivers.resx">
+      <DependentUpon>FrmListDrivers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Applications\Replace Lost Or Damage License\FrmReplaceLostOrDamageLicenseApplication.resx">
       <DependentUpon>FrmReplaceLostOrDamageLicenseApplication.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Licenses\FrmShowPersonLicenseHistory.resx">
+      <DependentUpon>FrmShowPersonLicenseHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\FrmShowPersonDetails.resx">
+      <DependentUpon>FrmShowPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Licenses\Local License\FrmShowDrivingLicenseInfo.resx">
       <DependentUpon>FrmShowDrivingLicenseInfo.cs</DependentUpon>
@@ -400,8 +437,6 @@
   <ItemGroup>
     <Folder Include="Applications\International License\" />
     <Folder Include="Applications\Release Detain License\" />
-    <Folder Include="Applications\Replace Lost Or Damage License\" />
-    <Folder Include="Drivers\" />
     <Folder Include="Licenses\Controls\" />
     <Folder Include="Licenses\International License\" />
     <Folder Include="Setting\" />

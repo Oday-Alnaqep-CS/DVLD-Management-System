@@ -75,6 +75,7 @@ namespace DVLD_Project
             lbOldLLicenseID.Text = obj.ToString();
             _LicenseID = obj;
 
+            _License = clsLicense.Find(_LicenseID);
             lkShowLicenseHistory.Enabled = (_LicenseID != -1);
 
             if (_LicenseID == -1)
@@ -113,7 +114,16 @@ namespace DVLD_Project
 
         private void lkShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+            if (_License == null)
+            {
+                MessageBox.Show("Please select a valid license first.", "No License Selected",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
+            int PersonID = _License.DriverInfo.PersonID;
+            Form frm = new FrmShowPersonLicenseHistory(PersonID);
+            frm.ShowDialog();
         }
 
         private void lkShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -135,7 +145,6 @@ namespace DVLD_Project
         private void FrmReplaceLostOrDamageLicenseApplication_Load(object sender, EventArgs e)
         {
             rbDamagedLicense.Checked = true;
-
             lblApplicationDate.Text = DateTime.Now.ToString();
             lbCreatedBy.Text = ClsGlobal.CurrentUser.UserName;
         }

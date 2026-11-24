@@ -486,9 +486,10 @@
             this.Controls.Add(this.btnStail);
             this.Controls.Add(this.lbTypeOFReplacement);
             this.Controls.Add(this.ctrlShowLicenseInfoWithFilter1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "FrmReplaceLostOrDamageLicenseApplication";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FrmReplaceLostOrDamageLicenseApplication";
+            this.Text = "Replace Lost Or Damage License Application";
             this.Load += new System.EventHandler(this.FrmReplaceLostOrDamageLicenseApplication_Load);
             this.Shown += new System.EventHandler(this.FrmReplaceLostOrDamageLicenseApplication_Shown);
             this.groupBox1.ResumeLayout(false);

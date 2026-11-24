@@ -10,10 +10,10 @@ using System.Windows.Forms;
 
 namespace DVLD_Project
 {
-    public partial class FrmShowDrivingLicenseInfo : Form
+    public partial class FrmShowLocalDrivingLicenseInfo : Form
     {
         private int _LicenseID;
-        public FrmShowDrivingLicenseInfo(int LicenseID)
+        public FrmShowLocalDrivingLicenseInfo(int LicenseID)
         {
             InitializeComponent();
             _LicenseID = LicenseID;

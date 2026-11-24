@@ -68,6 +68,7 @@
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Driver License";
+            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // tabControl1
             // 
@@ -216,6 +217,7 @@
             this.showLicenseInfoToolStripMenuItem});
             this.cmInternationalLicense.Name = "cmInternationalLicense";
             this.cmInternationalLicense.Size = new System.Drawing.Size(232, 42);
+            this.cmInternationalLicense.Opening += new System.ComponentModel.CancelEventHandler(this.cmInternationalLicense_Opening);
             // 
             // showLicenseInfoToolStripMenuItem
             // 
@@ -263,6 +265,7 @@
             this.Controls.Add(this.groupBox1);
             this.Name = "ctrlDriverLicenses";
             this.Size = new System.Drawing.Size(1145, 427);
+            this.Load += new System.EventHandler(this.ctrlDriverLicenses_Load);
             this.groupBox1.ResumeLayout(false);
             this.tabControl1.ResumeLayout(false);
             this.tpLocal.ResumeLayout(false);

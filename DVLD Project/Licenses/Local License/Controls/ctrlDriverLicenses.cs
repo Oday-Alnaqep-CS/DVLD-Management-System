@@ -89,29 +89,29 @@ namespace DVLD_Project
 
         private void _LoadInternationalLicenseInfo()
         {
-            //_dtLocalDrivingLicense = clsInternationalLicense.GetAllInternationalLicenseByDriverID(_DriverID);
-            //dgvInternational.DataSource = _dtLocalDrivingLicense;
-            //if (dgvInternational.Rows.Count > 0)
-            //{
-            //    dgvInternational.Columns[0].HeaderText = "Int.License ID";
-            //    dgvInternational.Columns[0].Width = 110;
+            _dtDriverInternationalLicensesHistory = clsInternationalLicense.GetDriverInternationalLicenses(_DriverID);
+            dgvInternationalLicenseHistory.DataSource = _dtDriverInternationalLicensesHistory;
+            if (dgvInternationalLicenseHistory.Rows.Count > 0)
+            {
+                dgvInternationalLicenseHistory.Columns[0].HeaderText = "Int.License ID";
+                dgvInternationalLicenseHistory.Columns[0].Width = 110;
 
-            //    dgvInternational.Columns[1].HeaderText = "Application ID";
-            //    dgvInternational.Columns[1].Width = 120;
+                dgvInternationalLicenseHistory.Columns[1].HeaderText = "Application ID";
+                dgvInternationalLicenseHistory.Columns[1].Width = 120;
 
-            //    dgvInternational.Columns[2].HeaderText = "License ID";
-            //    dgvInternational.Columns[2].Width = 85;
+                dgvInternationalLicenseHistory.Columns[2].HeaderText = "License ID";
+                dgvInternationalLicenseHistory.Columns[2].Width = 85;
 
-            //    dgvInternational.Columns[3].HeaderText = "Issue Date";
-            //    dgvInternational.Columns[3].Width = 120;
+                dgvInternationalLicenseHistory.Columns[3].HeaderText = "Issue Date";
+                dgvInternationalLicenseHistory.Columns[3].Width = 120;
 
-            //    dgvInternational.Columns[4].HeaderText = "Expiration Date";
-            //    dgvInternational.Columns[4].Width = 120;
+                dgvInternationalLicenseHistory.Columns[4].HeaderText = "Expiration Date";
+                dgvInternationalLicenseHistory.Columns[4].Width = 120;
 
-            //    dgvInternational.Columns[5].HeaderText = "Is Active";
-            //    dgvInternational.Columns[5].Width = 80;
-            //}
-            //lbRecordInternational.Text = dgvInternational.Rows.Count.ToString();
+                dgvInternationalLicenseHistory.Columns[5].HeaderText = "Is Active";
+                dgvInternationalLicenseHistory.Columns[5].Width = 80;
+            }
+            lblLocalLicensCount.Text = dgvInternationalLicenseHistory.Rows.Count.ToString();
         }
 
         private void _ApplyCleanGridViewStyle(DataGridView dgvType)
@@ -174,7 +174,7 @@ namespace DVLD_Project
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new FrmShowDrivingLicenseInfo((int)dgvLocalLicenseHistory.CurrentRow.Cells[0].Value);
+            Form frm = new FrmShowLocalDrivingLicenseInfo((int)dgvLocalLicenseHistory.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
         }
 
@@ -187,6 +187,21 @@ namespace DVLD_Project
         {
             _dtDriverLocalLicensesHistory.Clear();
             _dtDriverInternationalLicensesHistory.Clear();
+        }
+
+        private void ctrlDriverLicenses_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmInternationalLicense_Opening(object sender, CancelEventArgs e)
+        {
+
         }
     }
 }

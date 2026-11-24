@@ -1,6 +1,6 @@
 ﻿namespace DVLD_Project
 {
-    partial class ctrlDriverlicenseInfo
+    partial class ctrlLocalDriverlicenseInfo
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctrlDriverlicenseInfo));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ctrlLocalDriverlicenseInfo));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.pictureBox8 = new System.Windows.Forms.PictureBox();
             this.label12 = new System.Windows.Forms.Label();
@@ -136,7 +136,7 @@
             this.groupBox1.Size = new System.Drawing.Size(1150, 424);
             this.groupBox1.TabIndex = 243;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Driving License Info";
+            this.groupBox1.Text = "Driving Local License Info";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // pictureBox8
@@ -580,12 +580,12 @@
             this.lbClass.TabIndex = 140;
             this.lbClass.Text = "[???]";
             // 
-            // ctrlDriverlicenseInfo
+            // ctrlLocalDriverlicenseInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.groupBox1);
-            this.Name = "ctrlDriverlicenseInfo";
+            this.Name = "ctrlLocalDriverlicenseInfo";
             this.Size = new System.Drawing.Size(1150, 429);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();

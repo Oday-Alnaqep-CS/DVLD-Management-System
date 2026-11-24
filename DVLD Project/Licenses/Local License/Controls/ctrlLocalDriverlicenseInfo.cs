@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace DVLD_Project
 {
-    public partial class ctrlDriverlicenseInfo : UserControl
+    public partial class ctrlLocalDriverlicenseInfo : UserControl
     {
         private clsLicense _License;
         private int _LicenseID;
@@ -31,7 +31,7 @@ namespace DVLD_Project
         }
 
 
-        public ctrlDriverlicenseInfo()
+        public ctrlLocalDriverlicenseInfo()
         {
             InitializeComponent();
         }

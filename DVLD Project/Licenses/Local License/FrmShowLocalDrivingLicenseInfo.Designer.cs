@@ -1,6 +1,6 @@
 ﻿namespace DVLD_Project
 {
-    partial class FrmShowDrivingLicenseInfo
+    partial class FrmShowLocalDrivingLicenseInfo
     {
         /// <summary>
         /// Required designer variable.
@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmShowDrivingLicenseInfo));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmShowLocalDrivingLicenseInfo));
             this.btnCancel = new Guna.UI2.WinForms.Guna2Button();
-            this.ctrlDriverlicenseInfo1 = new DVLD_Project.ctrlDriverlicenseInfo();
+            this.ctrlDriverlicenseInfo1 = new DVLD_Project.ctrlLocalDriverlicenseInfo();
             this.SuspendLayout();
             // 
             // btnCancel
@@ -87,6 +87,6 @@
 
         #endregion
         private Guna.UI2.WinForms.Guna2Button btnCancel;
-        private ctrlDriverlicenseInfo ctrlDriverlicenseInfo1;
+        private ctrlLocalDriverlicenseInfo ctrlDriverlicenseInfo1;
     }
 }

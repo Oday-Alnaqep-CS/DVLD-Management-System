@@ -45,7 +45,8 @@ namespace DVLD_Buisness
             }
         }
         public int CreatedByUserID { get; set; }
-
+        public clsDetainedLicense DetainedInfo;
+ 
         public int ApplicationID
         {
             get { return ApplicaitonID; }
@@ -91,7 +92,9 @@ namespace DVLD_Buisness
            this.CreatedByUserID = createdByUserID;
 
             this.DriverInfo = clsDriver.Find(this.DriverID);
-            this.LicenseClassInfo = clsLicenseClass.Find(this.LicenseClassID); 
+            this.LicenseClassInfo = clsLicenseClass.Find(this.LicenseClassID);
+            this.DetainedInfo = clsDetainedLicense.FindByLicenseID(licenseID);
+           
            this._Mode = enMode.Update;
         }
 
@@ -318,6 +321,43 @@ namespace DVLD_Buisness
             return NewLicense;
         }
 
+        public int Detain(decimal Fees, int UserID)
+        {
 
+            clsDetainedLicense _Detaind = new clsDetainedLicense();
+
+            _Detaind.DetainDate = DateTime.Now;
+            _Detaind.CreatedByUserID = UserID;
+            _Detaind.FineFees = Fees;
+            _Detaind.LicenseID = this.LicenseID;
+
+            if (!_Detaind.Save())
+            {
+                return -1;
+            }
+
+            return _Detaind.DetainID;
+        }
+
+        public bool Release(int UserID, ref int ApplicationID)
+        {
+            clsApplication _Application = new clsApplication();
+            _Application.ApplicationDate = DateTime.Now;
+            _Application.ApplicationDate = DateTime.Now;
+            _Application.ApplicationTypeID = Convert.ToInt32(clsApplication.enApplicationType.ReplaceDetainedDrivingLicense);
+            _Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
+            _Application.CreatedByUser = UserID;
+            _Application.PaidFees = clsApplicationType.Find((int)clsApplication.enApplicationType.ReplaceDetainedDrivingLicense).Fees;
+            _Application.ApplicatPersonID = this.DriverInfo.PersonID;
+            if (!_Application.Save())
+            {
+                ApplicationID = -1;
+                return false;
+            }
+
+            ApplicationID = _Application.ApplicationID;
+
+            return this.DetainedInfo.Release(UserID, _Application.ApplicationID);
+        }
     }
 }

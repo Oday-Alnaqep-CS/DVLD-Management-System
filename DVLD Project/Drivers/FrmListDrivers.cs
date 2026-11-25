@@ -171,46 +171,91 @@ namespace DVLD_Project
 
         private void showPersonDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void issueInternationalLicenseToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-            if (dgvDrivers.CurrentRow == null ||dgvDrivers.CurrentRow.Cells["PersonID"].Value == null ||dgvDrivers.CurrentRow.Cells["PersonID"].Value == DBNull.Value ||
-                dgvDrivers.CurrentRow.Cells["DriverID"].Value == null || dgvDrivers.CurrentRow.Cells["DriverID"].Value == DBNull.Value)
+            if (dgvDrivers.CurrentRow == null ||
+                dgvDrivers.CurrentRow.Cells["PersonID"].Value == null ||
+                dgvDrivers.CurrentRow.Cells["PersonID"].Value == DBNull.Value)
             {
-                MessageBox.Show("Please select a valid driver first.", "Error",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Please select a valid driver first.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (!int.TryParse(dgvDrivers.CurrentRow.Cells["PersonID"].Value.ToString(), out int personId))
             {
-                MessageBox.Show("Invalid Person ID.", "Error",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Invalid Person ID.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            Form frm = new FrmShowPersonInfo(personId);
+            frm.ShowDialog();
+        }
+
+        private void issueInternationalLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            if (dgvDrivers.CurrentRow == null ||
+                dgvDrivers.CurrentRow.Cells["PersonID"].Value == null ||
+                dgvDrivers.CurrentRow.Cells["PersonID"].Value == DBNull.Value ||
+                dgvDrivers.CurrentRow.Cells["DriverID"].Value == null ||
+                dgvDrivers.CurrentRow.Cells["DriverID"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Please select a valid driver first.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (!int.TryParse(dgvDrivers.CurrentRow.Cells["PersonID"].Value.ToString(), out int personId))
+            {
+                MessageBox.Show("Invalid Person ID.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (!int.TryParse(dgvDrivers.CurrentRow.Cells["DriverID"].Value.ToString(), out int driverId))
             {
-                MessageBox.Show("Invalid Driver ID.", "Error",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Invalid Driver ID.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-             int ordinaryLicenseClassID = 3;
+            const int ordinaryLicenseClassID = 3;
 
-            int licenseID = clsLicense.GetActiveLicenseIDByPersonID(personId, ordinaryLicenseClassID);
-            if (licenseID == -1)
+            int localLicenseID = clsLicense.GetActiveLicenseIDByPersonID(personId, ordinaryLicenseClassID);
+            if (localLicenseID == -1)
             {
-                MessageBox.Show("An International driving license can not be issued. Please ensure that the driver has an active ordinary local license.","Not Allowed",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "An International driving license can not be issued. Please ensure that the driver has an active ordinary local license.",
+                    "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // Form frm = new frmAddInternationalLicense(licenseID);
-            // frm.ShowDialog();
+           
+            Form frm = new FrmAddInternationalLicenseApplicaiton(localLicenseID);
+            frm.ShowDialog();
         }
 
         private void showLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
+            if (dgvDrivers.CurrentRow == null ||
+                dgvDrivers.CurrentRow.Cells["PersonID"].Value == null ||
+                dgvDrivers.CurrentRow.Cells["PersonID"].Value == DBNull.Value)
+            {
+                MessageBox.Show("Please select a valid driver first.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (!int.TryParse(dgvDrivers.CurrentRow.Cells["PersonID"].Value.ToString(), out int personId))
+            {
+                MessageBox.Show("Invalid Person ID.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            Form frm = new FrmShowPersonLicenseHistory(personId);
+            frm.ShowDialog();
 
         }
 

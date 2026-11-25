@@ -51,6 +51,51 @@ namespace DVLD_DataAccess
             return IsFound;
         }
 
+
+        public static bool GetLicenseInfoByApplicationID(int ApplicationID, ref int LicenseID,
+    ref int DriverID, ref int LicenseClass, ref DateTime IssueDate,
+    ref DateTime ExpirationDate, ref string Notes, ref decimal PaidFees,
+    ref byte IsActive, ref byte IssueReason, ref int CreatedByUserID)
+        {
+            bool isFound = false;
+            string query = "SELECT * FROM Licenses WHERE ApplicationID = @ApplicationID";
+
+            using (SqlConnection connection = new SqlConnection(clsDataConnection.ConnectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            isFound = true;
+                            LicenseID = Convert.ToInt32(reader["LicenseID"]);
+                            DriverID = Convert.ToInt32(reader["DriverID"]);
+                            LicenseClass = Convert.ToInt32(reader["LicenseClass"]);
+                            IssueDate = Convert.ToDateTime(reader["IssueDate"]);
+                            ExpirationDate = Convert.ToDateTime(reader["ExpirationDate"]);
+                            Notes = reader["Notes"] == DBNull.Value ? string.Empty : Convert.ToString(reader["Notes"]);
+                            PaidFees = Convert.ToDecimal(reader["PaidFees"]);
+                            IsActive = Convert.ToByte(reader["IsActive"]);
+                            IssueReason = Convert.ToByte(reader["IssueReason"] == DBNull.Value ? 0 : reader["IssueReason"]);
+                            CreatedByUserID = Convert.ToInt32(reader["CreatedByUserID"]);
+                        }
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error in GetLicenseInfoByApplicationID: " + ex.Message);
+                    isFound = false;
+                }
+            }
+
+            return isFound;
+        }
+
         public static DataTable GetAllLicenses()
         {
             DataTable dt = new DataTable();
@@ -97,6 +142,32 @@ namespace DVLD_DataAccess
                 }
             }
             return dt;
+        }
+
+        public static int GetLicenseIDByApplicationID(int ApplicationID)
+        {
+            int LicenseID = -1;
+            string Query = "SELECT LicenseID FROM Licenses WHERE ApplicationID = @ApplicationID";
+
+            using (SqlConnection Connection = new SqlConnection(clsDataConnection.ConnectionString))
+            using (SqlCommand Command = new SqlCommand(Query, Connection))
+            {
+                Command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+                try
+                {
+                    Connection.Open();
+                    object result = Command.ExecuteScalar();
+                    if (result != null && int.TryParse(result.ToString(), out int insertedID))
+                    {
+                        LicenseID = insertedID;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error: " + ex.Message);
+                }
+            }
+            return LicenseID;
         }
 
         public static int AddNewLicense(int ApplicationID, int DriverID, int LicenseClassID,

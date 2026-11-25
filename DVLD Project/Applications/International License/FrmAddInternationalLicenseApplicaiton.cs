@@ -190,5 +190,9 @@ namespace DVLD_Project
             this.Close();
         }
 
+        private void FrmAddInternationalLicenseApplicaiton_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

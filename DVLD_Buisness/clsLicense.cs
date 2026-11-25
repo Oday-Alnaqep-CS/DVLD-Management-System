@@ -145,6 +145,25 @@ namespace DVLD_Buisness
                 (enIssueReason)issueReason, createdByUserID);
         }
 
+        public static clsLicense FindByApplicationID(int applicationID)
+        {
+            int licenseID = -1, driverID = -1, licenseClassID = -1, createdByUserID = -1;
+            DateTime issueDate = DateTime.Now, expirationDate = DateTime.Now;
+            string notes = string.Empty;
+            byte issueReason = 0;
+            decimal paidFees = 0;
+            byte isActive = 0;
+
+            if (!clsLicenseData.GetLicenseInfoByApplicationID(applicationID, ref licenseID, ref driverID,
+                ref licenseClassID, ref issueDate, ref expirationDate, ref notes, ref paidFees,
+                ref isActive, ref issueReason, ref createdByUserID))
+                return null;
+
+            return new clsLicense(licenseID, applicationID, driverID, licenseClassID, issueDate,
+                expirationDate, notes, paidFees, Convert.ToBoolean(isActive),
+                (enIssueReason)issueReason, createdByUserID);
+        }
+
         public static DataTable GetAllLicenses()
         {
             return clsLicenseData.GetAllLicenses();
@@ -164,6 +183,11 @@ namespace DVLD_Buisness
         public static int GetActiveLicenseIDByPersonID(int personID, int licenseClassID)
         {
             return clsLicenseData.GetActiveLicenseIDByPersonID(personID, licenseClassID);
+        }
+
+        public static int GetLicenseIDByApplicationID(int ApplicationID)
+        {
+            return clsLicenseData.GetLicenseIDByApplicationID(ApplicationID);
         }
 
         public int GetActiveLicenseIDByPersonID(int personID)

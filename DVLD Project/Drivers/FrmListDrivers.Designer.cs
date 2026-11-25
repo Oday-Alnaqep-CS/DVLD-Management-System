@@ -92,7 +92,7 @@
             this.toolStripSeparator1,
             this.showLicenseHistoryToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(287, 130);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(287, 158);
             // 
             // toolStripSeparator1
             // 

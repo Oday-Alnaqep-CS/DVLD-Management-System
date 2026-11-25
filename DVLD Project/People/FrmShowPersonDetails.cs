@@ -16,5 +16,10 @@ namespace DVLD_Project
         {
             InitializeComponent();
         }
+
+        private void FrmShowPersonDetails_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

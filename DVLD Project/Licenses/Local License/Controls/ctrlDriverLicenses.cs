@@ -111,7 +111,7 @@ namespace DVLD_Project
                 dgvInternationalLicenseHistory.Columns[5].HeaderText = "Is Active";
                 dgvInternationalLicenseHistory.Columns[5].Width = 80;
             }
-            lblLocalLicensCount.Text = dgvInternationalLicenseHistory.Rows.Count.ToString();
+            lblInternationalLIcensesCount.Text = "#Records : "+ dgvInternationalLicenseHistory.Rows.Count.ToString();
         }
 
         private void _ApplyCleanGridViewStyle(DataGridView dgvType)

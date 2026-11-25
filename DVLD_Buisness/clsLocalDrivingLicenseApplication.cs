@@ -286,5 +286,10 @@ namespace DVLD_Buisness
         {
             return clsLicense.GetActiveLicenseIDByPersonID(this.ApplicatPersonID, this.LicenseClassID);
         }
+
+        public int GetIssuedLicenseID()
+        {
+            return clsLicense.GetLicenseIDByApplicationID(this.ApplicationID);
+        }
     }
 }

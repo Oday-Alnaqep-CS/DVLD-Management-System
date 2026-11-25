@@ -170,7 +170,7 @@ namespace DVLD_Project
 
         private void showToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           Form frm = new FrmLocalDrivinglicenseApplicationInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            Form frm = new FrmLocalDrivinglicenseApplicationInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
             FrmShowLocalDrivingLicenseApplication_Load(null, null);
 
@@ -229,18 +229,57 @@ namespace DVLD_Project
 
         private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form frm = new FrmShowLocalDrivingLicenseInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
-            frm.ShowDialog();
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+          
+            clsLocalDrivingLicenseApplication localApp =clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseApplicatioID(localDrivingLicenseApplicationID);
+
+            if (localApp == null)
+            {
+                MessageBox.Show("Application not found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int licenseID = localApp.GetIssuedLicenseID();
+
+            if (licenseID != -1)
+            {
+                FrmShowLocalDrivingLicenseInfo frm = new FrmShowLocalDrivingLicenseInfo(licenseID);
+                frm.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("No License Found for this Application!", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+
+            //    MessageBox.Show("LIcense ID = " + (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            //    Form frm = new FrmShowLocalDrivingLicenseInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
+            //    frm.ShowDialog();
         }
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            clsLicense License = clsLicense.Find((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
-            if (License != null)
+            int localDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            clsLocalDrivingLicenseApplication localApp = clsLocalDrivingLicenseApplication.FindByLocalDrivingLicenseApplicatioID(localDrivingLicenseApplicationID);
+
+            if (localApp == null)
             {
-                Form frm = new FrmShowPersonLicenseHistory(License.DriverInfo.PersonID);
-                frm.ShowDialog();
+                MessageBox.Show("Application not found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
+
+            clsLicense license = clsLicense.FindByApplicationID(localApp.ApplicationID);
+
+            if (license == null || license.DriverInfo == null)
+            {
+                MessageBox.Show("No license found for this application!", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Form frm = new FrmShowPersonLicenseHistory(license.DriverInfo.PersonID);
+            frm.ShowDialog();
         }
 
         private void dgvLocalDrivingLicenseApplications_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)

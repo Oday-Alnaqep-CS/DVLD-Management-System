@@ -29,5 +29,10 @@ namespace DVLD_Project
         {
             this.Close();
         }
+
+        private void FrmShowPersonInfo_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

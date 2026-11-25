@@ -511,6 +511,7 @@
             this.Name = "FrmAddInternationalLicenseApplicaiton";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmAddInternationalLicenseApplicaiton";
+            this.Load += new System.EventHandler(this.FrmAddInternationalLicenseApplicaiton_Load);
             this.Shown += new System.EventHandler(this.FrmAddInternationalLicenseApplicaiton_Shown);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();

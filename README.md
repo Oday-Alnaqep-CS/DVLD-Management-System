@@ -8,19 +8,35 @@ A comprehensive desktop application designed to manage driving license services,
 
 <br>
 
-[![C#](https://img.shields.io/badge/C%23-Programming%20Language-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/csharp/)
-[![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/en-us/sql-server)
-[![Architecture](https://img.shields.io/badge/Architecture-Three--Tier-blue?style=for-the-badge)]()
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)]()
+<a href="https://learn.microsoft.com/en-us/dotnet/csharp/" target="_blank">
+  <img src="https://img.shields.io/badge/C%23-PROGRAMMING%20LANGUAGE-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#"/>
+</a>
+<a href="https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472" target="_blank">
+  <img src="https://img.shields.io/badge/.NET%20FRAMEWORK-4.7.2-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET Framework 4.7.2"/>
+</a>
+<a href="https://www.microsoft.com/en-us/sql-server" target="_blank">
+  <img src="https://img.shields.io/badge/SQL%20SERVER-DATABASE-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server"/>
+</a>
 
 <br>
 
-**[View Repository](https://github.com/Oday-Alnaqep-CS/DVLD-Management-System)** 
-&nbsp; • &nbsp;
-**[Interactive Architecture](https://gitdiagram.com/oday-alnaqep-cs/dvld-management-system)**
+<a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier" target="_blank">
+  <img src="https://img.shields.io/badge/ARCHITECTURE-THREE--TIER-0288D1?style=for-the-badge" alt="Three-Tier Architecture"/>
+</a>
+<a href="https://www.microsoft.com/en-us/windows" target="_blank">
+  <img src="https://img.shields.io/badge/PLATFORM-WINDOWS-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"/>
+</a>
 
-</div>
+<br><br>
+
+<a href="https://github.com/Oday-Alnaqep-CS/DVLD-Management-System">
+  <img src="https://img.shields.io/badge/VIEW-REPOSITORY-181717?style=for-the-badge&logo=github&logoColor=white" alt="View Repository"/>
+</a>
+<a href="https://gitdiagram.com/oday-alnaqep-cs/dvld-management-system">
+  <img src="https://img.shields.io/badge/EXPLORE-ARCHITECTURE-8957E5?style=for-the-badge&logo=diagramsdotnet&logoColor=white" alt="Interactive Architecture"/>
+</a>
+
+<br>
 
 ---
 

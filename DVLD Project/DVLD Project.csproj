@@ -708,6 +708,8 @@
     <Content Include="Screenshots\ManageLocalDrivinglicense.png" />
     <Content Include="Screenshots\ManagePeople.png" />
     <Content Include="Screenshots\ManageUser.png" />
+    <Content Include="Screenshots\RED.jpg" />
+    <Content Include="Screenshots\Sql-ERD.jpg" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FontAwesome">

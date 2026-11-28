@@ -129,32 +129,58 @@ The application is built using **C#**, **.NET Framework 4.7.2**, and **SQL Serve
 
 <br>
 
-| Module | Screenshot |
-|:---:|:---:|
-| People Management | `ManagePeople.png` |
-| User Management | `ManageUser.png` |
-| Drivers Management | `ManageDriver.png` |
-| Application Types | `ManageApplicationTypes.png` |
-| Local License Applications | `ManageLocalDrivinglicense.png` |
-| International License Applications | `InternationalLicenseApplication.png` |
-| International License Management | `ManageInternationalDrivinglicense.png` |
+### 👥 People Management
+
+<div align="center">
+  <img src="DVLD%20Project/Screenshots/ManagePeople.png" width="90%" alt="People Management"/>
+</div>
 
 <br>
 
+### 🔐 User Management
+
 <div align="center">
-  <img src="DVLD%20Project/Screenshots/ManagePeople.png" width="85%" alt="Manage People"/>
-  <br/><br/>
-  <img src="DVLD%20Project/Screenshots/ManageUser.png" width="85%" alt="Manage Users"/>
-  <br/><br/>
-  <img src="DVLD%20Project/Screenshots/ManageDriver.png" width="85%" alt="Manage Drivers"/>
-  <br/><br/>
-  <img src="DVLD%20Project/Screenshots/ManageApplicationTypes.png" width="85%" alt="Manage Application Types"/>
-  <br/><br/>
-  <img src="DVLD%20Project/Screenshots/ManageLocalDrivinglicense.png" width="85%" alt="Manage Local License Applications"/>
-  <br/><br/>
-  <img src="DVLD%20Project/Screenshots/InternationalLicenseApplication.png" width="85%" alt="International License Applications"/>
-  <br/><br/>
-  <img src="DVLD%20Project/Screenshots/ManageInternationalDrivinglicense.png" width="85%" alt="Manage International Licenses"/>
+  <img src="DVLD%20Project/Screenshots/ManageUser.png" width="90%" alt="User Management"/>
+</div>
+
+<br>
+
+### 🚗 Drivers Management
+
+<div align="center">
+  <img src="DVLD%20Project/Screenshots/ManageDriver.png" width="90%" alt="Drivers Management"/>
+</div>
+
+<br>
+
+### ⚙️ Application Types Management
+
+<div align="center">
+  <img src="DVLD%20Project/Screenshots/ManageApplicationTypes.png" width="90%" alt="Application Types Management"/>
+</div>
+
+<br>
+
+### 🪪 Local Driving License Applications
+
+<div align="center">
+  <img src="DVLD%20Project/Screenshots/ManageLocalDrivinglicense.png" width="90%" alt="Local Driving License Applications"/>
+</div>
+
+<br>
+
+### 🌍 International License Applications
+
+<div align="center">
+  <img src="DVLD%20Project/Screenshots/InternationalLicenseApplication.png" width="90%" alt="International License Applications"/>
+</div>
+
+<br>
+
+### 🌐 International License Management
+
+<div align="center">
+  <img src="DVLD%20Project/Screenshots/ManageInternationalDrivinglicense.png" width="90%" alt="International License Management"/>
 </div>
 
 </details>

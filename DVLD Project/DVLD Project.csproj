@@ -483,6 +483,9 @@
     <Folder Include="Licenses\Controls\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DataBaseSql\DVLD-DataBaseSql.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Image\CountriesFlag\Afghanistan.png" />
     <Content Include="Image\CountriesFlag\Albania.png" />
     <Content Include="Image\CountriesFlag\Algeria.png" />
@@ -552,6 +555,15 @@
     <Content Include="Image\CustomersImage\Yahya.png" />
     <Content Include="Image\UsersImage\Oday.jpg" />
     <Content Include="Image\UsersImage\Salah.jpg" />
+    <Content Include="Lips\DVLD_Buisness.dll" />
+    <Content Include="Lips\DVLD_Buisness.pdb" />
+    <Content Include="Lips\DVLD_DataAccess.dll" />
+    <Content Include="Lips\FontAwesome.Sharp.dll" />
+    <Content Include="Lips\Guna.UI2.dll" />
+    <Content Include="Lips\Newtonsoft.Json.dll" />
+    <Content Include="Lips\SeriesIDParser.dll" />
+    <Content Include="Lips\System.Security.Cryptography.ProtectedData.dll" />
+    <Content Include="Lips\ThemeController.dll" />
     <Content Include="Resources\account_settings 64.png" />
     <Content Include="Resources\ActiveImage.png" />
     <Content Include="Resources\Add New User 32.png" />

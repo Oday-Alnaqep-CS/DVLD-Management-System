@@ -1,14 +1,12 @@
 <div align="center">
 
-# 🚘 DVLD Management System
+🚘 DVLD Management System
 
-### Driving & Vehicle License Department Management System
+Driving & Vehicle License Department Management System
 
 A comprehensive desktop application designed to manage driving license services, driver records, applications, and licensing operations through an organized and integrated system.
 
 <br>
-
-<div align="center">
 
 <a href="https://learn.microsoft.com/en-us/dotnet/csharp/">
   <img src="https://img.shields.io/badge/C%23-Programming%20Language-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#"/>
@@ -39,8 +37,6 @@ A comprehensive desktop application designed to manage driving license services,
 </a>
 
 </div>
-
-<br>
 
 ---
 

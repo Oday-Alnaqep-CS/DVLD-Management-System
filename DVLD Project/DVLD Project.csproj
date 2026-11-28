@@ -698,6 +698,16 @@
     <Content Include="Resources\Written Test 32 Sechdule.png" />
     <Content Include="Resources\Written Test 32.png" />
     <Content Include="Resources\Written Test 512.png" />
+    <Content Include="Screenshots\Dashboard.png" />
+    <Content Include="Screenshots\InternationalLicense.png" />
+    <Content Include="Screenshots\InternationalLicenseApplication.png" />
+    <Content Include="Screenshots\LocalLicense.png" />
+    <Content Include="Screenshots\ManageApplicationTypes.png" />
+    <Content Include="Screenshots\ManageDriver.png" />
+    <Content Include="Screenshots\ManageInternationalDrivinglicense.png" />
+    <Content Include="Screenshots\ManageLocalDrivinglicense.png" />
+    <Content Include="Screenshots\ManagePeople.png" />
+    <Content Include="Screenshots\ManageUser.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FontAwesome">

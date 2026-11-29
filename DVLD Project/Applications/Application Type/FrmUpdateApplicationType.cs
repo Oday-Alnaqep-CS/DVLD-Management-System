@@ -14,7 +14,7 @@ namespace DVLD_Project
     public partial class FrmUpdateApplicationType : Form
     {
         private int _ID;
-        private clsApplicationType _ApplicationType;
+        private clsApplicationType _ApplicationType = new clsApplicationType();
         public FrmUpdateApplicationType()
         {
             InitializeComponent();

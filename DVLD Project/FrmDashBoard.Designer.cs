@@ -144,7 +144,7 @@
             this.DrivingLicensesServicesMenuItem.Name = "DrivingLicensesServicesMenuItem";
             this.DrivingLicensesServicesMenuItem.Size = new System.Drawing.Size(444, 38);
             this.DrivingLicensesServicesMenuItem.Text = "Driving Licenses Services";
-             // 
+            // 
             // toolStripMenuItem5
             // 
             this.toolStripMenuItem5.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -209,6 +209,7 @@
             this.toolStripMenuItem10.Name = "toolStripMenuItem10";
             this.toolStripMenuItem10.Size = new System.Drawing.Size(618, 38);
             this.toolStripMenuItem10.Text = "Release Detained Driving license";
+            this.toolStripMenuItem10.Click += new System.EventHandler(this.toolStripMenuItem10_Click);
             // 
             // toolStripMenuItem11
             // 
@@ -234,7 +235,7 @@
             this.ManageApplicationsMenuItem.Name = "ManageApplicationsMenuItem";
             this.ManageApplicationsMenuItem.Size = new System.Drawing.Size(444, 38);
             this.ManageApplicationsMenuItem.Text = "Manage Applications";
-             // 
+            // 
             // toolStripMenuItem13
             // 
             this.toolStripMenuItem13.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem13.Image")));
@@ -264,7 +265,7 @@
             this.DetaindLicensesMenuItem.Name = "DetaindLicensesMenuItem";
             this.DetaindLicensesMenuItem.Size = new System.Drawing.Size(444, 38);
             this.DetaindLicensesMenuItem.Text = "Detaind Licenses";
-             // 
+            // 
             // toolStripMenuItem16
             // 
             this.toolStripMenuItem16.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem16.Image")));
@@ -272,7 +273,7 @@
             this.toolStripMenuItem16.Name = "toolStripMenuItem16";
             this.toolStripMenuItem16.Size = new System.Drawing.Size(410, 38);
             this.toolStripMenuItem16.Text = "Manage Detaind license";
-             // 
+            // 
             // toolStripMenuItem17
             // 
             this.toolStripMenuItem17.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem17.Image")));
@@ -388,13 +389,13 @@
             this.toolStripMenuItem27.Text = "Sign Out";
             this.toolStripMenuItem27.Click += new System.EventHandler(this.SignOutMenuItem_Click);
             // 
-            // FrmMain
+            // FrmDashBoard
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1308, 613);
             this.Controls.Add(this.menuStrip2);
             this.Controls.Add(this.pictureBox1);
-            this.Name = "FrmMain";
+            this.Name = "FrmDashBoard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Main";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;

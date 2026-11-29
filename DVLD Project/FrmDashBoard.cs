@@ -121,6 +121,11 @@ namespace DVLD_Project
             frm.ShowDialog();
         }
 
-     
+        private void toolStripMenuItem10_Click(object sender, EventArgs e)
+        {
+
+            Form frm = new FrmRelaceDetainedLIcense();
+            frm.ShowDialog();
+        }
     }
 }
